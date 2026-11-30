@@ -451,6 +451,14 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         return node;
     }
 
+    /**
+     * Metodo auxiliar que normaliza las prioridades de componentes y grupos de componentes para que sigan un orden numerico en el post edicion en caso de haber alguno cambiado.
+     * @param {BPEntityComponentsMap} comps Lista de componentes a considerar. 
+     * @param {Set<string>} checked IDs de componentes ya revisados.
+     * @returns {void}
+     * @author HaJuegos - 30-11-2026
+     * @private
+     */
     private normalizePriorities(comps: BPEntityComponentsMap, checked: Set<string>): void {
         const ids = Object.keys(comps);
         const used = new Set<number>();
@@ -486,6 +494,13 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         }
     }
 
+    /**
+     * Metodo privado que obtiene el nivel de prioridad del componente en cuestion a considerar.
+     * @param {BPEntityComponent} comp Componente a considerar.
+     * @returns {(number | undefined)} Devuelve el numero de propiedad asignado en concreto y lo devuelve, en caso de ser cierto. Sino, sera undefined.
+     * @author HaJuegos - 30-11-2026
+     * @private
+     */
     private getCompPriority(comp: BPEntityComponent): number | undefined {
         const built = comp.build()[comp.idComp] ?? (comp as any).data;
         const priority = built?.priority;
@@ -493,6 +508,15 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         return typeof priority === "number" ? priority : undefined;
     }
 
+    /**
+     * Metodo privado que cambia el orden de los valores prioritarios por componentes tomados en cuenta y el nuevo valor de priority a asignar.
+     * @param {BPEntityComponentsMap} comps Lista de componentes a considerar.
+     * @param {string} id ID del componente a considerar.
+     * @param {number} priority Numero de prioridad a cambiar.
+     * @returns {void}
+     * @author HaJuegos - 30-11-2026
+     * @private
+     */
     private setCompPriority(comps: BPEntityComponentsMap, id: string, priority: number): void {
         const original = comps[id];
 
