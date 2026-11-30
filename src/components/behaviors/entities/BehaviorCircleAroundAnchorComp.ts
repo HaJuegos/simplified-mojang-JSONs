@@ -17,7 +17,6 @@ interface BehaviorCircleAroundAnchorData extends BPComponent {
         min: number,
         max: number;
     };
-    heightChangeChance?: number;
     goalRadius?: number;
     radiusChange?: number;
     radiusAdjustmentChance?: number;

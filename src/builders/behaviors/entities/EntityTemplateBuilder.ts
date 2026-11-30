@@ -79,6 +79,19 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         this.addMerge(comps, over.add?.components, `${where} add.components`);
 
         const compsGroups: Record<string, BPEntityComponentsMap> = {};
+        const checkedComps = new Set<string>();
+
+        for (const [k, v] of Object.entries(over.components ?? {})) {
+            if (v != null) {
+                checkedComps.add(k);
+            };
+        }
+
+        for (const comp of over.add?.components ?? []) {
+            checkedComps.add(comp.idComp);
+        };
+
+        this.normalizePriorities(comps, checkedComps);
 
         if (!over.clearAllData) {
             for (const id of Object.keys(over.componentsGroups ?? {})) {
@@ -130,6 +143,25 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
             compsGroups[id] ??= {};
 
             this.addMerge(compsGroups[id], list, `${where} add.componentsGroups."${id}"`);
+        }
+
+        for (const [id, group] of Object.entries(compsGroups)) {
+            const checked = new Set<string>();
+            const groupOver = over.componentsGroups?.[id];
+
+            if (groupOver && typeof groupOver === "object") {
+                for (const [k, v] of Object.entries(groupOver)) {
+                    if (v != null) {
+                        checked.add(k);
+                    };
+                }
+            }
+
+            for (const c of (over.add?.componentsGroups as any)?.[id] ?? []) {
+                checked.add(c.idComp);
+            }
+
+            this.normalizePriorities(group, checked);
         }
 
         const baseEvents = over.clearAllData ? {} : this.patchMap(def.events, over.events, `${where} events`, BPEntityDefaultEventsNames);
@@ -417,6 +449,62 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         }
 
         return node;
+    }
+
+    private normalizePriorities(comps: BPEntityComponentsMap, checked: Set<string>): void {
+        const ids = Object.keys(comps);
+        const used = new Set<number>();
+        const pinned = new Set<string>();
+
+        for (const id of ids) {
+            if (!checked.has(id)) continue;
+
+            const prior = this.getCompPriority(comps[id]);
+
+            if (typeof prior === "number") {
+                used.add(prior);
+                pinned.add(id);
+            }
+        }
+
+        for (const id of ids) {
+            if (pinned.has(id)) continue;
+
+            const prior = this.getCompPriority(comps[id]);
+
+            if (typeof prior !== "number") continue;
+
+            let next = prior;
+
+            while (used.has(next)) next++;
+
+            if (next !== prior) {
+                this.setCompPriority(comps, id, next);
+            };
+
+            used.add(next);
+        }
+    }
+
+    private getCompPriority(comp: BPEntityComponent): number | undefined {
+        const built = comp.build()[comp.idComp] ?? (comp as any).data;
+        const priority = built?.priority;
+
+        return typeof priority === "number" ? priority : undefined;
+    }
+
+    private setCompPriority(comps: BPEntityComponentsMap, id: string, priority: number): void {
+        const original = comps[id];
+
+        comps[id] = {
+            idComp: id,
+            build: () => {
+                const built = original.build();
+                const inner = (built[id] ?? {}) as Record<string, unknown>;
+
+                return { [id]: { ...inner, priority } };
+            }
+        } as unknown as BPEntityComponent;
     }
 }
 

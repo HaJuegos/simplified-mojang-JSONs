@@ -12,6 +12,7 @@ interface BehaviorRangedAttackData extends BPComponent {
         min: number;
         max: number;
     },
+    inRangeMovementMode?: "follow_target" | "hold_position";
     burstInterval?: number;
     burstShots?: number;
     chargeChargedTrigger?: number;

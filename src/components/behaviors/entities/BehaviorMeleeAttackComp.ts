@@ -1,6 +1,6 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityFilter } from "../../../types/EntityFilters";
+import { EntityFilterTrigger } from "../../../types/EntityFilters";
 
 interface BehaviorMeleeAttackData extends BPComponent {
     priority: number;
@@ -14,8 +14,8 @@ interface BehaviorMeleeAttackData extends BPComponent {
     maxPathTime?: number;
     meleeFov?: number;
     minPathTime?: number;
-    onAttack?: string | EntityFilter | EntityFilter[];
-    onKill?: string | EntityFilter | EntityFilter[];
+    onAttack?: string | EntityFilterTrigger | EntityFilterTrigger[];
+    onKill?: string | EntityFilterTrigger | EntityFilterTrigger[];
     outerBoundaryTimeIncrease?: number;
     pathFailTimeIncrease?: number;
     pathInnerBoundary?: number;

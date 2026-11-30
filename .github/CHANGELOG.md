@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.26] - 2026-11-29
+
+### Fixed
+
+- Now, regarding the post-editing of vanilla entity templates: If a behavior component is added and/or modified with a new priority value, the entire final exported file automatically follows a numerical order to ensure that different priorities do not conflict with one another.
+- Type corrections.
+
 ## [0.0.25] - 2026-11-15
 
 ### Fixed

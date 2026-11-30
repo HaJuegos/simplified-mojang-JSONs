@@ -2,12 +2,12 @@ import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/item
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface ThrowableData extends BPComponent {
-    doSwingAnimation: boolean;
-    minDrawDuration: number;
-    maxDrawDuration: number;
-    launchPowerScale: number;
-    maxLaunchPower: number;
-    scalePowerByDrawDuration: boolean;
+    doSwingAnimation?: boolean;
+    minDrawDuration?: number;
+    maxDrawDuration?: number;
+    launchPowerScale?: number;
+    maxLaunchPower?: number;
+    scalePowerByDrawDuration?: boolean;
 }
 
 export class SetThrowable extends BehaviorItemsComponentsBuilder<ThrowableData, "minecraft:throwable"> {
