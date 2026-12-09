@@ -1,4 +1,4 @@
-import * as vanilla from '@minecraft/vanilla-data';
+import type * as vanilla from '@minecraft/vanilla-data';
 
 import { BPAnimationScriptEntities, BPEntityEvents, BPEntityOptionalParams, BPPropertiesEntities, FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { MoLangValue } from '../../../types/MoLang';

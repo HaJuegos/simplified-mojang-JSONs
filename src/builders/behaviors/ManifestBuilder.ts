@@ -1,4 +1,4 @@
-import * as mc from "@minecraft/server";
+import type * as mc from "@minecraft/server";
 
 import { BPDependenciesParamsTypes, BPMetadataParamsTypes, BPModulesParamsTypes, BPCapabilitiesTypes, BPSubpacksParamsTypes, BPHeaderBaseParamsTypes } from "../../types/behaviors/ManifestTemplate";
 import { UUIDManager } from "../../utils/UUID";
@@ -52,7 +52,7 @@ export class BehaviorManifestBuilder {
      * @type {([number, number, number] | string)}
      * @private
      */
-    private enginePack: [number, number, number] | string = [1, 26, 60];
+    private enginePack: [number, number, number] | string = [1, 26, 70];
 
     /**
      * (Opcional) Datos adiccionales que pueden ir en el header del manifest.

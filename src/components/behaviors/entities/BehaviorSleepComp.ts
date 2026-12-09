@@ -10,7 +10,6 @@ interface BehaviorSleepData extends BPComponent {
     sleepColliderWidth?: number;
     sleepYOffset?: number;
     timeoutCooldown?: number;
-    goalRadius?: number;
 }
 
 export class SetBehaviorSleep extends BehaviorEntityComponentBuilder<BehaviorSleepData, "minecraft:behavior.sleep"> {

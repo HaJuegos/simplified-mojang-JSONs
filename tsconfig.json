@@ -15,7 +15,10 @@
         "declarationMap": true,
         "sourceMap": true,
         "noImplicitAny": true,
-        "noEmitOnError": true
+        "noEmitOnError": true,
+        "types": [
+            "node"
+        ]
     },
     "include": [ "src/**/*" ],
     "exclude": [ "node_modules", "dist" ]

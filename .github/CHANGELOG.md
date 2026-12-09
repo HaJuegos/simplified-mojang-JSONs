@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.27] - 2026-12-08
+
+### Fixed
+
+- The versioning and export controls for the final JSON file have been changed for the end user.
+- The README has been updated to reflect the new implementation of the final JSON export.
+- The vanilla types in the template files have been changed.
+- The vanilla files have been updated to Minecraft version 26.70.
+
 ## [0.0.26] - 2026-11-29
 
 ### Fixed

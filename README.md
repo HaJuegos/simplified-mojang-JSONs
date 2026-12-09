@@ -10,64 +10,76 @@
 
 A lightweight tool to mass-modify and update vanilla JSON files with automated/manual TypeScript export. Say goodbye to tedious bulk updates when vanilla changes break your custom setup—and hello to a cleaner, smarter way to script JSON addons.
 
-## Install:
+## Install
 
-Just run this in your project root:
+Install the package in your project root:
 
 ```bash
-npm install simplified-mojang-jsons@latest
+npm install -D simplified-mojang-jsons@latest
 ```
 
-or via pnpm:
+Or using `pnpm`:
 
 ```bash
-pnpm add simplified-mojang-jsons@latest
+pnpm add -D simplified-mojang-jsons@latest
 ```
 
 ---
 
-## Build Setup:
+## Build Setup
 
-To start writing your JSON templates in TypeScript, you need to copy the base generator script into your project.
-
-Add these scripts to your `package.json`:
+Add the export script to your `package.json`:
 
 ```json
 "scripts": {
-    "setup:export": "node -e \"const fs = require('fs'); const path = require('path'); const src = require.resolve('simplified-mojang-jsons/exporttojson'); const dest = path.join('scripts', 'generatejsons.ts'); fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.copyFileSync(src, dest); console.log('✅ Export script copied to scripts/generatejsons.ts!');\"",
-    "export:json": "tsx scripts/generatejsons.ts"
+    "export:json": "smj-export-json --input test --output export"
 }
 ```
 
-Then, run the setup command once in your terminal:
-
-```bash
-npm run setup:export
-```
-
-or via pnpm:
-
-```bash
-pnpm setup:export
-```
-
-This will automatically create a `scripts/generatejsons.ts` file in your project structure.
-
 ---
 
-### How to Use
+## How to Use
 
-1. Place your TypeScript template files inside your designated **input folder** (by default, the script looks in a `test/` folder or you can adjust it inside your copied `generatejsons.ts`).
-2. Run the export command to compile your TS code and instantly output clean, formatted vanilla JSON files:
+### Via CLI
+
+1. Place your TypeScript (`.ts`) template files inside the input directory (`test/` by default, or whatever path you pass to `--input`).
+2. Run the script to compile your templates and output clean, formatted vanilla JSON files into the output directory (`export/` by default):
 
 ```bash
 npm run export:json
 ```
 
-or via pnpm:
+Or using `pnpm`:
 
 ```bash
 pnpm export:json
+```
+
+### Programmatic Usage
+
+If you prefer to trigger exports from your own build script or tooling, import `ExportToJsonManager`:
+
+```ts
+import { ExportToJsonManager } from "simplified-mojang-jsons/exporttojson";
+
+ExportToJsonManager.exportTemplatesToJson({
+    inputDir: "test",
+    outDir: "export",
+    projectRoot: process.cwd(),
+});
+```
+
+> **Note:** This CLI/manager workflow replaces the legacy approach of manually copying `scripts/generatejsons.ts` into each project.
+
+---
+
+### CLI Options
+
+```bash
+--project-root <dir>
+--tsconfig <file>
+--typecheck / --no-typecheck
+-h / --help
 ```
 
 ---
