@@ -1,48 +1,46 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Copper Golem para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CopperGolemTemplate = createBPEntity({
     id: MinecraftEntityTypes.CopperGolem,
-    description: {
-        isSummonable: true,
-        isSpawneable: true
-    },
+    description: { isSpawneable: true, isSummonable: true },
     properties: {
         "minecraft:oxidation_level": {
             clientSync: true,
-            type: "enum",
             default: "unoxidized",
+            type: "enum",
             values: ["unoxidized", "exposed", "weathered", "oxidized"]
         },
         "minecraft:is_waxed": {
-            clientSync: false,
-            type: "bool",
-            default: false
+            default: false,
+            type: "bool"
         },
         "minecraft:chest_interaction": {
             clientSync: true,
-            type: "enum",
             default: "none",
-            values: ["none", "take", "take_fail", "put", "put_fail"]
+            type: "enum",
+            values: [
+                "none",
+                "take",
+                "take_fail",
+                "put",
+                "put_fail"
+            ]
         },
         "minecraft:has_flower": {
             clientSync: true,
-            type: "bool",
-            default: false
+            default: false,
+            type: "bool"
         },
-        "minecraft:is_becoming_statue": {
-            clientSync: false,
-            type: "bool",
-            default: false
-        }
+        "minecraft:is_becoming_statue": { default: false, type: "bool" }
     },
     componentsGroups: {
         "minecraft:became_statue": [
@@ -63,9 +61,7 @@ export const CopperGolemTemplate = createBPEntity({
                     {
                         block: {
                             name: "minecraft:oxidized_copper_golem_statue",
-                            states: {
-                                "minecraft:cardinal_direction": "north"
-                            }
+                            states: { "minecraft:cardinal_direction": "north" }
                         },
                         filter: EntityFilters.anyOf(
                             EntityFilters.allOf(
@@ -81,9 +77,7 @@ export const CopperGolemTemplate = createBPEntity({
                     {
                         block: {
                             name: "minecraft:oxidized_copper_golem_statue",
-                            states: {
-                                "minecraft:cardinal_direction": "east"
-                            }
+                            states: { "minecraft:cardinal_direction": "east" }
                         },
                         filter: EntityFilters.allOf(
                             EntityFilters.yRotation(-135, "self", ">="),
@@ -93,9 +87,7 @@ export const CopperGolemTemplate = createBPEntity({
                     {
                         block: {
                             name: "minecraft:oxidized_copper_golem_statue",
-                            states: {
-                                "minecraft:cardinal_direction": "south"
-                            }
+                            states: { "minecraft:cardinal_direction": "south" }
                         },
                         filter: EntityFilters.allOf(
                             EntityFilters.yRotation(-45, "self", ">="),
@@ -105,9 +97,7 @@ export const CopperGolemTemplate = createBPEntity({
                     {
                         block: {
                             name: "minecraft:oxidized_copper_golem_statue",
-                            states: {
-                                "minecraft:cardinal_direction": "west"
-                            }
+                            states: { "minecraft:cardinal_direction": "west" }
                         },
                         filter: EntityFilters.allOf(
                             EntityFilters.yRotation(45, "self", ">="),
@@ -115,102 +105,60 @@ export const CopperGolemTemplate = createBPEntity({
                         )
                     }
                 ],
-                canPlace: EntityFilters.boolProperty("minecraft:is_becoming_statue", false),
+                canPlace: {
+                    domain: "minecraft:is_becoming_statue",
+                    test: "bool_property",
+                    value: false
+                },
                 chance: 0.0058,
                 priority: 1,
-                onPlace: {
-                    event: "minecraft:become_statue",
-                    target: "self"
-                },
-                xzRange: {
-                    min: 0,
-                    max: 0
-                },
-                yRange: {
-                    min: 0,
-                    max: 0
-                }
+                onPlace: { event: "minecraft:become_statue", target: "self" },
+                xzRange: 0,
+                yRange: 0
             })
         ],
         "minecraft:copper_oxidizing": [
             new BPEntityComponents.SetTimer({
                 looping: true,
                 time: [25200, 27600],
-                timeDownEvent: {
-                    event: "minecraft:oxidize_copper"
-                }
+                timeDownEvent: { event: "minecraft:oxidize_copper" }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetAnnotationOpenDoor(),
-        new BPEntityComponents.SetAttack({
-            damage: 2
-        }),
+        new BPEntityComponents.SetAttack({ damage: 2 }),
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 6,
             priority: 6
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 2,
-            speedMultiplier: 1.5
-        }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 7
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 5,
-            xzDist: 3
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 2, speedMultiplier: 1.5 }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 7 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 5, xzDist: 3 }),
         new BPEntityComponents.SetBehaviorTakeFlower({
             filters: EntityFilters.allOf(
                 EntityFilters.isDaytime(),
                 EntityFilters.boolProperty("minecraft:has_flower", false)
             ),
-            onTakeFlower: {
-                event: "minecraft:on_take_flower"
-            },
+            onTakeFlower: { event: "minecraft:on_take_flower" },
             priority: 4
         }),
         new BPEntityComponents.SetBehaviorTransportItems({
             sourceContainerTypes: [
-                {
-                    name: "minecraft:copper_chest"
-                },
-                {
-                    name: "minecraft:exposed_copper_chest"
-                },
-                {
-                    name: "minecraft:oxidized_copper_chest"
-                },
-                {
-                    name: "minecraft:waxed_copper_chest"
-                },
-                {
-                    name: "minecraft:waxed_exposed_copper_chest"
-                },
-                {
-                    name: "minecraft:waxed_oxidized_copper_chest"
-                },
-                {
-                    name: "minecraft:waxed_weathered_copper_chest"
-                },
-                {
-                    name: "minecraft:weathered_copper_chest"
-                }
+                { name: "minecraft:copper_chest" },
+                { name: "minecraft:exposed_copper_chest" },
+                { name: "minecraft:oxidized_copper_chest" },
+                { name: "minecraft:waxed_copper_chest" },
+                { name: "minecraft:waxed_exposed_copper_chest" },
+                { name: "minecraft:waxed_oxidized_copper_chest" },
+                { name: "minecraft:waxed_weathered_copper_chest" },
+                { name: "minecraft:weathered_copper_chest" }
             ],
             destinationContainerTypes: [
-                {
-                    name: "minecraft:chest"
-                },
-                {
-                    name: "minecraft:trapped_chest"
-                }
+                { name: "minecraft:chest" },
+                { name: "minecraft:trapped_chest" }
             ],
             maxStackSize: 16,
             searchStrategy: "nearest",
@@ -222,17 +170,11 @@ export const CopperGolemTemplate = createBPEntity({
             priority: 3
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.98,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.98, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                },
+                { cause: "fall", dealsDamage: "no" },
                 {
                     dealsDamage: "no",
                     onDamage: {
@@ -247,16 +189,10 @@ export const CopperGolemTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetEquipment({
             slotDropChance: [
-                {
-                    dropChance: 1,
-                    slot: "slot.weapon.mainhand"
-                }
+                { dropChance: 1, slot: "slot.weapon.mainhand" }
             ]
         }),
-        new BPEntityComponents.SetHealth({
-            max: 12,
-            value: 12
-        }),
+        new BPEntityComponents.SetHealth({ max: 12, value: 12 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -278,9 +214,7 @@ export const CopperGolemTemplate = createBPEntity({
                             EntityFilters.hasEquipment("honeycomb", "hand", "other")
                         )
                     },
-                    particleOnStart: {
-                        "copper_event": "wax_on"
-                    },
+                    particleOnStart: { copperEvent: "wax_on" },
                     useItem: true,
                     swing: true
                 },
@@ -296,9 +230,7 @@ export const CopperGolemTemplate = createBPEntity({
                             EntityFilters.hasEquipmentTag("minecraft:is_axe", "hand", "other")
                         )
                     },
-                    particleOnStart: {
-                        "copper_event": "scrape"
-                    },
+                    particleOnStart: { copperEvent: "scrape" },
                     swing: true
                 },
                 {
@@ -312,9 +244,7 @@ export const CopperGolemTemplate = createBPEntity({
                             EntityFilters.hasEquipmentTag("minecraft:is_axe", "hand", "other")
                         )
                     },
-                    particleOnStart: {
-                        "copper_event": "wax_off"
-                    },
+                    particleOnStart: { copperEvent: "wax_off" },
                     swing: true
                 },
                 {
@@ -333,9 +263,7 @@ export const CopperGolemTemplate = createBPEntity({
                     playSounds: ["shear"],
                     cooldown: 2.5,
                     hurtItem: 1,
-                    spawnItems: {
-                        table: "loot_tables/entities/copper_golem_shear.json"
-                    },
+                    spawnItems: { table: "loot_tables/entities/copper_golem_shear.json" },
                     onInteract: {
                         event: "minecraft:on_sheared",
                         filters: EntityFilters.allOf(
@@ -356,12 +284,8 @@ export const CopperGolemTemplate = createBPEntity({
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetLeashable(),
         new BPEntityComponents.SetLeashableTo(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/copper_golem.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.2
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/copper_golem.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.2 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -381,16 +305,9 @@ export const CopperGolemTemplate = createBPEntity({
     ],
     events: {
         "minecraft:become_statue": {
-            dropItem: {
-                slot: "slot.weapon.mainhand"
-            },
-            setProperty: {
-                "minecraft:is_becoming_statue": true
-            },
-            trigger: {
-                event: "minecraft:serialize_entity",
-                target: "block"
-            }
+            dropItem: { slot: "slot.weapon.mainhand" },
+            setProperty: { "minecraft:is_becoming_statue": true },
+            trigger: { event: "minecraft:serialize_entity", target: "block" }
         },
         "minecraft:begin_oxidizing": {
             add: {
@@ -398,56 +315,35 @@ export const CopperGolemTemplate = createBPEntity({
             }
         },
         "minecraft:from_player_weathered": {
-            setProperty: {
-                "minecraft:oxidation_level": "weathered"
-            },
+            setProperty: { "minecraft:oxidation_level": "weathered" },
             trigger: "minecraft:from_player_spawned"
         },
         "minecraft:from_player_default": {
-            setProperty: {
-                "minecraft:oxidation_level": "unoxidized"
-            },
+            setProperty: { "minecraft:oxidation_level": "unoxidized" },
             trigger: "minecraft:from_player_spawned"
         },
-        "minecraft:entity_spawned": {
-            trigger: "minecraft:begin_oxidizing"
-        },
+        "minecraft:entity_spawned": { trigger: "minecraft:begin_oxidizing" },
         "minecraft:from_player_exposed": {
-            setProperty: {
-                "minecraft:oxidation_level": "exposed"
-            },
+            setProperty: { "minecraft:oxidation_level": "exposed" },
             trigger: "minecraft:from_player_spawned"
         },
         "minecraft:transport_items.start_take_succeed": {
-            setProperty: {
-                "minecraft:chest_interaction": "take"
-            }
+            setProperty: { "minecraft:chest_interaction": "take" }
         },
         "minecraft:from_player_spawned": {
             trigger: "minecraft:begin_oxidizing",
-            playSound: {
-                sound: "spawn"
-            }
+            playSound: { sound: "spawn" }
         },
         "minecraft:from_player_oxidized": {
             trigger: "minecraft:maximum_oxidation",
-            playSound: {
-                sound: "spawn"
-            },
-            setProperty: {
-                "minecraft:oxidation_level": "oxidized"
-            }
+            playSound: { sound: "spawn" },
+            setProperty: { "minecraft:oxidation_level": "oxidized" }
         },
         "minecraft:transport_items.stop_interaction": {
-            setProperty: {
-                "minecraft:chest_interaction": "none"
-            }
+            setProperty: { "minecraft:chest_interaction": "none" }
         },
         "minecraft:from_serialized_entity": {
-            setProperty: {
-                "minecraft:is_becoming_statue": false,
-                "minecraft:oxidation_level": "unoxidized"
-            },
+            setProperty: { "minecraft:is_becoming_statue": false, "minecraft:oxidation_level": "unoxidized" },
             trigger: "minecraft:restart_oxidation_timer"
         },
         "minecraft:maximum_oxidation": {
@@ -459,71 +355,51 @@ export const CopperGolemTemplate = createBPEntity({
             }
         },
         "minecraft:on_sheared": {
-            setProperty: {
-                "minecraft:has_flower": false
-            }
+            setProperty: { "minecraft:has_flower": false }
         },
         "minecraft:on_take_flower": {
-            setProperty: {
-                "minecraft:has_flower": true
-            }
+            setProperty: { "minecraft:has_flower": true }
         },
         "minecraft:oxidize_copper": {
             firstValid: [
                 {
                     filters: EntityFilters.enumProperty("minecraft:oxidation_level", "unoxidized"),
-                    setProperty: {
-                        "minecraft:oxidation_level": "exposed"
-                    }
+                    setProperty: { "minecraft:oxidation_level": "exposed" }
                 },
                 {
                     filters: EntityFilters.enumProperty("minecraft:oxidation_level", "exposed"),
-                    setProperty: {
-                        "minecraft:oxidation_level": "weathered"
-                    }
+                    setProperty: { "minecraft:oxidation_level": "weathered" }
                 },
                 {
                     filters: EntityFilters.enumProperty("minecraft:oxidation_level", "weathered"),
-                    setProperty: {
-                        "minecraft:oxidation_level": "oxidized"
-                    },
+                    setProperty: { "minecraft:oxidation_level": "oxidized" },
                     trigger: "minecraft:maximum_oxidation"
                 }
             ]
         },
         "minecraft:remove_oxidation_layer": {
             sequence: [
-                {
-                    trigger: "minecraft:restart_oxidation_timer"
-                },
+                { trigger: "minecraft:restart_oxidation_timer" },
                 {
                     firstValid: [
                         {
                             filters: EntityFilters.enumProperty("minecraft:oxidation_level", "exposed"),
-                            setProperty: {
-                                "minecraft:oxidation_level": "unoxidized"
-                            }
+                            setProperty: { "minecraft:oxidation_level": "unoxidized" }
                         },
                         {
                             filters: EntityFilters.enumProperty("minecraft:oxidation_level", "weathered"),
-                            setProperty: {
-                                "minecraft:oxidation_level": "exposed"
-                            }
+                            setProperty: { "minecraft:oxidation_level": "exposed" }
                         },
                         {
                             filters: EntityFilters.enumProperty("minecraft:oxidation_level", "oxidized"),
-                            setProperty: {
-                                "minecraft:oxidation_level": "weathered"
-                            }
+                            setProperty: { "minecraft:oxidation_level": "weathered" }
                         }
                     ]
                 }
             ]
         },
         "minecraft:transport_items.start_place_fail": {
-            setProperty: {
-                "minecraft:chest_interaction": "put_fail"
-            }
+            setProperty: { "minecraft:chest_interaction": "put_fail" }
         },
         "minecraft:restart_oxidation_timer": {
             add: {
@@ -537,23 +413,14 @@ export const CopperGolemTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:became_statue"]
             },
-            trigger: {
-                event: "minecraft:randomize_pose",
-                target: "block"
-            },
-            playSound: {
-                sound: "deactivate"
-            }
+            trigger: { event: "minecraft:randomize_pose", target: "block" },
+            playSound: { sound: "deactivate" }
         },
         "minecraft:transport_items.start_take_fail": {
-            setProperty: {
-                "minecraft:chest_interaction": "take_fail"
-            }
+            setProperty: { "minecraft:chest_interaction": "take_fail" }
         },
         "minecraft:transport_items.start_place_succeed": {
-            setProperty: {
-                "minecraft:chest_interaction": "put"
-            }
+            setProperty: { "minecraft:chest_interaction": "put" }
         },
         "minecraft:wax_off": {
             sequence: [
@@ -573,19 +440,15 @@ export const CopperGolemTemplate = createBPEntity({
                     ]
                 },
                 {
-                    setProperty: {
-                        "minecraft:is_waxed": false
-                    }
+                    setProperty: { "minecraft:is_waxed": false }
                 }
             ]
         },
         "minecraft:wax_on": {
-            setProperty: {
-                "minecraft:is_waxed": true
-            },
+            setProperty: { "minecraft:is_waxed": true },
             remove: {
                 componentGroups: ["minecraft:copper_oxidizing", "minecraft:becoming_statue"]
             }
         }
-    }
+    },
 });

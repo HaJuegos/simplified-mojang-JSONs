@@ -46,6 +46,7 @@ export const ColdOceanBiomeTemplate = createBPBiome({
                 "ocean",
                 "overworld",
                 "spawns_cold_variant_farm_animals",
+                "spawns_cold_variant_frogs",
                 "fast_fishing",
                 "high_seas"
             ]

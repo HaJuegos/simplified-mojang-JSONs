@@ -43,6 +43,7 @@ export const ExtremeHillsPlusTreesBiomeTemplate = createBPBiome({
                 "mountain",
                 "overworld",
                 "spawns_cold_variant_farm_animals",
+                "spawns_cold_variant_frogs",
                 "has_structure_abandoned_camp"
             ]
         })

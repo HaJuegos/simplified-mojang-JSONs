@@ -43,7 +43,8 @@ export const ColdTaigaMutatedBiomeTemplate = createBPBiome({
                 "mutated",
                 "taiga",
                 "overworld_generation",
-                "spawns_cold_variant_farm_animals"
+                "spawns_cold_variant_farm_animals",
+                "spawns_cold_variant_frogs"
             ]
         })
     ]

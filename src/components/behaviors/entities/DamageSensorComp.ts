@@ -3,7 +3,7 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { EntityDamageType, EntityFilter, EntityFilterTrigger } from "../../../types/EntityFilters";
 
 interface DamageSensorData extends BPComponent {
-    triggers: TriggerDamageTypes[];
+    triggers: TriggerDamageTypes | TriggerDamageTypes[];
 }
 
 interface TriggerDamageTypes {

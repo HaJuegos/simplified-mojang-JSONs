@@ -1,14 +1,14 @@
-import { MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Champivaca para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Mooshroom para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 03-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const MooshroomTemplate = createBPEntity({
     id: MinecraftEntityTypes.Mooshroom,
@@ -19,61 +19,42 @@ export const MooshroomTemplate = createBPEntity({
     },
     componentsGroups: {
         "minecraft:mooshroom_become_cow": [
-            new BPEntityComponents.SetTransformation({
-                into: "minecraft:cow"
-            })
+            new BPEntityComponents.SetTransformation({ into: "minecraft:cow" })
         ],
         "minecraft:cow_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: "wheat",
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
-                seats: [
-                    {
-                        position: [0, 1, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 1, 0]
+                }]
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 6,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 6, speedMultiplier: 1.1 })
         ],
         "minecraft:cow_adult": [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/mooshroom.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/mooshroom.json" }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
-                seats: [
-                    {
-                        position: [0, 1.15, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 1.15, 0]
+                }]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 breedItems: ["wheat"],
@@ -93,9 +74,7 @@ export const MooshroomTemplate = createBPEntity({
                             event: "minecraft:flowerless",
                             target: "self"
                         },
-                        addItems: {
-                            table: "loot_tables/gameplay/entities/mooshroom_milking.json"
-                        },
+                        addItems: { table: "loot_tables/gameplay/entities/mooshroom_milking.json" },
                         useItem: true,
                         swing: true,
                         playSounds: ["milk_suspiciously"],
@@ -271,53 +250,21 @@ export const MooshroomTemplate = createBPEntity({
                     },
                     {
                         onInteract: {
-                            filters: {
-                                any_of: [
-                                    {
-                                        test: "has_equipment",
-                                        subject: "other",
-                                        domain: "hand",
-                                        value: "red_tulip"
-                                    },
-                                    {
-                                        test: "has_equipment",
-                                        subject: "other",
-                                        domain: "hand",
-                                        value: "orange_tulip"
-                                    },
-                                    {
-                                        test: "has_equipment",
-                                        subject: "other",
-                                        domain: "hand",
-                                        value: "white_tulip"
-                                    },
-                                    {
-                                        test: "has_equipment",
-                                        subject: "other",
-                                        domain: "hand",
-                                        value: "pink_tulip"
-                                    }
-                                ],
-                                all_of: [
-                                    {
-                                        test: "is_family",
-                                        subject: "other",
-                                        value: "player"
-                                    },
-                                    {
-                                        test: "is_variant",
-                                        subject: "self",
-                                        operator: "==",
-                                        value: 1
-                                    },
-                                    {
-                                        test: "is_mark_variant",
-                                        subject: "self",
-                                        operator: "!=",
-                                        value: 2
-                                    }
-                                ]
-                            },
+                            filters: EntityFilters.allOf(
+                                EntityFilters.isFamily('player', 'other'),
+                                EntityFilters.isMarkVariant(1),
+                                EntityFilters.isMarkVariant(2, 'self', '!='),
+                                EntityFilters.anyOf(
+                                    EntityFilters.hasEquipment('red_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('orange_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('white_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('red_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('red_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('red_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('red_tulip', 'hand', 'other'),
+                                    EntityFilters.hasEquipment('pink_tulip', 'hand', 'other'),
+                                )
+                            ),
                             event: "minecraft:ate_tulip",
                             target: "self"
                         },
@@ -429,9 +376,7 @@ export const MooshroomTemplate = createBPEntity({
                         swing: true,
                         hurtItem: 1,
                         playSounds: ["shear"],
-                        spawnItems: {
-                            table: "loot_tables/entities/mooshroom_shear.json"
-                        },
+                        spawnItems: { table: "loot_tables/entities/mooshroom_shear.json" },
                         particleOnStart: {
                             particleType: "largeexplode",
                             particleYOffset: 0.25,
@@ -454,9 +399,7 @@ export const MooshroomTemplate = createBPEntity({
                         swing: true,
                         hurtItem: 1,
                         playSounds: ["shear"],
-                        spawnItems: {
-                            table: "loot_tables/entities/brown_mooshroom_shear.json"
-                        },
+                        spawnItems: { table: "loot_tables/entities/brown_mooshroom_shear.json" },
                         particleOnStart: {
                             particleType: "largeexplode",
                             particleYOffset: 0.25,
@@ -468,13 +411,13 @@ export const MooshroomTemplate = createBPEntity({
                     {
                         onInteract: {
                             filters: EntityFilters.allOf(
-                                EntityFilters.hasEquipment(MinecraftItemTypes.Bucket, "hand", "other"),
+                                EntityFilters.hasEquipment("bucket:0", "hand", "other"),
                                 EntityFilters.isFamily("player", "other")
                             )
                         },
                         useItem: true,
                         swing: true,
-                        transformToItem: MinecraftItemTypes.Bucket,
+                        transformToItem: "bucket:1",
                         playSounds: ["milk"],
                         interactText: "action.interact.milk"
                     }
@@ -482,91 +425,57 @@ export const MooshroomTemplate = createBPEntity({
             })
         ],
         "minecraft:mooshroom_fed_nothing": [
-            new BPEntityComponents.SetMarkVariant({
-                value: -1
-            })
+            new BPEntityComponents.SetMarkVariant({ value: -1 })
         ],
         "minecraft:mooshroom_brown_fed_poppy": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 0 })
         ],
         "minecraft:mooshroom_brown_fed_cornflower": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 1 })
         ],
         "minecraft:mooshroom_brown_fed_tulips": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 2 })
         ],
         "minecraft:mooshroom_brown_fed_azure_bluet": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 3 })
         ],
         "minecraft:mooshroom_brown_fed_lily_of_the_valley": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 4 })
         ],
         "minecraft:mooshroom_brown_fed_dandelion": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 5 })
         ],
         "minecraft:mooshroom_brown_fed_blue_orchid": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 6
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 6 })
         ],
         "minecraft:mooshroom_brown_fed_allium": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 7
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 7 })
         ],
         "minecraft:mooshroom_brown_fed_oxeye_daisy": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 8
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 8 })
         ],
         "minecraft:mooshroom_brown_fed_wither_rose": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 9
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 9 })
         ],
         "minecraft:mooshroom_brown_fed_torchflower": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 10
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 10 })
         ],
         "minecraft:mooshroom_brown_fed_open_eyeblossom": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 11
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 11 })
         ],
         "minecraft:mooshroom_brown_fed_closed_eyeblossom": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 12
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 12 })
         ],
         "minecraft:mooshroom_red": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:mooshroom_brown": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ]
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:mooshroom": "minecraft:mooshroom"
-            },
+            offspringPairs: { "minecraft:mooshroom": "minecraft:mooshroom" },
             denyParentsVariant: {
                 chance: 0.00098,
                 minVariant: 0,
@@ -578,22 +487,11 @@ export const MooshroomTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["mushroomcow", "mob"]
         }),
-        new BPEntityComponents.SetMarkVariant({
-            value: -1
-        }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.9,
-            height: 1.3
-        }),
+        new BPEntityComponents.SetMarkVariant({ value: -1 }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.9, height: 1.3 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 10,
-            max: 10
-        }),
+        new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -603,9 +501,7 @@ export const MooshroomTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidWater: true,
@@ -619,44 +515,28 @@ export const MooshroomTemplate = createBPEntity({
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.25
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 2,
             speedMultiplier: 1.5,
             targetDist: 0,
             trackTarget: true
         }),
-        new BPEntityComponents.SetBehaviorBreed({
-            priority: 3,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 4,
             speedMultiplier: 1.25,
             items: ["wheat"]
         }),
-        new BPEntityComponents.SetBehaviorFollowParent({
-            priority: 5,
-            speedMultiplier: 1.1
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.8
-        }),
+        new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 1.1 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.8 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -689,7 +569,7 @@ export const MooshroomTemplate = createBPEntity({
         })
     ],
     events: {
-        "become_cow": {
+        become_cow: {
             add: {
                 componentGroups: ["minecraft:mooshroom_become_cow"]
             }
@@ -829,5 +709,5 @@ export const MooshroomTemplate = createBPEntity({
                 componentGroups: ["minecraft:mooshroom_red", "minecraft:cow_adult"]
             }
         }
-    }
+    },
 });

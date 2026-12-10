@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Hoglin para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const HoglinTemplate = createBPEntity({
     id: MinecraftEntityTypes.Hoglin,
@@ -18,7 +18,7 @@ export const HoglinTemplate = createBPEntity({
         isSummonable: true
     },
     componentsGroups: {
-        "zombification_sensor": [
+        zombification_sensor: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: {
                     filters: EntityFilters.inNether(false, "self", "=="),
@@ -26,7 +26,7 @@ export const HoglinTemplate = createBPEntity({
                 }
             })
         ],
-        "start_zombification": [
+        start_zombification: [
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: {
@@ -37,41 +37,30 @@ export const HoglinTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 15,
-                timeDownEvent: {
-                    event: "become_zombie_event"
-                }
+                timeDownEvent: { event: "become_zombie_event" }
             })
         ],
-        "become_zombie": [
+        become_zombie: [
             new BPEntityComponents.SetTransformation({
                 into: "minecraft:zoglin",
-                transformationSound: "mob.hoglin.converted_to_zombified",
+                transformationSound: ["mob.hoglin.converted_to_zombified"],
                 keepLevel: true
             })
         ],
-        "angry_hoglin": [
+        angry_hoglin: [
             new BPEntityComponents.SetAngry({
                 duration: 10,
                 broadcastAnger: true,
                 broadcastRange: 16,
-                calmEvent: {
-                    event: "become_calm_event",
-                    target: "self"
-                },
+                calmEvent: { event: "become_calm_event", target: "self" },
                 angrySoundId: "angry",
-                soundInterval: {
-                    range_min: 2,
-                    range_max: 5
-                }
+                soundInterval: { rangeMin: 2, rangeMax: 5 }
             })
         ],
-        "attack_cooldown": [
+        attack_cooldown: [
             new BPEntityComponents.SetAttackCooldown({
                 attackCooldownTime: [10, 15],
-                attackCooldownCompleteEvent: {
-                    event: "attack_cooldown_complete_event",
-                    target: "self"
-                }
+                attackCooldownCompleteEvent: { event: "attack_cooldown_complete_event", target: "self" }
             })
         ],
         "minecraft:hoglin_baby": [
@@ -79,25 +68,16 @@ export const HoglinTemplate = createBPEntity({
                 family: ["hoglin", "hoglin_baby", "mob"]
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetMovement({
-                value: 0.36
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.36 }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 priority: 4,
                 speedMultiplier: 1,
                 trackTarget: true,
                 cooldownTime: 0.75
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 1
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.7,
-                width: 1.5
-            }),
+            new BPEntityComponents.SetAttack({ damage: 1 }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.7, width: 1.5 }),
             new BPEntityComponents.SetCustomHitTest({
                 hitboxes: [
                     {
@@ -112,15 +92,9 @@ export const HoglinTemplate = createBPEntity({
                 feedItemsToGrow: ["crimson_fungus"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 6,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 6, speedMultiplier: 1 }),
             new BPEntityComponents.SetRideable({
                 seatCount: 3,
                 familyTypes: ["piglin"],
@@ -139,20 +113,12 @@ export const HoglinTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1 })
         ],
         "minecraft:hoglin_adult": [
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.4,
-                height: 1.4
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.4 }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetMovement({
-                value: 0.3
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.3 }),
             new BPEntityComponents.SetCustomHitTest({
                 hitboxes: [
                     {
@@ -169,16 +135,9 @@ export const HoglinTemplate = createBPEntity({
                     EntityFilters.isFamily("hoglin")
                 )
             }),
-            new BPEntityComponents.SetBehaviorHurtByTarget({
-                priority: 2
-            }),
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "become_angry_event",
-                target: "self"
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/hoglin.json"
-            }),
+            new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 2 }),
+            new BPEntityComponents.SetOnTargetAcquired({ event: "become_angry_event", target: "self" }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/hoglin.json" }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 priority: 4,
                 speedMultiplier: 1,
@@ -188,25 +147,27 @@ export const HoglinTemplate = createBPEntity({
             new BPEntityComponents.SetAttack({
                 damage: [3, 9]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 0.6
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 0.6 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
-                loveFilters: EntityFilters.hasComponent("minecraft:attack_cooldown", "self", "not"),
+                loveFilters: {
+                    test: "has_component",
+                    subject: "self",
+                    operator: "not",
+                    value: "minecraft:attack_cooldown"
+                },
                 breedsWith: {
                     "minecraft:hoglin": {}
                 },
                 breedItems: ["crimson_fungus"]
             })
         ],
-        "unhuntable_adult": [
+        unhuntable_adult: [
             new BPEntityComponents.SetTypeFamily({
                 family: ["hoglin", "hoglin_adult", "mob"]
             })
         ],
-        "huntable_adult": [
+        huntable_adult: [
             new BPEntityComponents.SetTypeFamily({
                 family: ["hoglin", "hoglin_adult", "hoglin_huntable", "mob"]
             })
@@ -216,22 +177,12 @@ export const HoglinTemplate = createBPEntity({
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:hoglin": "minecraft:hoglin"
-            }
+            offspringPairs: { "minecraft:hoglin": "minecraft:hoglin" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetHealth({
-            value: 40,
-            max: 40
-        }),
-        new BPEntityComponents.SetExperienceReward({
-            onBred: "Math.Random(1,7)",
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0`
-        }),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 0.6
-        }),
+        new BPEntityComponents.SetHealth({ value: 40, max: 40 }),
+        new BPEntityComponents.SetExperienceReward({ onBred: "Math.Random(1,7)", onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0` }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 0.6 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             priority: 4,
             withinRadius: 16,
@@ -246,10 +197,7 @@ export const HoglinTemplate = createBPEntity({
             ],
             mustSee: true
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -274,10 +222,7 @@ export const HoglinTemplate = createBPEntity({
                 }
             ],
             avoidMobSound: "retreat",
-            soundInterval: {
-                min: 2,
-                max: 5
-            }
+            soundInterval: { min: 2, max: 5 }
         }),
         new BPEntityComponents.SetBehaviorAvoidBlock({
             priority: 1,
@@ -287,17 +232,15 @@ export const HoglinTemplate = createBPEntity({
             walkSpeedModifier: 1,
             sprintSpeedModifier: 1,
             avoidBlockSound: "retreat",
-            soundInterval: {
-                min: 2,
-                max: 5
-            },
+            soundInterval: { min: 2, max: 5 },
             targetSelectionMethod: "nearest",
-            targetBlocks: ["minecraft:warped_fungus", "minecraft:portal", "minecraft:respawn_anchor"],
+            targetBlocks: [
+                "minecraft:warped_fungus",
+                "minecraft:portal",
+                "minecraft:respawn_anchor"
+            ],
             onEscape: [
-                {
-                    event: "escaped_event",
-                    target: "self"
-                }
+                { event: "escaped_event", target: "self" }
             ]
         }),
         new BPEntityComponents.SetNavigationWalk({
@@ -308,21 +251,13 @@ export const HoglinTemplate = createBPEntity({
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetLeashable(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 0.4
-        }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 0.4 }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 8,
             lookDistance: 6,
@@ -337,30 +272,22 @@ export const HoglinTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 95,
-                    trigger: "spawn_adult"
-                },
-                {
-                    weight: 5,
-                    trigger: "spawn_baby"
-                }
+                { weight: 95, trigger: "spawn_adult" },
+                { weight: 5, trigger: "spawn_baby" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "spawn_baby"
-        },
-        "spawn_adult": {
+        "minecraft:entity_born": { trigger: "spawn_baby" },
+        spawn_adult: {
             add: {
                 componentGroups: ["minecraft:hoglin_adult", "huntable_adult", "zombification_sensor"]
             }
         },
-        "spawn_baby": {
+        spawn_baby: {
             add: {
                 componentGroups: ["minecraft:hoglin_baby", "zombification_sensor"]
             }
         },
-        "stop_zombification_event": {
+        stop_zombification_event: {
             add: {
                 componentGroups: ["zombification_sensor"]
             },
@@ -368,12 +295,12 @@ export const HoglinTemplate = createBPEntity({
                 componentGroups: ["start_zombification"]
             }
         },
-        "become_zombie_event": {
+        become_zombie_event: {
             add: {
                 componentGroups: ["become_zombie"]
             }
         },
-        "start_zombification_event": {
+        start_zombification_event: {
             add: {
                 componentGroups: ["start_zombification"]
             },
@@ -381,7 +308,7 @@ export const HoglinTemplate = createBPEntity({
                 componentGroups: ["zombification_sensor"]
             }
         },
-        "spawn_adult_unhuntable": {
+        spawn_adult_unhuntable: {
             add: {
                 componentGroups: ["minecraft:hoglin_adult", "unhuntable_adult", "zombification_sensor"]
             }
@@ -394,17 +321,17 @@ export const HoglinTemplate = createBPEntity({
                 componentGroups: ["minecraft:hoglin_adult", "huntable_adult"]
             }
         },
-        "become_angry_event": {
+        become_angry_event: {
             add: {
                 componentGroups: ["angry_hoglin"]
             }
         },
-        "become_calm_event": {
+        become_calm_event: {
             remove: {
                 componentGroups: ["angry_hoglin"]
             }
         },
-        "escaped_event": {
+        escaped_event: {
             add: {
                 componentGroups: ["attack_cooldown"]
             },
@@ -412,10 +339,10 @@ export const HoglinTemplate = createBPEntity({
                 componentGroups: ["angry_hoglin"]
             }
         },
-        "attack_cooldown_complete_event": {
+        attack_cooldown_complete_event: {
             remove: {
                 componentGroups: ["attack_cooldown"]
             }
         }
-    }
+    },
 });

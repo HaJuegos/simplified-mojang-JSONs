@@ -6,9 +6,9 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Zorro para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Fox para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FoxTemplate = createBPEntity({
     id: MinecraftEntityTypes.Fox,
@@ -20,41 +20,25 @@ export const FoxTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:fox_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.72,
-                height: 0.84
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ width: 0.72, height: 0.84 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: ["sweet_berries", "glow_berries"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 9,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 9, speedMultiplier: 1.1 })
         ],
         "minecraft:fox_adult": [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/fox.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/fox.json" }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 breedItems: ["sweet_berries", "glow_berries"],
@@ -62,19 +46,13 @@ export const FoxTemplate = createBPEntity({
                     "minecraft:fox": {}
                 }
             }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.6,
-                height: 0.7
-            })
+            new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 0.7 })
         ],
         "minecraft:fox_with_item": [
             new BPEntityComponents.SetEquipment({
                 table: "loot_tables/entities/fox_equipment.json",
                 slotDropChance: [
-                    {
-                        slot: "slot.weapon.mainhand",
-                        dropChance: 1
-                    }
+                    { slot: "slot.weapon.mainhand", dropChance: 1 }
                 ]
             })
         ],
@@ -85,17 +63,11 @@ export const FoxTemplate = createBPEntity({
                 withinRadius: 25,
                 mustSee: false,
                 aggroSound: "mad",
-                onDefendStart: {
-                    event: "minecraft:fox_configure_defending",
-                    target: "self"
-                }
+                onDefendStart: { event: "minecraft:fox_configure_defending", target: "self" }
             })
         ],
         "minecraft:docile_fox": [
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1.25
-            }),
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 priority: 10,
                 trackTarget: true,
@@ -108,10 +80,7 @@ export const FoxTemplate = createBPEntity({
                 trackTarget: true,
                 requireCompletePath: true
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 2,
-                speedMultiplier: 1.25
-            }),
+            new BPEntityComponents.SetBehaviorPanic({ priority: 2, speedMultiplier: 1.25 }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
                     {
@@ -132,9 +101,7 @@ export const FoxTemplate = createBPEntity({
             })
         ],
         "minecraft:fox_red": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            }),
+            new BPEntityComponents.SetVariant({ value: 0 }),
             new BPEntityComponents.SetBehaviorNearestPrioritizedAttackableTarget({
                 priority: 6,
                 attackInterval: 2,
@@ -178,9 +145,7 @@ export const FoxTemplate = createBPEntity({
             })
         ],
         "minecraft:fox_arctic": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            }),
+            new BPEntityComponents.SetVariant({ value: 1 }),
             new BPEntityComponents.SetBehaviorNearestPrioritizedAttackableTarget({
                 priority: 6,
                 attackInterval: 2,
@@ -255,10 +220,7 @@ export const FoxTemplate = createBPEntity({
                         filters: EntityFilters.weatherAtPosition("thunderstorm"),
                         event: "minecraft:fox_configure_thunderstorm"
                     },
-                    {
-                        filters: EntityFilters.isDaytime(false),
-                        event: "minecraft:fox_configure_night"
-                    }
+                    { filters: EntityFilters.isDaytime(false), event: "minecraft:fox_configure_night" }
                 ]
             }),
             new BPEntityComponents.SetBehaviorNap({
@@ -292,10 +254,7 @@ export const FoxTemplate = createBPEntity({
                         filters: EntityFilters.weatherAtPosition("thunderstorm"),
                         event: "minecraft:fox_configure_thunderstorm"
                     },
-                    {
-                        filters: EntityFilters.isDaytime(),
-                        event: "minecraft:fox_configure_day"
-                    }
+                    { filters: EntityFilters.isDaytime(), event: "minecraft:fox_configure_day" }
                 ]
             }),
             new BPEntityComponents.SetBehaviorStrollTowardsVillage({
@@ -308,33 +267,25 @@ export const FoxTemplate = createBPEntity({
             })
         ],
         "minecraft:fox_ambient_normal": [
-            new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient"
-            })
+            new BPEntityComponents.SetAmbientSoundInterval({ soundEvent: "ambient" })
         ],
         "minecraft:fox_ambient_sleep": [
-            new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "sleep"
-            })
+            new BPEntityComponents.SetAmbientSoundInterval({ soundEvent: "sleep" })
         ],
         "minecraft:fox_ambient_night": [
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "screech",
+                soundEvent: "screech",
                 minRandomCooldownSound: 80,
                 maxRandomCooldownSound: 160
             })
         ],
         "minecraft:fox_ambient_defending_target": [
-            new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "mad"
-            })
+            new BPEntityComponents.SetAmbientSoundInterval({ soundEvent: "mad" })
         ]
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:fox": "minecraft:fox"
-            }
+            offspringPairs: { "minecraft:fox": "minecraft:fox" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
@@ -342,13 +293,8 @@ export const FoxTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["fox", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetEquipItem({
-            canWearArmor: false
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetEquipItem({ canWearArmor: false }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidWater: true,
@@ -357,15 +303,9 @@ export const FoxTemplate = createBPEntity({
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.6,
-            height: 0.7
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 0.7 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 10,
-            max: 10
-        }),
+        new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -375,12 +315,8 @@ export const FoxTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
-        new BPEntityComponents.SetAttack({
-            damage: 2
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
+        new BPEntityComponents.SetAttack({ damage: 2 }),
         new BPEntityComponents.SetShareables({
             singularPickup: true,
             allItems: true,
@@ -406,9 +342,7 @@ export const FoxTemplate = createBPEntity({
         new BPEntityComponents.SetDamageSensor({
             triggers: [
                 {
-                    onDamage: {
-                        filters: EntityFilters.isBlock("minecraft:sweet_berry_bush", "block")
-                    },
+                    onDamage: { filters: EntityFilters.isBlock("minecraft:sweet_berry_bush", "block") },
                     dealsDamage: "no"
                 }
             ]
@@ -416,12 +350,8 @@ export const FoxTemplate = createBPEntity({
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 2
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 2 }),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             priority: 5,
             entityTypes: [
@@ -458,7 +388,12 @@ export const FoxTemplate = createBPEntity({
             interestTime: 2,
             stuckTime: 2,
             strikeDist: 2,
-            stuckBlocks: EntityFilters.isBlock("snow_layer", "block", "==")
+            stuckBlocks: {
+                test: "is_block",
+                subject: "block",
+                operator: "==",
+                value: "snow_layer"
+            }
         }),
         new BPEntityComponents.SetBehaviorPickupItems({
             priority: 11,
@@ -466,10 +401,7 @@ export const FoxTemplate = createBPEntity({
             goalRadius: 2,
             speedMultiplier: 0.5
         }),
-        new BPEntityComponents.SetBehaviorEatCarriedItem({
-            priority: 12,
-            delayBeforeEating: 28
-        }),
+        new BPEntityComponents.SetBehaviorEatCarriedItem({ priority: 12, delayBeforeEating: 28 }),
         new BPEntityComponents.SetBehaviorRandomLookAroundAndSit({
             priority: 12,
             minLookCount: 2,
@@ -492,22 +424,15 @@ export const FoxTemplate = createBPEntity({
             maxToEat: 0,
             initialEatDelay: 2
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 13,
-            speedMultiplier: 0.8
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 13, speedMultiplier: 0.8 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 14,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 15
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 15 }),
         new BPEntityComponents.SetLeashable(),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.6
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.6 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -516,10 +441,7 @@ export const FoxTemplate = createBPEntity({
             minDelaySecs: 0,
             maxDelaySecs: 0,
             scheduledEvents: [
-                {
-                    filters: EntityFilters.allOf(EntityFilters.isSleeping()),
-                    event: "minecraft:ambient_sleep"
-                },
+                { filters: EntityFilters.isSleeping(), event: "minecraft:ambient_sleep" },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.isDaytime(false),
@@ -541,14 +463,8 @@ export const FoxTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetEnvironmentSensor({
             triggers: [
-                {
-                    filters: EntityFilters.isDaytime(false),
-                    event: "minecraft:fox_configure_night"
-                },
-                {
-                    filters: EntityFilters.isDaytime(),
-                    event: "minecraft:fox_configure_day"
-                }
+                { filters: EntityFilters.isDaytime(false), event: "minecraft:fox_configure_night" },
+                { filters: EntityFilters.isDaytime(), event: "minecraft:fox_configure_day" }
             ]
         }),
         new BPEntityComponents.SetBlockClimber()
@@ -561,7 +477,11 @@ export const FoxTemplate = createBPEntity({
                         {
                             weight: 95,
                             add: {
-                                componentGroups: ["minecraft:fox_adult", "minecraft:fox_with_item", "minecraft:docile_fox"]
+                                componentGroups: [
+                                    "minecraft:fox_adult",
+                                    "minecraft:fox_with_item",
+                                    "minecraft:docile_fox"
+                                ]
                             }
                         },
                         {
@@ -662,5 +582,5 @@ export const FoxTemplate = createBPEntity({
                 componentGroups: ["minecraft:docile_fox", "minecraft:fox_night"]
             }
         }
-    }
+    },
 });

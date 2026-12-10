@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,40 +8,28 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Salmon para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SalmonTemplate = createBPEntity({
     id: MinecraftEntityTypes.Salmon,
     description: {
         spawnCategory: SpawnCategoryEntities.WaterAmbient,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {
-        "scale_large": [
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/salmon_large.json"
-            }),
-            new BPEntityComponents.SetScale({
-                value: 1.5
-            })
+        scale_large: [
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/salmon_large.json" }),
+            new BPEntityComponents.SetScale({ value: 1.5 })
         ],
-        "scale_normal": [
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/salmon_normal.json"
-            }),
-            new BPEntityComponents.SetScale({
-                value: 1
-            })
+        scale_normal: [
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/salmon_normal.json" }),
+            new BPEntityComponents.SetScale({ value: 1 })
         ],
-        "scale_small": [
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/salmon_normal.json"
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            })
+        scale_small: [
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/salmon_normal.json" }),
+            new BPEntityComponents.SetScale({ value: 0.5 })
         ]
     },
     components: [
@@ -66,9 +54,7 @@ export const SalmonTemplate = createBPEntity({
             speedMultiplier: 1,
             yDist: 4
         }),
-        new BPEntityComponents.SetBehaviorSwimIdle({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorSwimIdle({ priority: 5 }),
         new BPEntityComponents.SetBehaviorSwimWander({
             interval: 0.0166,
             speedMultiplier: 0.014,
@@ -80,20 +66,12 @@ export const SalmonTemplate = createBPEntity({
             suffocateTime: 0,
             totalSupply: 15
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.5,
-            width: 0.5
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.5, width: 0.5 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
-            despawnFromDistance: {
-                maxDistance: 40,
-                minDistance: 32
-            }
+            despawnFromDistance: { maxDistance: 40, minDistance: 32 }
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
         new BPEntityComponents.SetFlocking({
             breachInfluence: 7,
             blockDistance: 1,
@@ -114,10 +92,7 @@ export const SalmonTemplate = createBPEntity({
             separationWeight: 0.65,
             useCenterOfMass: false
         }),
-        new BPEntityComponents.SetHealth({
-            max: 3,
-            value: 3
-        }),
+        new BPEntityComponents.SetHealth({ max: 3, value: 3 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -128,12 +103,8 @@ export const SalmonTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetMovement({
-            value: 0.12
-        }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.12 }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
             canBreach: false,
@@ -144,40 +115,39 @@ export const SalmonTemplate = createBPEntity({
             isAmphibious: false,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetPhysics({
-            hasGravity: false
-        }),
+        new BPEntityComponents.SetPhysics({ hasGravity: false }),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "salmon", "fish"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.12
-        })
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.12 })
     ],
     events: {
         "minecraft:entity_spawned": {
             randomize: [
                 {
-                    weight: 30,
                     add: {
-                        componentGroups: ["scale_small"]
-                    }
+                        // @ts-ignore
+                        componentGroups: ["adult", "scale_small"]
+                    },
+                    weight: 30
                 },
                 {
-                    weight: 50,
                     add: {
-                        componentGroups: ["scale_normal"]
-                    }
+                        // @ts-ignore
+                        componentGroups: ["adult", "scale_normal"]
+                    },
+                    weight: 50
                 },
                 {
-                    weight: 15,
                     add: {
-                        componentGroups: ["scale_large"]
-                    }
+                        // @ts-ignore
+                        componentGroups: ["adult", "scale_large"]
+                    },
+                    weight: 15
                 }
             ]
         }
-    }
+    },
 });

@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Strider para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const StriderTemplate = createBPEntity({
     id: MinecraftEntityTypes.Strider,
@@ -20,9 +20,7 @@ export const StriderTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:strider_saddled": [
             new BPEntityComponents.SetIsSaddled(),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/strider_saddled.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/strider_saddled.json" }),
             new BPEntityComponents.SetInteract({
                 interactions: [
                     {
@@ -35,10 +33,7 @@ export const StriderTemplate = createBPEntity({
                             event: "minecraft:on_unsaddled"
                         },
                         hurtItem: 1,
-                        spawnItems: {
-                            table: "loot_tables/entities/saddle.json",
-                            yOffset: 1.7
-                        },
+                        spawnItems: { table: "loot_tables/entities/saddle.json", yOffset: 1.7 },
                         interactText: "action.interact.removesaddle",
                         playSounds: ["unsaddle"],
                         vibration: "shear"
@@ -57,6 +52,7 @@ export const StriderTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetRideable({
+                dismountMode: "look_direction",
                 seatCount: 1,
                 crouchingSkipInteract: true,
                 familyTypes: ["player"],
@@ -67,13 +63,8 @@ export const StriderTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetItemControllable({
-                controlItems: ["warped_fungus_on_a_stick"]
-            }),
-            new BPEntityComponents.SetBehaviorControlledByPlayer({
-                priority: 0,
-                mountSpeedMultiplier: 1.45
-            })
+            new BPEntityComponents.SetItemControllable({ controlItems: "warped_fungus_on_a_stick" }),
+            new BPEntityComponents.SetBehaviorControlledByPlayer({ priority: 0, mountSpeedMultiplier: 1.45 })
         ],
         "minecraft:strider_unsaddled": [
             new BPEntityComponents.SetInteract({
@@ -135,36 +126,23 @@ export const StriderTemplate = createBPEntity({
                 family: ["strider", "strider_baby", "mob"]
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: ["warped_fungus"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 6,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 6, speedMultiplier: 1.1 })
         ],
         "minecraft:strider_adult": [
             new BPEntityComponents.SetTypeFamily({
                 family: ["strider", "strider_adult", "mob"]
             }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 4,
-                speedMultiplier: 1
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/strider.json"
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 4, speedMultiplier: 1 }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/strider.json" }),
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
@@ -236,25 +214,17 @@ export const StriderTemplate = createBPEntity({
                 materialType: "Lava",
                 searchCount: 30
             }),
-            new BPEntityComponents.SetBehaviorRandomStroll({
-                priority: 8,
-                speedMultiplier: 0.8
-            })
+            new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 0.8 })
         ]
     },
     components: [
-        new BPEntityComponents.SetMovementSoundDistanceOffset({
-            value: 0.6
-        }),
+        new BPEntityComponents.SetMovementSoundDistanceOffset({ value: 0.6 }),
         new BPEntityComponents.SetFreezingVulnerable(),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetTypeFamily({
             family: ["strider", "mob"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.9,
-            height: 1.7
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.9, height: 1.7 }),
         new BPEntityComponents.SetPushableByEntity({
             presets: [
                 {
@@ -283,12 +253,8 @@ export const StriderTemplate = createBPEntity({
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.16
-        }),
-        new BPEntityComponents.SetLavaMovement({
-            value: 0.32
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.16 }),
+        new BPEntityComponents.SetLavaMovement({ value: 0.32 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverLava: true,
@@ -297,16 +263,11 @@ export const StriderTemplate = createBPEntity({
             canWalkInLava: true
         }),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetHealth({
-            value: 20,
-            max: 20
-        }),
+        new BPEntityComponents.SetHealth({ value: 20, max: 20 }),
         new BPEntityComponents.SetFireImmune(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:strider": "minecraft:strider"
-            }
+            offspringPairs: { "minecraft:strider": "minecraft:strider" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetPhysics(),
@@ -315,13 +276,8 @@ export const StriderTemplate = createBPEntity({
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 10
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 3,
-            speedMultiplier: 1.1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 10 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 3, speedMultiplier: 1.1 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 5,
             speedMultiplier: 1.2,
@@ -333,28 +289,14 @@ export const StriderTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 40,
-                    trigger: "spawn_adult"
-                },
-                {
-                    weight: 2,
-                    trigger: "spawn_adult_piglin_jockey"
-                },
-                {
-                    weight: 8,
-                    trigger: "spawn_adult_parent_jockey"
-                },
-                {
-                    weight: 50,
-                    trigger: "spawn_baby"
-                }
+                { weight: 40, trigger: "spawn_adult" },
+                { weight: 2, trigger: "spawn_adult_piglin_jockey" },
+                { weight: 8, trigger: "spawn_adult_parent_jockey" },
+                { weight: 50, trigger: "spawn_baby" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "spawn_baby"
-        },
-        "spawn_adult": {
+        "minecraft:entity_born": { trigger: "spawn_baby" },
+        spawn_adult: {
             add: {
                 componentGroups: [
                     "minecraft:strider_adult",
@@ -364,7 +306,7 @@ export const StriderTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_adult_parent_jockey": {
+        spawn_adult_parent_jockey: {
             add: {
                 componentGroups: [
                     "minecraft:strider_adult",
@@ -375,7 +317,7 @@ export const StriderTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_adult_piglin_jockey": {
+        spawn_adult_piglin_jockey: {
             add: {
                 componentGroups: [
                     "minecraft:strider_adult",
@@ -386,7 +328,7 @@ export const StriderTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_baby": {
+        spawn_baby: {
             add: {
                 componentGroups: [
                     "minecraft:strider_baby",
@@ -424,12 +366,12 @@ export const StriderTemplate = createBPEntity({
                 componentGroups: ["minecraft:strider_unsaddled"]
             }
         },
-        "start_suffocating": {
+        start_suffocating: {
             add: {
                 componentGroups: ["minecraft:start_suffocating"]
             }
         },
-        "stop_suffocating": {
+        stop_suffocating: {
             add: {
                 componentGroups: ["minecraft:detect_suffocating"]
             },
@@ -437,10 +379,10 @@ export const StriderTemplate = createBPEntity({
                 componentGroups: ["minecraft:start_suffocating"]
             }
         },
-        "on_not_riding_parent": {
+        on_not_riding_parent: {
             add: {
                 componentGroups: ["minecraft:strider_pathing_behaviors"]
             }
         }
-    }
+    },
 });

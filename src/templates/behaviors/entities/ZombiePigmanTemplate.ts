@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,14 +8,14 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Zombie Pigman para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ZombiePigmanTemplate = createBPEntity({
     id: MinecraftEntityTypes.ZombiePigman,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:pig_zombie_baby": [
@@ -23,15 +23,16 @@ export const ZombiePigmanTemplate = createBPEntity({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 12 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.96,
-                width: 0.98
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.96, width: 0.98 }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["baby_undead", "baby_zombie_pigman", "undead", "monster", "mob"]
+                family: [
+                    "baby_undead",
+                    "baby_zombie_pigman",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             })
         ],
         "minecraft:pig_zombie_adult": [
@@ -51,25 +52,17 @@ export const ZombiePigmanTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["zombie_pigman", "undead", "monster", "mob"]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.9,
-                width: 0.6
-            })
+            new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 })
         ],
         "minecraft:strider_jockey": [
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/zombified_piglin_rider_gear.json"
-            })
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/zombified_piglin_rider_gear.json" })
         ],
         "minecraft:pig_zombie_angry": [
             new BPEntityComponents.SetAngry({
                 broadcastAnger: true,
                 broadcastAngerWhenDying: false,
                 broadcastRange: 20,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                },
+                calmEvent: { event: "minecraft:on_calm", target: "self" },
                 duration: 25
             })
         ],
@@ -82,30 +75,15 @@ export const ZombiePigmanTemplate = createBPEntity({
             })
         ],
         "minecraft:pig_zombie_calm": [
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry",
-                target: "self"
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry", target: "self" })
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 5
-        }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            speedMultiplier: 1.5,
-            priority: 5
-        }),
+        new BPEntityComponents.SetAttack({ damage: 5 }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 9 }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ speedMultiplier: 1.5, priority: 5 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 2,
             targetDist: 0,
@@ -120,13 +98,8 @@ export const ZombiePigmanTemplate = createBPEntity({
             speedMultiplier: 1,
             pickupBasedOnChance: true
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 10
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 8,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 10 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorStompTurtleEgg({
             goalRadius: 1.14,
             priority: 6,
@@ -137,14 +110,8 @@ export const ZombiePigmanTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBehaviorUseKineticWeapon({
             approachDistance: 10,
-            repositionDistance: {
-                min: 6,
-                max: 7
-            },
-            cooldownDistance: {
-                min: 9,
-                max: 11
-            },
+            repositionDistance: { min: 6, max: 7 },
+            cooldownDistance: { min: 9, max: 11 },
             cooldownSpeedMultiplier: 1.5,
             weaponReachMultiplier: 0.5,
             weaponMinSpeedMultiplier: 0.2,
@@ -159,31 +126,28 @@ export const ZombiePigmanTemplate = createBPEntity({
             totalSupply: 15
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetEquipItem(),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/zombie_pigman_gear.json"
+        new BPEntityComponents.SetEquipItem({
+            excludedItems: [
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
+            ]
         }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/zombie_pigman_gear.json" }),
         new BPEntityComponents.SetFireImmune(),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/zombie_pigman.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie_pigman.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.23
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.23 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -195,9 +159,7 @@ export const ZombiePigmanTemplate = createBPEntity({
             isAmphibious: true
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:zombie_pigman": "minecraft:zombie_pigman"
-            }
+            offspringPairs: { "minecraft:zombie_pigman": "minecraft:zombie_pigman" }
         }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -498,9 +460,7 @@ export const ZombiePigmanTemplate = createBPEntity({
                 componentGroups: ["minecraft:pig_zombie_baby", "minecraft:pig_zombie_calm"]
             }
         },
-        "minecraft:entity_born": {
-            trigger: "minecraft:as_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:as_baby" },
         "minecraft:become_angry": {
             add: {
                 componentGroups: ["minecraft:pig_zombie_angry"]
@@ -511,21 +471,12 @@ export const ZombiePigmanTemplate = createBPEntity({
         },
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 9500,
-                    trigger: "spawn_adult"
-                },
-                {
-                    weight: 425,
-                    trigger: "spawn_baby"
-                },
-                {
-                    weight: 75,
-                    trigger: "spawn_baby_jockey"
-                }
+                { trigger: "spawn_adult", weight: 9500 },
+                { trigger: "spawn_baby", weight: 425 },
+                { trigger: "spawn_baby_jockey", weight: 75 }
             ]
         },
-        "spawn_adult": {
+        spawn_adult: {
             add: {
                 componentGroups: ["minecraft:pig_zombie_adult", "minecraft:pig_zombie_calm"]
             }
@@ -547,10 +498,10 @@ export const ZombiePigmanTemplate = createBPEntity({
                 componentGroups: ["minecraft:strider_jockey"]
             }
         },
-        "spawn_baby": {
+        spawn_baby: {
             add: {
                 componentGroups: ["minecraft:pig_zombie_baby", "minecraft:pig_zombie_calm"]
             }
         }
-    }
+    },
 });

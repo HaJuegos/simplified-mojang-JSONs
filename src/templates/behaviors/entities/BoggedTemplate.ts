@@ -1,6 +1,6 @@
-import { MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,23 +8,21 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Bogged para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 03-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BoggedTemplate = createBPEntity({
     id: MinecraftEntityTypes.Bogged,
     description: {
-        isSummonable: true,
+        spawnCategory: SpawnCategoryEntities.Monster,
         isSpawneable: true,
-        spawnCategory: SpawnCategoryEntities.Monster
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:bogged_sheared": [
             new BPEntityComponents.SetIsSheared()
         ],
         "minecraft:melee_attack": [
-            new BPEntityComponents.SetAttack({
-                damage: 3
-            }),
+            new BPEntityComponents.SetAttack({ damage: 3 }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 speedMultiplier: 1.25,
                 trackTarget: true,
@@ -44,14 +42,8 @@ export const BoggedTemplate = createBPEntity({
         ],
         "minecraft:ranged_attack": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 3.5,
-                    max: 3.5
-                },
-                attackRange: {
-                    min: 0,
-                    max: 15
-                },
+                attackInterval: { min: 3.5, max: 3.5 },
+                attackRange: { min: 0, max: 15 },
                 priority: 0
             }),
             new BPEntityComponents.SetEnvironmentSensor({
@@ -71,25 +63,15 @@ export const BoggedTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetShooter({
-                sound: "bow",
-                projectiles: [
-                    {
-                        def: MinecraftEntityTypes.Arrow,
-                        auxVal: 26
-                    }
-                ]
+                auxVal: 26,
+                def: "minecraft:arrow",
+                sound: "bow"
             })
         ],
         "minecraft:ranged_attack_hard": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 2.5,
-                    max: 2.5
-                },
-                attackRange: {
-                    min: 0,
-                    max: 15
-                },
+                attackInterval: { min: 2.5, max: 2.5 },
+                attackRange: { min: 0, max: 15 },
                 priority: 0
             }),
             new BPEntityComponents.SetEnvironmentSensor({
@@ -109,13 +91,9 @@ export const BoggedTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetShooter({
-                sound: "bow",
-                projectiles: [
-                    {
-                        def: MinecraftEntityTypes.Arrow,
-                        auxVal: 26
-                    }
-                ]
+                auxVal: 26,
+                def: "minecraft:arrow",
+                sound: "bow"
             })
         ]
     },
@@ -131,34 +109,21 @@ export const BoggedTemplate = createBPEntity({
             ],
             priority: 4
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorFleeSun({
-            priority: 2,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorFleeSun({ priority: 2, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("breeze", "other", "!=")
-                }
+                { filters: EntityFilters.isFamily("breeze", "other", "!=") }
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 7
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 7 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             reselectTargets: true,
             mustSee: true,
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("player", "other")
-                },
-                {
-                    filters: EntityFilters.isFamily("irongolem", "other")
-                },
+                { filters: EntityFilters.isFamily("player", "other") },
+                { filters: EntityFilters.isFamily("irongolem", "other") },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.isFamily("baby_turtle", "other"),
@@ -171,9 +136,7 @@ export const BoggedTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorPickupItems({
             canPickupAnyItem: true,
             excludedItems: [
-                {
-                    tags: `${MoLang.allTags('minecraft:is_spear')}`
-                }
+                { tags: "q.all_tags('minecraft:is_spear')" }
             ],
             pickupBasedOnChance: true,
             goalRadius: 2,
@@ -181,13 +144,8 @@ export const BoggedTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
         new BPEntityComponents.SetBreathable({
             breathesWater: true,
             suffocateTime: 0,
@@ -195,10 +153,7 @@ export const BoggedTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
@@ -217,21 +172,17 @@ export const BoggedTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/skeleton_gear.json"
-        }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/skeleton_gear.json" }),
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
         }),
-        new BPEntityComponents.SetHealth({
-            max: 16,
-            value: 16
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 16, value: 16 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -254,9 +205,7 @@ export const BoggedTemplate = createBPEntity({
                         ),
                         target: "self"
                     },
-                    spawnItems: {
-                        table: "loot_tables/entities/bogged_shear.json"
-                    },
+                    spawnItems: { table: "loot_tables/entities/bogged_shear.json" },
                     playSounds: ["shear"],
                     useItem: false
                 }
@@ -264,12 +213,11 @@ export const BoggedTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/bogged.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/bogged.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -283,241 +231,241 @@ export const BoggedTemplate = createBPEntity({
         new BPEntityComponents.SetShareables({
             items: [
                 {
-                    item: MinecraftItemTypes.NetheriteSword,
+                    item: "minecraft:netherite_sword",
                     priority: 0,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.DiamondSword,
+                    item: "minecraft:diamond_sword",
                     priority: 1,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.IronSword,
+                    item: "minecraft:iron_sword",
                     priority: 2,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.GoldenSword,
+                    item: "minecraft:golden_sword",
                     priority: 3,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.CopperSword,
+                    item: "minecraft:copper_sword",
                     priority: 4,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.StoneSword,
+                    item: "minecraft:stone_sword",
                     priority: 5,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.WoodenSword,
+                    item: "minecraft:wooden_sword",
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.Bow,
+                    item: "minecraft:bow",
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.NetheriteHelmet,
+                    item: "minecraft:netherite_helmet",
                     priority: 0,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.DiamondHelmet,
+                    item: "minecraft:diamond_helmet",
                     priority: 1,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.IronHelmet,
+                    item: "minecraft:iron_helmet",
                     priority: 2,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.ChainmailHelmet,
+                    item: "minecraft:chainmail_helmet",
                     priority: 3,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.GoldenHelmet,
+                    item: "minecraft:golden_helmet",
                     priority: 4,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.CopperHelmet,
+                    item: "minecraft:copper_helmet",
                     priority: 5,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.LeatherHelmet,
+                    item: "minecraft:leather_helmet",
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.TurtleHelmet,
+                    item: "minecraft:turtle_helmet",
                     priority: 7,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.SkeletonSkull,
+                    item: "minecraft:skull:0",
                     priority: 8,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.WitherSkeletonSkull,
+                    item: "minecraft:skull:1",
                     priority: 8,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.CarvedPumpkin,
+                    item: "minecraft:carved_pumpkin",
                     priority: 8,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.NetheriteChestplate,
+                    item: "minecraft:netherite_chestplate",
                     priority: 0,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.DiamondChestplate,
+                    item: "minecraft:diamond_chestplate",
                     priority: 1,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.IronChestplate,
+                    item: "minecraft:iron_chestplate",
                     priority: 2,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.ChainmailChestplate,
+                    item: "minecraft:chainmail_chestplate",
                     priority: 3,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.GoldenChestplate,
+                    item: "minecraft:golden_chestplate",
                     priority: 4,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.CopperChestplate,
+                    item: "minecraft:copper_chestplate",
                     priority: 5,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.LeatherChestplate,
+                    item: "minecraft:leather_chestplate",
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.NetheriteLeggings,
+                    item: "minecraft:netherite_leggings",
                     priority: 0,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.DiamondLeggings,
+                    item: "minecraft:diamond_leggings",
                     priority: 1,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.IronLeggings,
+                    item: "minecraft:iron_leggings",
                     priority: 2,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.ChainmailLeggings,
+                    item: "minecraft:chainmail_leggings",
                     priority: 3,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.GoldenLeggings,
+                    item: "minecraft:golden_leggings",
                     priority: 4,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.CopperLeggings,
+                    item: "minecraft:copper_leggings",
                     priority: 5,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.LeatherLeggings,
+                    item: "minecraft:leather_leggings",
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.NetheriteBoots,
+                    item: "minecraft:netherite_boots",
                     priority: 0,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.DiamondBoots,
+                    item: "minecraft:diamond_boots",
                     priority: 1,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.IronBoots,
+                    item: "minecraft:iron_boots",
                     priority: 2,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.ChainmailBoots,
+                    item: "minecraft:chainmail_boots",
                     priority: 3,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.GoldenBoots,
+                    item: "minecraft:golden_boots",
                     priority: 4,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.CopperBoots,
+                    item: "minecraft:copper_boots",
                     priority: 5,
                     surplusAmount: 1,
                     wantAmount: 1
                 },
                 {
-                    item: MinecraftItemTypes.LeatherBoots,
+                    item: "minecraft:leather_boots",
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
@@ -526,11 +474,17 @@ export const BoggedTemplate = createBPEntity({
             singularPickup: true
         }),
         new BPEntityComponents.SetTypeFamily({
-            family: ["bogged", "skeleton", "monster", "mob", "undead"]
+            family: [
+                "bogged",
+                "skeleton",
+                "monster",
+                "mob",
+                "undead"
+            ]
         })
     ],
     events: {
-        "be_sheared": {
+        be_sheared: {
             add: {
                 componentGroups: ["minecraft:bogged_sheared"]
             }
@@ -597,5 +551,5 @@ export const BoggedTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

@@ -1,29 +1,27 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Zombie Villager Actual para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Zombie Villager V2 para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ZombieVillagerV2Template = createBPEntity({
     id: MinecraftEntityTypes.ZombieVillagerV2,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: false,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: false
     },
     componentsGroups: {
-        "desert_villager": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            })
+        desert_villager: [
+            new BPEntityComponents.SetMarkVariant({ value: 1 })
         ],
-        "adult": [
+        adult: [
             new BPEntityComponents.SetBehaviorMountPathing({
                 priority: 5,
                 targetDist: 0,
@@ -33,9 +31,7 @@ export const ZombieVillagerV2Template = createBPEntity({
             new BPEntityComponents.SetExperienceReward({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
-            new BPEntityComponents.SetMovement({
-                value: 0.23
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.23 }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["baby_undead"],
                 seatCount: 1,
@@ -45,112 +41,142 @@ export const ZombieVillagerV2Template = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.9,
-                width: 0.6
-            })
+            new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 })
         ],
-        "cartographer": [
+        cartographer: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["cartographer", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "cartographer",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 6
-            })
+            new BPEntityComponents.SetVariant({ value: 6 })
         ],
-        "can_break_doors": [
+        can_break_doors: [
             new BPEntityComponents.SetAnnotationBreakDoor()
         ],
-        "armorer": [
+        armorer: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["armorer", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "armorer",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 8
-            })
+            new BPEntityComponents.SetVariant({ value: 8 })
         ],
-        "snow_villager": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            })
+        snow_villager: [
+            new BPEntityComponents.SetMarkVariant({ value: 4 })
         ],
-        "baby": [
+        baby: [
             new BPEntityComponents.SetExperienceReward({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 12 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetMovement({
-                value: 0.35
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.96,
-                width: 0.98
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.35 }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.96, width: 0.98 }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["baby_undead", "zombie", "zombie_villager", "undead", "monster", "mob"]
+                family: [
+                    "baby_undead",
+                    "zombie",
+                    "zombie_villager",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             })
         ],
-        "weaponsmith": [
+        weaponsmith: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["weaponsmith", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "weaponsmith",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 9
-            })
+            new BPEntityComponents.SetVariant({ value: 9 })
         ],
-        "butcher": [
+        butcher: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["butcher", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "butcher",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 11
-            })
+            new BPEntityComponents.SetVariant({ value: 11 })
         ],
-        "cleric": [
+        cleric: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["cleric", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "cleric",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 7
-            })
+            new BPEntityComponents.SetVariant({ value: 7 })
         ],
-        "farmer": [
+        farmer: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["farmer", "zombie", "zombie_villager", "undead", "monster", "mob"]
+                family: [
+                    "farmer",
+                    "zombie",
+                    "zombie_villager",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
-        "villager_skin_2": [
-            new BPEntityComponents.SetSkinId({
-                value: 2
-            })
+        villager_skin_2: [
+            new BPEntityComponents.SetSkinId({ value: 2 })
         ],
-        "fisherman": [
+        fisherman: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["fisherman", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "fisherman",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
-        "fletcher": [
+        fletcher: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["fletcher", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "fletcher",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
-        "from_abandoned_village": [
-            new BPEntityComponents.SetBehaviorFleeSun({
-                priority: 4,
-                speedMultiplier: 1
-            }),
+        from_abandoned_village: [
+            new BPEntityComponents.SetBehaviorFleeSun({ priority: 4, speedMultiplier: 1 }),
             new BPEntityComponents.SetNavigationWalk({
                 avoidSun: true,
                 isAmphibious: true,
@@ -159,34 +185,23 @@ export const ZombieVillagerV2Template = createBPEntity({
                 canPassDoors: true
             })
         ],
-        "swamp_villager": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            })
+        swamp_villager: [
+            new BPEntityComponents.SetMarkVariant({ value: 5 })
         ],
-        "jockey": [
-            new BPEntityComponents.SetBehaviorFindMount({
-                priority: 1,
-                withinRadius: 16
-            })
+        jockey: [
+            new BPEntityComponents.SetBehaviorFindMount({ priority: 1, withinRadius: 16 })
         ],
-        "to_villager": [
+        to_villager: [
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetSpellEffects({
                 addEffects: [
-                    {
-                        duration: 300,
-                        effect: "strength"
-                    },
-                    {
-                        duration: 300,
-                        effect: "heal"
-                    }
+                    { duration: 300, effect: "strength" },
+                    { duration: 300, effect: "heal" }
                 ],
-                removeEffects: "weakness"
+                removeEffects: ["weakness"]
             }),
             new BPEntityComponents.SetTransformation({
-                beginTransformSound: "remedy",
+                beginTransformSound: ["remedy"],
                 keepLevel: true,
                 delay: {
                     blockAssistChance: 0.01,
@@ -199,124 +214,131 @@ export const ZombieVillagerV2Template = createBPEntity({
                 },
                 dropEquipment: true,
                 into: "minecraft:villager_v2",
-                transformationSound: "unfect"
+                transformationSound: ["unfect"]
             })
         ],
-        "librarian": [
+        librarian: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["librarian", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "librarian",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetVariant({ value: 5 })
         ],
-        "jungle_villager": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 2
-            })
+        jungle_villager: [
+            new BPEntityComponents.SetMarkVariant({ value: 2 })
         ],
-        "leatherworker": [
+        leatherworker: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["leatherworker", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "leatherworker",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 12
-            })
+            new BPEntityComponents.SetVariant({ value: 12 })
         ],
-        "mason": [
+        mason: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["stone_mason", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "stone_mason",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 13
-            })
+            new BPEntityComponents.SetVariant({ value: 13 })
         ],
-        "nitwit": [
+        nitwit: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["nitwit", "zombie", "zombie_villager", "undead", "monster", "mob"]
+                family: [
+                    "nitwit",
+                    "zombie",
+                    "zombie_villager",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 14
-            })
+            new BPEntityComponents.SetVariant({ value: 14 })
         ],
-        "savanna_villager": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            })
+        savanna_villager: [
+            new BPEntityComponents.SetMarkVariant({ value: 3 })
         ],
-        "unskilled": [
+        unskilled: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["unskilled", "zombie", "zombie_villager", "undead", "monster", "mob"]
+                family: [
+                    "unskilled",
+                    "zombie",
+                    "zombie_villager",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "shepherd": [
+        shepherd: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["shepherd", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "shepherd",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
-        "taiga_villager": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 6
-            })
+        taiga_villager: [
+            new BPEntityComponents.SetMarkVariant({ value: 6 })
         ],
-        "toolsmith": [
+        toolsmith: [
             new BPEntityComponents.SetTypeFamily({
-                family: ["toolsmith", "zombie_villager", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "toolsmith",
+                    "zombie_villager",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 10
-            })
+            new BPEntityComponents.SetVariant({ value: 10 })
         ],
-        "villager_skin_0": [
-            new BPEntityComponents.SetSkinId({
-                value: 0
-            })
+        villager_skin_0: [
+            new BPEntityComponents.SetSkinId({ value: 0 })
         ],
-        "villager_skin_1": [
-            new BPEntityComponents.SetSkinId({
-                value: 1
-            })
+        villager_skin_1: [
+            new BPEntityComponents.SetSkinId({ value: 1 })
         ],
-        "villager_skin_3": [
-            new BPEntityComponents.SetSkinId({
-                value: 3
-            })
+        villager_skin_3: [
+            new BPEntityComponents.SetSkinId({ value: 3 })
         ],
-        "villager_skin_4": [
-            new BPEntityComponents.SetSkinId({
-                value: 4
-            })
+        villager_skin_4: [
+            new BPEntityComponents.SetSkinId({ value: 4 })
         ],
-        "villager_skin_5": [
-            new BPEntityComponents.SetSkinId({
-                value: 5
-            })
+        villager_skin_5: [
+            new BPEntityComponents.SetSkinId({ value: 5 })
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 3
-        }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 10
-        }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            canSpreadOnFire: true,
-            priority: 7
-        }),
+        new BPEntityComponents.SetAttack({ damage: 3 }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 10 }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ canSpreadOnFire: true, priority: 7 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             reselectTargets: true,
             mustSee: true,
@@ -350,13 +372,8 @@ export const ZombieVillagerV2Template = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 11
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 9,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 11 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 9, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorStompTurtleEgg({
             goalRadius: 1.14,
             priority: 4,
@@ -367,14 +384,8 @@ export const ZombieVillagerV2Template = createBPEntity({
         }),
         new BPEntityComponents.SetBehaviorUseKineticWeapon({
             approachDistance: 10,
-            repositionDistance: {
-                min: 6,
-                max: 7
-            },
-            cooldownDistance: {
-                min: 9,
-                max: 11
-            },
+            repositionDistance: { min: 6, max: 7 },
+            cooldownDistance: { min: 9, max: 11 },
             weaponReachMultiplier: 0.5,
             weaponMinSpeedMultiplier: 0.2,
             hijackMountNavigation: true,
@@ -388,25 +399,20 @@ export const ZombieVillagerV2Template = createBPEntity({
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -434,8 +440,9 @@ export const ZombieVillagerV2Template = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/zombie.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
@@ -446,9 +453,7 @@ export const ZombieVillagerV2Template = createBPEntity({
             canPassDoors: true
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:zombie_villager_v2": "minecraft:zombie_villager_v2"
-            }
+            offspringPairs: { "minecraft:zombie_villager_v2": "minecraft:zombie_villager_v2" }
         }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -737,11 +742,9 @@ export const ZombieVillagerV2Template = createBPEntity({
         new BPEntityComponents.SetSpawnEggInteraction()
     ],
     events: {
-        "from_village": {
+        from_village: {
             sequence: [
-                {
-                    trigger: "minecraft:entity_spawned"
-                },
+                { trigger: "minecraft:entity_spawned" },
                 {
                     add: {
                         componentGroups: ["from_abandoned_village"]
@@ -752,140 +755,136 @@ export const ZombieVillagerV2Template = createBPEntity({
         "minecraft:entity_spawned": {
             sequence: [
                 {
-                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                     randomize: [
                         {
-                            weight: 9500,
                             add: {
                                 componentGroups: ["adult"]
-                            }
+                            },
+                            weight: 9500
                         },
                         {
-                            weight: 425,
                             add: {
                                 componentGroups: ["baby"]
-                            }
+                            },
+                            weight: 425
                         },
                         {
-                            weight: 75,
                             add: {
                                 componentGroups: ["baby", "jockey"]
-                            }
+                            },
+                            weight: 75
                         }
-                    ]
+                    ],
+                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!=")
                 },
                 {
+                    randomize: [
+                        {
+                            add: {
+                                componentGroups: ["unskilled"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["nitwit"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["farmer"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["fisherman"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["shepherd"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["fletcher"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["librarian"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["cartographer"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["cleric"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["armorer"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["weaponsmith"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["toolsmith"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["butcher"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["leatherworker"]
+                            },
+                            weight: 1
+                        },
+                        {
+                            add: {
+                                componentGroups: ["mason"]
+                            },
+                            weight: 1
+                        }
+                    ],
                     filters: EntityFilters.allOf(
                         EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                         EntityFilters.hasComponent("minecraft:is_baby", "self", "!=")
-                    ),
-                    randomize: [
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["unskilled"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["nitwit"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["farmer"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["fisherman"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["shepherd"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["fletcher"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["librarian"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["cartographer"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["cleric"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["armorer"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["weaponsmith"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["toolsmith"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["butcher"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["leatherworker"]
-                            }
-                        },
-                        {
-                            weight: 1,
-                            add: {
-                                componentGroups: ["mason"]
-                            }
-                        }
-                    ]
+                    )
                 },
-                {
-                    trigger: "minecraft:add_biome_and_skin"
-                },
+                { trigger: "minecraft:add_biome_and_skin" },
                 {
                     randomize: [
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["can_break_doors"]
-                            }
+                            },
+                            weight: 10
                         },
-                        {
-                            weight: 90
-                        }
+                        { weight: 90 }
                     ]
                 }
             ]
@@ -900,40 +899,40 @@ export const ZombieVillagerV2Template = createBPEntity({
                 {
                     randomize: [
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["villager_skin_0"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["villager_skin_1"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["villager_skin_2"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["villager_skin_3"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["villager_skin_4"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["villager_skin_5"]
-                            }
+                            },
+                            weight: 1
                         }
                     ]
                 },
@@ -1000,17 +999,11 @@ export const ZombieVillagerV2Template = createBPEntity({
                         componentGroups: ["baby"]
                     }
                 },
-                {
-                    trigger: "minecraft:randomize_job"
-                },
-                {
-                    trigger: "minecraft:add_biome_and_skin"
-                }
+                { trigger: "minecraft:randomize_job" },
+                { trigger: "minecraft:add_biome_and_skin" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "minecraft:as_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:as_baby" },
         "minecraft:entity_transformed": {
             sequence: [
                 {
@@ -1216,97 +1209,95 @@ export const ZombieVillagerV2Template = createBPEntity({
                     }
                 },
                 {
-                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                     randomize: [
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["farmer"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["fisherman"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["shepherd"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["fletcher"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["librarian"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["cartographer"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["cleric"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["armorer"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["weaponsmith"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["toolsmith"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["butcher"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["leatherworker"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["mason"]
-                            }
+                            },
+                            weight: 1
                         }
-                    ]
+                    ],
+                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!=")
                 },
-                {
-                    trigger: "minecraft:add_biome_and_skin"
-                }
+                { trigger: "minecraft:add_biome_and_skin" }
             ]
         },
-        "villager_converted": {
+        villager_converted: {
             add: {
                 componentGroups: ["to_villager"]
             }
         }
-    }
+    },
 });

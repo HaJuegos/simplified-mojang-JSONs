@@ -1,39 +1,41 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Wandering Trader para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WanderingTraderTemplate = createBPEntity({
     id: MinecraftEntityTypes.WanderingTrader,
     description: {
         spawnCategory: SpawnCategoryEntities.Creature,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
-        "despawning": [
+        despawning: [
             new BPEntityComponents.SetTypeFamily({
                 family: ["wandering_trader", "wandering_trader_despawning", "mob"]
             })
         ],
-        "managed": [
+        managed: [
             new BPEntityComponents.SetManagedWanderingTrader()
         ],
         "minecraft:scared": [
             new BPEntityComponents.SetAngry({
                 broadcastAnger: true,
                 broadcastRange: 10,
-                calmEvent: {
-                    event: "minecraft:become_calm",
-                    target: "self"
+                calmEvent: { event: "minecraft:become_calm", target: "self" },
+                broadcastFilters: {
+                    subject: "other",
+                    test: "is_leashed_to",
+                    value: true
                 },
-                broadcastFilters: EntityFilters.isLeashedTo(true, "other"),
                 broadcastTargets: ["llama", "trader_llama"],
                 duration: 5
             })
@@ -103,38 +105,19 @@ export const WanderingTraderTemplate = createBPEntity({
             priority: 1,
             speedModifier: -0.2
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 8
         }),
         new BPEntityComponents.SetBehaviorLookAtTradingPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 4
         }),
-        new BPEntityComponents.SetBehaviorMoveTowardsHomeRestriction({
-            speedMultiplier: 0.6,
-            priority: 6
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 0.6
-        }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 0.6
-        }),
+        new BPEntityComponents.SetBehaviorMoveTowardsHomeRestriction({ speedMultiplier: 0.6, priority: 6 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 0.6 }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 0.6 }),
         new BPEntityComponents.SetBehaviorTradeInterest({
             carriedItemSwitchTime: 2,
             cooldown: 2,
@@ -145,42 +128,35 @@ export const WanderingTraderTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBehaviorTradeWithPlayer({
             filters: EntityFilters.allOf(
-                EntityFilters.allOf(EntityFilters.inWater(false)),
-                EntityFilters.anyOf(EntityFilters.onGround(), EntityFilters.isSleeping())
+                EntityFilters.allOf(
+                    EntityFilters.inWater(false)
+                ),
+                EntityFilters.anyOf(
+                    EntityFilters.onGround(),
+                    EntityFilters.isSleeping()
+                )
             ),
             priority: 1
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
                 {
                     cause: "entity_attack",
-                    onDamage: {
-                        event: "minecraft:become_scared"
-                    },
+                    onDamage: { event: "minecraft:become_scared" },
                     dealsDamage: "yes"
                 },
                 {
                     cause: "projectile",
-                    onDamage: {
-                        event: "minecraft:become_scared"
-                    },
+                    onDamage: { event: "minecraft:become_scared" },
                     dealsDamage: "yes"
                 },
                 {
                     cause: "magic",
-                    onDamage: {
-                        event: "minecraft:become_scared"
-                    },
+                    onDamage: { event: "minecraft:become_scared" },
                     dealsDamage: "yes"
                 }
             ]
@@ -200,14 +176,8 @@ export const WanderingTraderTemplate = createBPEntity({
             newScreen: true,
             table: "trading/economy_trades/wandering_trader_trades.json"
         }),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
-        new BPEntityComponents.SetHome({
-            restrictionRadius: 16,
-            restrictionType: 'random_movement'
-        }),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
+        new BPEntityComponents.SetHome({ restrictionRadius: 16, restrictionType: "random_movement" }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -219,9 +189,7 @@ export const WanderingTraderTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetMovement({
-            value: 0.5
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.5 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -250,19 +218,10 @@ export const WanderingTraderTemplate = createBPEntity({
         new BPEntityComponents.SetTimer({
             looping: false,
             randomTimeChoices: [
-                {
-                    value: 2400,
-                    weight: 50
-                },
-                {
-                    value: 3600,
-                    weight: 50
-                }
+                { value: 2400, weight: 50 },
+                { value: 3600, weight: 50 }
             ],
-            timeDownEvent: {
-                event: "minecraft:start_despawn",
-                target: "self"
-            }
+            timeDownEvent: { event: "minecraft:start_despawn", target: "self" }
         }),
         new BPEntityComponents.SetTypeFamily({
             family: ["wandering_trader", "mob"]
@@ -289,5 +248,5 @@ export const WanderingTraderTemplate = createBPEntity({
                 componentGroups: ["despawning"]
             }
         }
-    }
+    },
 });

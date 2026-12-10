@@ -3,7 +3,10 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface MovementJumpData extends BPComponent {
     maxTurn?: number;
-    jump_delay: [number, number];
+    jumpDelay: [number, number] | {
+        min?: number;
+        max: number;
+    };
 }
 
 export class SetMovementJump extends BehaviorEntityComponentBuilder<MovementJumpData, "minecraft:movement.jump"> {

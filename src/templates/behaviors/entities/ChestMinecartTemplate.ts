@@ -1,33 +1,36 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Minecart con Cofre para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Chest Minecart para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ChestMinecartTemplate = createBPEntity({
     id: MinecraftEntityTypes.ChestMinecart,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isExperimental: false,
+        isSpawneable: false,
         isSummonable: true,
-        isSpawneable: false
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.7,
-            width: 0.98
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.7, width: 0.98 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             conditionalValues: [
                 {
                     conditionalValues: [
-                        EntityFilters.isMoving(true, "self", "==")
+                        {
+                            operator: "==",
+                            test: "is_moving",
+                            subject: "self",
+                            value: true
+                        }
                     ],
                     maxDroppedTicks: 0,
                     maxOptimizedDistance: 0
@@ -63,5 +66,5 @@ export const ChestMinecartTemplate = createBPEntity({
             family: ["minecart", "inanimate"]
         })
     ],
-    events: {}
+    events: {},
 });

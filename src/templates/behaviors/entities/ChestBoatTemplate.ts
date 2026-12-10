@@ -1,21 +1,17 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Bote con Cofre para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Chest Boat para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ChestBoatTemplate = createBPEntity({
     id: MinecraftEntityTypes.ChestBoat,
-    description: {
-        isSummonable: true,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: true },
     componentsGroups: {
         "minecraft:above_bubble_column_down": [
             new BPEntityComponents.SetBuoyant({
@@ -29,10 +25,7 @@ export const ChestBoatTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 3,
-                timeDownEvent: {
-                    event: "minecraft:sink",
-                    target: "self"
-                }
+                timeDownEvent: { event: "minecraft:sink", target: "self" }
             })
         ],
         "minecraft:above_bubble_column_up": [
@@ -54,7 +47,7 @@ export const ChestBoatTemplate = createBPEntity({
                         lockRiderRotation: 90,
                         position: [0.2, 0.1, 0],
                         maxRiderCount: 1,
-                        rotateRiderBy: `${MoLang.hasAnyFamily('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman')} ? -90 : 0`
+                        rotateRiderBy: "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman') ? -90 : 0"
                     }
                 ],
                 passengerMaxWidth: 1.375,
@@ -71,7 +64,7 @@ export const ChestBoatTemplate = createBPEntity({
                         lockRiderRotation: 90,
                         position: [0.2, -0.2, 0],
                         maxRiderCount: 1,
-                        rotateRiderBy: `${MoLang.hasAnyFamily('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman')} ? -90 : 0`
+                        rotateRiderBy: "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman') ? -90 : 0"
                     }
                 ],
                 passengerMaxWidth: 1.375,
@@ -100,15 +93,12 @@ export const ChestBoatTemplate = createBPEntity({
             liquidBlocks: ["minecraft:water", "minecraft:flowing_water"],
             movementType: "waves"
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.455,
-            width: 1.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.455, width: 1.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             conditionalValues: [
                 {
                     conditionalValues: [
-                        EntityFilters.isMoving()
+                        { subject: "self", test: "is_moving" }
                     ],
                     maxDroppedTicks: 0,
                     maxOptimizedDistance: 0,
@@ -135,34 +125,18 @@ export const ChestBoatTemplate = createBPEntity({
                 {
                     block: {
                         name: "minecraft:bubble_column",
-                        states: {
-                            dragDown: true
-                        }
+                        states: { dragDown: true }
                     },
-                    enteredBlockEvent: {
-                        event: "minecraft:entered_bubble_column_down",
-                        target: "self"
-                    },
-                    exitedBlockEvent: {
-                        event: "minecraft:exited_bubble_column",
-                        target: "self"
-                    }
+                    enteredBlockEvent: { event: "minecraft:entered_bubble_column_down", target: "self" },
+                    exitedBlockEvent: { event: "minecraft:exited_bubble_column", target: "self" }
                 },
                 {
                     block: {
                         name: "minecraft:bubble_column",
-                        states: {
-                            dragDown: false
-                        }
+                        states: { dragDown: false }
                     },
-                    enteredBlockEvent: {
-                        event: "minecraft:entered_bubble_column_up",
-                        target: "self"
-                    },
-                    exitedBlockEvent: {
-                        event: "minecraft:exited_bubble_column",
-                        target: "self"
-                    }
+                    enteredBlockEvent: { event: "minecraft:entered_bubble_column_up", target: "self" },
+                    exitedBlockEvent: { event: "minecraft:exited_bubble_column", target: "self" }
                 }
             ]
         }),
@@ -176,7 +150,11 @@ export const ChestBoatTemplate = createBPEntity({
         new BPEntityComponents.SetLeashable({
             presets: [
                 {
-                    filter: EntityFilters.isFamily("happy_ghast", "other"),
+                    filter: {
+                        subject: "other",
+                        test: "is_family",
+                        value: "happy_ghast"
+                    },
                     rotationAdjustment: 90,
                     springType: "quad_dampened"
                 },
@@ -218,7 +196,7 @@ export const ChestBoatTemplate = createBPEntity({
                     minRiderCount: 0,
                     maxRiderCount: 1,
                     position: [0.2, -0.2, 0],
-                    rotateRiderBy: `${MoLang.hasAnyFamily('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman')} ? -90 : 0`
+                    rotateRiderBy: "query.has_any_family('blaze', 'creeper', 'enderman', 'illager', 'magmacube', 'piglin', 'player', 'skeleton', 'slime', 'villager', 'wandering_trader', 'witch', 'zombie', 'zombie_pigman') ? -90 : 0"
                 }
             ],
             pullInEntities: true,
@@ -258,7 +236,10 @@ export const ChestBoatTemplate = createBPEntity({
                 componentGroups: ["minecraft:floating"]
             },
             remove: {
-                componentGroups: ["minecraft:above_bubble_column_down", "minecraft:above_bubble_column_up"]
+                componentGroups: [
+                    "minecraft:above_bubble_column_down",
+                    "minecraft:above_bubble_column_up"
+                ]
             },
             trigger: "minecraft:add_can_ride"
         },
@@ -270,9 +251,7 @@ export const ChestBoatTemplate = createBPEntity({
                 componentGroups: ["minecraft:floating"]
             }
         },
-        "minecraft:entity_spawned": {
-            trigger: "minecraft:add_can_ride"
-        },
+        "minecraft:entity_spawned": { trigger: "minecraft:add_can_ride" },
         "minecraft:sink": {
             remove: {
                 componentGroups: [
@@ -284,5 +263,5 @@ export const ChestBoatTemplate = createBPEntity({
                 ]
             }
         }
-    }
+    },
 });

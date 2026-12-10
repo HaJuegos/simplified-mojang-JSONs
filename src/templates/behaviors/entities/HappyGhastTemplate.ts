@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Happy Ghast para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const HappyGhastTemplate = createBPEntity({
     id: MinecraftEntityTypes.HappyGhast,
@@ -19,21 +19,16 @@ export const HappyGhastTemplate = createBPEntity({
     },
     properties: {
         "minecraft:can_move": {
-            clientSync: true,
             type: "bool",
-            default: true
+            default: true,
+            clientSync: true
         }
     },
     componentsGroups: {
         "minecraft:baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.2375
-            }),
-            new BPEntityComponents.SetHealth({
-                value: 20,
-                max: 20
-            }),
+            new BPEntityComponents.SetScale({ value: 0.2375 }),
+            new BPEntityComponents.SetHealth({ value: 20, max: 20 }),
             new BPEntityComponents.SetBreathable({
                 totalSupply: 5,
                 suffocateTime: 0,
@@ -45,19 +40,12 @@ export const HappyGhastTemplate = createBPEntity({
                 feedItemsToGrow: ["minecraft:snowball"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
             new BPEntityComponents.SetPushableByEntity(),
             new BPEntityComponents.SetPushableByBlock(),
-            new BPEntityComponents.SetMovement({
-                value: 0.3
-            }),
-            new BPEntityComponents.SetFlyingSpeed({
-                value: 0.0833333
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.3 }),
+            new BPEntityComponents.SetFlyingSpeed({ value: 0.0833333 }),
             new BPEntityComponents.SetMovementHover(),
             new BPEntityComponents.SetNavigationHover({
                 canPathOverWater: true,
@@ -106,19 +94,14 @@ export const HappyGhastTemplate = createBPEntity({
                     )
                 )
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 2,
-                speedMultiplier: 2
-            }),
+            new BPEntityComponents.SetBehaviorPanic({ priority: 2, speedMultiplier: 2 }),
             new BPEntityComponents.SetBehaviorTempt({
                 priority: 3,
                 canTemptVertically: true,
                 items: ["minecraft:snowball"],
                 speedMultiplier: 1.25,
                 withinRadius: 16,
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                }
+                onTemptEnd: { event: "minecraft:on_stop_tempting" }
             }),
             new BPEntityComponents.SetBehaviorRandomHover({
                 priority: 8,
@@ -126,21 +109,12 @@ export const HappyGhastTemplate = createBPEntity({
                 yDist: 8,
                 yOffset: -1,
                 interval: 1,
-                hoverHeight: {
-                    min: 1,
-                    max: 4
-                }
+                hoverHeight: { min: 1, max: 4 }
             }),
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 32,
-                restrictionType: 'random_movement'
-            })
+            new BPEntityComponents.SetHome({ restrictionRadius: 32, restrictionType: "random_movement" })
         ],
         "minecraft:adult": [
-            new BPEntityComponents.SetHealth({
-                value: 20,
-                max: 20
-            }),
+            new BPEntityComponents.SetHealth({ value: 20, max: 20 }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetBreathable({
                 totalSupply: 5,
@@ -182,20 +156,12 @@ export const HappyGhastTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetExperienceReward({
-                onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-            })
+            new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` })
         ],
         "minecraft:adult_mobile": [
-            new BPEntityComponents.SetMovement({
-                value: 0.016
-            }),
-            new BPEntityComponents.SetFlyingSpeed({
-                value: 0.016
-            }),
-            new BPEntityComponents.SetKnockbackResistance({
-                value: 0
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.016 }),
+            new BPEntityComponents.SetFlyingSpeed({ value: 0.016 }),
+            new BPEntityComponents.SetKnockbackResistance({ value: 0 }),
             new BPEntityComponents.SetPushableByEntity({
                 presets: [
                     {
@@ -219,22 +185,13 @@ export const HappyGhastTemplate = createBPEntity({
                 useHomePositionRestriction: true,
                 surfaceXzDist: 16,
                 surfaceYDist: 16,
-                floatDuration: {
-                    min: 2,
-                    max: 7
-                }
+                floatDuration: [2, 7]
             })
         ],
         "minecraft:adult_immobile": [
-            new BPEntityComponents.SetMovement({
-                value: 0
-            }),
-            new BPEntityComponents.SetFlyingSpeed({
-                value: 0
-            }),
-            new BPEntityComponents.SetKnockbackResistance({
-                value: 1
-            }),
+            new BPEntityComponents.SetMovement({ value: 0 }),
+            new BPEntityComponents.SetFlyingSpeed({ value: 0 }),
+            new BPEntityComponents.SetKnockbackResistance({ value: 1 }),
             new BPEntityComponents.SetPushableByBlock(),
             new BPEntityComponents.SetBodyRotationBlocked(),
             new BPEntityComponents.SetRotationAxisAligned(),
@@ -265,14 +222,9 @@ export const HappyGhastTemplate = createBPEntity({
                 ],
                 withinRadius: 16,
                 stopDistance: 7,
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                }
+                onTemptEnd: { event: "minecraft:on_stop_tempting" }
             }),
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 64,
-                restrictionType: 'random_movement'
-            }),
+            new BPEntityComponents.SetHome({ restrictionRadius: 64, restrictionType: "random_movement" }),
             new BPEntityComponents.SetInteract({
                 interactions: [
                     {
@@ -307,10 +259,7 @@ export const HappyGhastTemplate = createBPEntity({
             })
         ],
         "minecraft:adult_harnessed": [
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 32,
-                restrictionType: 'random_movement'
-            }),
+            new BPEntityComponents.SetHome({ restrictionRadius: 32, restrictionType: "random_movement" }),
             new BPEntityComponents.SetRideable({
                 seatCount: 4,
                 familyTypes: ["player"],
@@ -349,25 +298,16 @@ export const HappyGhastTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetFreeCameraControlled({
-                strafeSpeedModifier: 1,
-                backwardsMovementModifier: 0.5
-            }),
-            new BPEntityComponents.SetVerticalMovementAction({
-                verticalVelocity: 0.5
-            }),
-            new BPEntityComponents.SetBehaviorPlayerRideTamed({
-                priority: 1
-            }),
+            new BPEntityComponents.SetFreeCameraControlled({ strafeSpeedModifier: 1, backwardsMovementModifier: 0.5 }),
+            new BPEntityComponents.SetVerticalMovementAction({ verticalVelocity: 0.5 }),
+            new BPEntityComponents.SetBehaviorPlayerRideTamed({ priority: 1 }),
             new BPEntityComponents.SetBehaviorFloatTempt({
                 priority: 5,
                 canTemptVertically: true,
                 items: ["minecraft:snowball"],
                 withinRadius: 16,
                 stopDistance: 7,
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                }
+                onTemptEnd: { event: "minecraft:on_stop_tempting" }
             }),
             new BPEntityComponents.SetInteract({
                 interactions: [
@@ -392,51 +332,31 @@ export const HappyGhastTemplate = createBPEntity({
             })
         ],
         "minecraft:adult_with_passengers": [
-            new BPEntityComponents.SetAmbientSoundInterval({
-                minRandomCooldownSound: 30
-            })
+            new BPEntityComponents.SetAmbientSoundInterval({ minRandomCooldownSound: 30 })
         ],
         "minecraft:adult_without_passengers": [
-            new BPEntityComponents.SetAmbientSoundInterval({
-                minRandomCooldownSound: 5
-            })
+            new BPEntityComponents.SetAmbientSoundInterval({ minRandomCooldownSound: 5 })
         ]
     },
     components: [
         new BPEntityComponents.SetTypeFamily({
             family: ["happy_ghast", "mob"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 4,
-            height: 4
-        }),
-        new BPEntityComponents.SetPhysics({
-            hasGravity: false
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 4, height: 4 }),
+        new BPEntityComponents.SetPhysics({ hasGravity: false }),
         new BPEntityComponents.SetCanFly(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetFollowRange({
-            value: 16,
-            max: 16
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 16, max: 16 }),
         new BPEntityComponents.SetIsTamed(),
         new BPEntityComponents.SetLeashable({
-            onUnleash: {
-                event: "minecraft:on_unleashed",
-                target: "self"
-            },
+            onUnleash: { event: "minecraft:on_unleashed", target: "self" },
             presets: [
-                {
-                    hardDistance: 10,
-                    maxDistance: 14
-                }
+                { hardDistance: 10, maxDistance: 14 }
             ]
         }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:happy_ghast": "minecraft:happy_ghast"
-            }
+            offspringPairs: { "minecraft:happy_ghast": "minecraft:happy_ghast" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetHurtOnCondition({
@@ -450,10 +370,7 @@ export const HappyGhastTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
+                { cause: "fall", dealsDamage: "no" }
             ]
         }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
@@ -462,27 +379,17 @@ export const HappyGhastTemplate = createBPEntity({
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBodyRotationAlwaysFollowsHead()
     ],
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 95,
-                    trigger: "minecraft:spawn_adult"
-                },
-                {
-                    weight: 5,
-                    trigger: "minecraft:spawn_baby"
-                }
+                { weight: 95, trigger: "minecraft:spawn_adult" },
+                { weight: 5, trigger: "minecraft:spawn_baby" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "minecraft:spawn_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:spawn_baby" },
         "minecraft:spawn_adult": {
             add: {
                 componentGroups: [
@@ -492,9 +399,7 @@ export const HappyGhastTemplate = createBPEntity({
                     "minecraft:adult_without_passengers"
                 ]
             },
-            setProperty: {
-                "minecraft:can_move": true
-            }
+            setProperty: { "minecraft:can_move": true }
         },
         "minecraft:spawn_baby": {
             add: {
@@ -513,42 +418,28 @@ export const HappyGhastTemplate = createBPEntity({
             remove: {
                 componentGroups: ["minecraft:baby"]
             },
-            setProperty: {
-                "minecraft:can_move": true
-            }
+            setProperty: { "minecraft:can_move": true }
         },
         "minecraft:become_immobile": {
-            sequence: [
-                {
-                    filters: EntityFilters.boolProperty("minecraft:can_move"),
-                    add: {
-                        componentGroups: ["minecraft:adult_immobile"]
-                    },
-                    remove: {
-                        componentGroups: ["minecraft:adult_mobile"]
-                    },
-                    setProperty: {
-                        "minecraft:can_move": false
-                    },
-                    stopMovement: {}
-                }
-            ]
+            filters: EntityFilters.boolProperty("minecraft:can_move"),
+            add: {
+                componentGroups: ["minecraft:adult_immobile"]
+            },
+            remove: {
+                componentGroups: ["minecraft:adult_mobile"]
+            },
+            setProperty: { "minecraft:can_move": false },
+            stopMovement: {}
         },
         "minecraft:become_mobile": {
-            sequence: [
-                {
-                    filters: EntityFilters.boolProperty("minecraft:can_move", false),
-                    add: {
-                        componentGroups: ["minecraft:adult_mobile"]
-                    },
-                    remove: {
-                        componentGroups: ["minecraft:adult_immobile"]
-                    },
-                    setProperty: {
-                        "minecraft:can_move": true
-                    }
-                }
-            ]
+            filters: EntityFilters.boolProperty("minecraft:can_move", false),
+            add: {
+                componentGroups: ["minecraft:adult_mobile"]
+            },
+            remove: {
+                componentGroups: ["minecraft:adult_immobile"]
+            },
+            setProperty: { "minecraft:can_move": true }
         },
         "minecraft:on_harnessed": {
             remove: {
@@ -581,9 +472,7 @@ export const HappyGhastTemplate = createBPEntity({
                     remove: {
                         componentGroups: ["minecraft:adult_without_passengers"]
                     },
-                    playSound: {
-                        sound: "attach"
-                    }
+                    playSound: { sound: "attach" }
                 }
             ]
         },
@@ -597,9 +486,7 @@ export const HappyGhastTemplate = createBPEntity({
                     remove: {
                         componentGroups: ["minecraft:adult_with_passengers"]
                     },
-                    playSound: {
-                        sound: "detach"
-                    }
+                    playSound: { sound: "detach" }
                 },
                 {
                     setHomePosition: {},
@@ -610,5 +497,5 @@ export const HappyGhastTemplate = createBPEntity({
         "minecraft:on_stop_tempting": {
             setHomePosition: {}
         }
-    }
+    },
 });

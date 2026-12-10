@@ -1,27 +1,27 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
-import { createBPEntity, FinalEntityBuilderTemplate } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Area Effect Cloud para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 02-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const AreaEffectCloudTemplate = createBPEntity({
     id: MinecraftEntityTypes.AreaEffectCloud,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isExperimental: false,
+        isSpawneable: false,
         isSummonable: false,
-        isSpawneable: false
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetPhysics({
-            hasCollision: false
-        })
+        new BPEntityComponents.SetPhysics({ hasCollision: false })
     ],
-    events: {}
+    events: {},
 });

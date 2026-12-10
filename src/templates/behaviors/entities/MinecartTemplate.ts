@@ -1,32 +1,29 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Minecart para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const MinecartTemplate = createBPEntity({
     id: MinecraftEntityTypes.Minecart,
     description: {
-        isExperimental: false,
+        isSpawneable: false,
         isSummonable: true,
-        isSpawneable: false
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.7,
-            width: 0.98
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.7, width: 0.98 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             conditionalValues: [
                 {
                     conditionalValues: [
-                        EntityFilters.isMoving()
+                        { test: "is_moving", subject: "self" }
                     ],
                     maxDroppedTicks: 0,
                     maxOptimizedDistance: 0
@@ -61,22 +58,18 @@ export const MinecartTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetRailMovement(),
-        new BPEntityComponents.SetRailSensor({
-            ejectOnActivate: true
-        }),
+        new BPEntityComponents.SetRailSensor({ ejectOnActivate: true }),
         new BPEntityComponents.SetRideable({
             interactText: "action.interact.ride.minecart",
             pullInEntities: true,
             seatCount: 1,
-            seats: [
-                {
-                    position: [0, -0.2, 0]
-                }
-            ]
+            seats: [{
+                position: [0, -0.2, 0]
+            }]
         }),
         new BPEntityComponents.SetTypeFamily({
             family: ["minecart", "inanimate"]
         })
     ],
-    events: {}
+    events: {},
 });

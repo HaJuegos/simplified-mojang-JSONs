@@ -1,29 +1,26 @@
-import { MinecraftBlockTypes, MinecraftEntityTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Araña para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Spider para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SpiderTemplate = createBPEntity({
     id: MinecraftEntityTypes.Spider,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:spider_angry": [
             new BPEntityComponents.SetAngry({
-                calmEvent: {
-                    event: "minecraft:become_calm",
-                    target: "self"
-                },
+                calmEvent: { event: "minecraft:become_calm", target: "self" },
                 duration: 10,
                 durationDelta: 3
             }),
@@ -32,17 +29,11 @@ export const SpiderTemplate = createBPEntity({
                 priority: 4,
                 yd: 0.4
             }),
-            new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-                trackTarget: true,
-                priority: 3
-            })
+            new BPEntityComponents.SetBehaviorMeleeBoxAttack({ trackTarget: true, priority: 3 })
         ],
         "minecraft:spider_hostile": [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
-                attackInterval: {
-                    min: 5,
-                    max: 5
-                },
+                attackInterval: { min: 5, max: 5 },
                 mustSee: true,
                 entityTypes: [
                     {
@@ -61,44 +52,34 @@ export const SpiderTemplate = createBPEntity({
                     filters: EntityFilters.isBrightness(0.49, "self", ">")
                 }
             }),
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry"
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry" })
         ],
         "minecraft:spider_bogged_jockey": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:bogged"
-                    }
+                    { entityType: "minecraft:bogged" }
                 ]
             }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["skeleton"],
                 seatCount: 1,
-                seats: [
-                    {
-                        position: [0, 0.325, -0.1]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.325, -0.1]
+                }]
             })
         ],
         "minecraft:spider_wither_jockey": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:wither_skeleton"
-                    }
+                    { entityType: "minecraft:wither_skeleton" }
                 ]
             }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["skeleton"],
                 seatCount: 1,
-                seats: [
-                    {
-                        position: [0, 0.54, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.54, 0]
+                }]
             })
         ],
         "minecraft:spider_neutral": [
@@ -108,69 +89,53 @@ export const SpiderTemplate = createBPEntity({
                     filters: EntityFilters.isBrightness(0.49, "self", "<")
                 }
             }),
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry"
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry" })
         ],
         "minecraft:spider_jockey": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:skeleton"
-                    }
+                    { entityType: "minecraft:skeleton" }
                 ]
             }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["skeleton"],
                 seatCount: 1,
-                seats: [
-                    {
-                        position: [0, 0.54, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.54, 0]
+                }]
             })
         ],
         "minecraft:spider_stray_jockey": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:stray"
-                    }
+                    { entityType: "minecraft:stray" }
                 ]
             }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["skeleton"],
                 seatCount: 1,
-                seats: [
-                    {
-                        position: [0, 0.54, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.54, 0]
+                }]
             })
         ],
         "minecraft:spider_parched_jockey": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:parched"
-                    }
+                    { entityType: "minecraft:parched" }
                 ]
             }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["skeleton"],
                 seatCount: 1,
-                seats: [
-                    {
-                        position: [0, 0.325, -0.1]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.325, -0.1]
+                }]
             })
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 2
-        }),
+        new BPEntityComponents.SetAttack({ damage: 2 }),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             entityTypes: [
                 {
@@ -184,59 +149,34 @@ export const SpiderTemplate = createBPEntity({
             ],
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 1 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("breeze", "other", "!=")
-                }
+                { filters: EntityFilters.isFamily("breeze", "other", "!=") }
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 7
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 7 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 5,
             targetDist: 0,
             speedMultiplier: 1.25,
             trackTarget: true
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 7
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 7 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.8 }),
         new BPEntityComponents.SetBlockMovementSlowdownImmunity({
-            blocks: [
-                MinecraftBlockTypes.Web
-            ]
+            blocks: ["minecraft:web"]
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.9,
-            width: 1.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.9, width: 1.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0`
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 16,
-            value: 16
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0` }),
+        new BPEntityComponents.SetHealth({ max: 16, value: 16 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -248,17 +188,11 @@ export const SpiderTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/spider.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/spider.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationClimb({
-            canPathOverWater: true
-        }),
+        new BPEntityComponents.SetNavigationClimb({ canPathOverWater: true }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -266,11 +200,9 @@ export const SpiderTemplate = createBPEntity({
         new BPEntityComponents.SetRideable({
             familyTypes: ["baby_undead"],
             seatCount: 1,
-            seats: [
-                {
-                    position: [0, 0.54, -0.1]
-                }
-            ]
+            seats: [{
+                position: [0, 0.54, -0.1]
+            }]
         }),
         new BPEntityComponents.SetTypeFamily({
             family: ["spider", "monster", "mob", "arthropod"]
@@ -283,14 +215,13 @@ export const SpiderTemplate = createBPEntity({
             }
         },
         "minecraft:entity_spawned_with_default_jockey": {
-            sequence: [
-                {
-                    filters: EntityFilters.anyOf(EntityFilters.isDaytime(false), EntityFilters.isUnderground()),
-                    add: {
-                        componentGroups: ["minecraft:spider_jockey", "minecraft:spider_neutral"]
-                    }
-                }
-            ]
+            filters: EntityFilters.anyOf(
+                EntityFilters.isDaytime(false),
+                EntityFilters.isUnderground()
+            ),
+            add: {
+                componentGroups: ["minecraft:spider_jockey", "minecraft:spider_neutral"]
+            }
         },
         "minecraft:become_calm": {
             remove: {
@@ -346,9 +277,7 @@ export const SpiderTemplate = createBPEntity({
                         componentGroups: ["minecraft:spider_wither_jockey", "minecraft:spider_neutral"]
                     }
                 },
-                {
-                    trigger: "minecraft:entity_spawned_with_default_jockey"
-                }
+                { trigger: "minecraft:entity_spawned_with_default_jockey" }
             ]
         },
         "minecraft:become_neutral": {
@@ -362,25 +291,19 @@ export const SpiderTemplate = createBPEntity({
         "minecraft:entity_spawned": {
             randomize: [
                 {
-                    weight: 1,
                     randomize: [
-                        {
-                            weight: 80,
-                            trigger: "minecraft:entity_spawned_with_biome_specific_jockey"
-                        },
-                        {
-                            weight: 20,
-                            trigger: "minecraft:entity_spawned_with_default_jockey"
-                        }
-                    ]
+                        { trigger: "minecraft:entity_spawned_with_biome_specific_jockey", weight: 80 },
+                        { trigger: "minecraft:entity_spawned_with_default_jockey", weight: 20 }
+                    ],
+                    weight: 1
                 },
                 {
-                    weight: 99,
                     add: {
                         componentGroups: ["minecraft:spider_neutral"]
-                    }
+                    },
+                    weight: 99
                 }
             ]
         }
-    }
+    },
 });

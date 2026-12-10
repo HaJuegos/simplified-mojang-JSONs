@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,20 +8,20 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Zombie para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ZombieTemplate = createBPEntity({
     id: MinecraftEntityTypes.Zombie,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     properties: {
         "minecraft:is_riding_zombie_horse": {
             clientSync: false,
-            type: "bool",
-            default: false
+            default: false,
+            type: "bool"
         }
     },
     componentsGroups: {
@@ -29,9 +29,7 @@ export const ZombieTemplate = createBPEntity({
             new BPEntityComponents.SetAnnotationBreakDoor()
         ],
         "minecraft:can_have_equipment": [
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/zombie_equipment.json"
-            })
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/zombie_equipment.json" })
         ],
         "minecraft:zombie_adult": [
             new BPEntityComponents.SetBehaviorMountPathing({
@@ -43,9 +41,7 @@ export const ZombieTemplate = createBPEntity({
             new BPEntityComponents.SetExperienceReward({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
-            new BPEntityComponents.SetMovement({
-                value: 0.23
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.23 }),
             new BPEntityComponents.SetRideable({
                 familyTypes: ["baby_undead"],
                 seatCount: 1,
@@ -56,34 +52,28 @@ export const ZombieTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.9,
-                width: 0.6
-            })
+            new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 })
         ],
         "minecraft:zombie_baby": [
             new BPEntityComponents.SetExperienceReward({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 12 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetMovement({
-                value: 0.35
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.96,
-                width: 0.98
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.35 }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.96, width: 0.98 }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["baby_undead", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "baby_undead",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             })
         ],
         "minecraft:zombie_default": [
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/zombie.json"
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie.json" })
         ],
         "minecraft:zombie_jockey": [
             new BPEntityComponents.SetBehaviorFindMount({
@@ -92,33 +82,27 @@ export const ZombieTemplate = createBPEntity({
                 startDelay: 15,
                 withinRadius: 16
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/zombie.json"
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie.json" })
         ],
         "minecraft:zombie_rider": [
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/zombie_rider_equipment.json"
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/zombie_rider.json"
-            }),
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/zombie_rider_equipment.json" }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie_rider.json" }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["zombie_rider", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "zombie_rider",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             })
         ],
         "minecraft:on_zombie_horse": [
             new BPEntityComponents.SetBehaviorUseKineticWeapon({
                 approachDistance: 12,
-                repositionDistance: {
-                    min: 8,
-                    max: 9
-                },
+                repositionDistance: { min: 8, max: 9 },
                 repositionSpeedMultiplier: 1.4,
-                cooldownDistance: {
-                    min: 11,
-                    max: 13
-                },
+                cooldownDistance: { min: 11, max: 13 },
                 cooldownSpeedMultiplier: 1.4,
                 weaponReachMultiplier: 0.5,
                 weaponMinSpeedMultiplier: 0.2,
@@ -131,14 +115,8 @@ export const ZombieTemplate = createBPEntity({
         "minecraft:not_on_zombie_horse": [
             new BPEntityComponents.SetBehaviorUseKineticWeapon({
                 approachDistance: 10,
-                repositionDistance: {
-                    min: 6,
-                    max: 7
-                },
-                cooldownDistance: {
-                    min: 9,
-                    max: 11
-                },
+                repositionDistance: { min: 6, max: 7 },
+                cooldownDistance: { min: 9, max: 11 },
                 weaponReachMultiplier: 0.5,
                 weaponMinSpeedMultiplier: 0.2,
                 hijackMountNavigation: true,
@@ -152,6 +130,13 @@ export const ZombieTemplate = createBPEntity({
                     {
                         event: "minecraft:start_transforming_into_drowned",
                         filters: EntityFilters.isUnderwater()
+                    },
+                    {
+                        event: "minecraft:start_transforming_into_frostbite",
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inBlock("minecraft:powder_snow"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                        )
                     },
                     {
                         event: "minecraft:on_start_riding_zombie_horse",
@@ -173,10 +158,7 @@ export const ZombieTemplate = createBPEntity({
         "minecraft:start_drowned_transformation": [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:stop_transforming",
-                        filters: EntityFilters.isUnderwater(false)
-                    },
+                    { event: "minecraft:stop_transforming", filters: EntityFilters.isUnderwater(false) },
                     {
                         event: "minecraft:on_start_riding_zombie_horse",
                         filters: EntityFilters.allOf(
@@ -195,58 +177,90 @@ export const ZombieTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 30,
-                timeDownEvent: {
-                    event: "minecraft:convert_to_drowned"
-                }
+                time: { min: 30, max: 30 },
+                timeDownEvent: { event: "minecraft:convert_to_drowned" }
+            })
+        ],
+        "minecraft:start_frostbite_transformation": [
+            new BPEntityComponents.SetEnvironmentSensor({
+                triggers: [
+                    {
+                        event: "minecraft:stop_transforming",
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.inBlock("minecraft:powder_snow", "self", "not"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor")
+                        )
+                    },
+                    {
+                        event: "minecraft:on_start_riding_camel_husk",
+                        filters: EntityFilters.allOf(
+                            EntityFilters.isVehicleFamily("camel_husk"),
+                            EntityFilters.boolProperty("minecraft:is_riding_camel_husk", false)
+                        )
+                    },
+                    {
+                        event: "minecraft:on_stop_riding_camel_husk",
+                        filters: EntityFilters.allOf(
+                            EntityFilters.isVehicleFamily("camel_husk", "self", "not"),
+                            EntityFilters.boolProperty("minecraft:is_riding_camel_husk")
+                        )
+                    }
+                ]
+            }),
+            new BPEntityComponents.SetTimer({
+                looping: false,
+                time: { min: 7, max: 7 },
+                timeDownEvent: { event: "minecraft:convert_to_frostbite" }
             })
         ],
         "minecraft:convert_to_drowned": [
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetTransformation({
-                delay: {
-                    value: 15
-                },
+                delay: { value: 15 },
                 preserveEquipment: true,
                 into: "minecraft:drowned<minecraft:as_adult>",
-                transformationSound: "convert_to_drowned"
+                transformationSound: ["convert_to_drowned"]
             })
         ],
         "minecraft:convert_to_baby_drowned": [
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetTransformation({
-                delay: {
-                    value: 15
-                },
+                delay: { value: 15 },
                 preserveEquipment: true,
                 into: "minecraft:drowned<minecraft:as_baby>",
-                transformationSound: "convert_to_drowned"
+                transformationSound: ["convert_to_drowned"]
+            })
+        ],
+        "minecraft:convert_to_frostbite": [
+            new BPEntityComponents.SetIsShaking(),
+            new BPEntityComponents.SetTransformation({
+                delay: { value: 15 },
+                preserveEquipment: true,
+                into: "minecraft:frostbite<minecraft:as_adult>",
+                transformationSound: ["convert_to_frostbite"]
+            })
+        ],
+        "minecraft:convert_to_frostbite_baby": [
+            new BPEntityComponents.SetIsShaking(),
+            new BPEntityComponents.SetTransformation({
+                delay: { value: 15 },
+                preserveEquipment: true,
+                into: "minecraft:frostbite<minecraft:as_baby>",
+                transformationSound: ["convert_to_frostbite"]
             })
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 3
-        }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 2
-        }),
+        new BPEntityComponents.SetAttack({ damage: 3 }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 2 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("breeze", "other", "not")
-                }
+                { filters: EntityFilters.isFamily("breeze", "other", "not") }
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 8
-        }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            canSpreadOnFire: true,
-            priority: 4
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 8 }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ canSpreadOnFire: true, priority: 4 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             reselectTargets: true,
             mustSee: true,
@@ -288,13 +302,8 @@ export const ZombieTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorStompTurtleEgg({
             goalRadius: 1.14,
             priority: 5,
@@ -311,10 +320,7 @@ export const ZombieTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
@@ -324,6 +330,13 @@ export const ZombieTemplate = createBPEntity({
                 {
                     event: "minecraft:start_transforming_into_drowned",
                     filters: EntityFilters.isUnderwater()
+                },
+                {
+                    event: "minecraft:start_transforming_into_frostbite",
+                    filters: EntityFilters.allOf(
+                        EntityFilters.inBlock("minecraft:powder_snow"),
+                        EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                    )
                 },
                 {
                     event: "minecraft:on_start_riding_zombie_horse",
@@ -343,15 +356,13 @@ export const ZombieTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -363,6 +374,9 @@ export const ZombieTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
+        }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -372,9 +386,7 @@ export const ZombieTemplate = createBPEntity({
             canWalk: true
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:zombie": "minecraft:zombie"
-            }
+            offspringPairs: { "minecraft:zombie": "minecraft:zombie" }
         }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -667,38 +679,25 @@ export const ZombieTemplate = createBPEntity({
         })
     ],
     events: {
-        "minecraft:entity_born": {
-            trigger: "minecraft:as_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:as_baby" },
         "minecraft:entity_spawned": {
             sequence: [
                 {
                     randomize: [
-                        {
-                            weight: 9500,
-                            trigger: "minecraft:as_adult"
-                        },
-                        {
-                            weight: 425,
-                            trigger: "minecraft:as_baby"
-                        },
-                        {
-                            weight: 75,
-                            trigger: "minecraft:as_baby_jockey"
-                        }
+                        { trigger: "minecraft:as_adult", weight: 9500 },
+                        { trigger: "minecraft:as_baby", weight: 425 },
+                        { trigger: "minecraft:as_baby_jockey", weight: 75 }
                     ]
                 },
                 {
                     randomize: [
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["minecraft:can_break_doors"]
-                            }
+                            },
+                            weight: 10
                         },
-                        {
-                            weight: 90
-                        }
+                        { weight: 90 }
                     ]
                 }
             ]
@@ -708,6 +707,8 @@ export const ZombieTemplate = createBPEntity({
                 componentGroups: [
                     "minecraft:zombie_default",
                     "minecraft:zombie_adult",
+                    // @ts-ignore
+                    "minecraft:on_foot",
                     "minecraft:not_on_zombie_horse",
                     "minecraft:can_have_equipment"
                 ]
@@ -728,6 +729,8 @@ export const ZombieTemplate = createBPEntity({
                 componentGroups: [
                     "minecraft:zombie_default",
                     "minecraft:zombie_baby",
+                    // @ts-ignore
+                    "minecraft:on_foot",
                     "minecraft:not_on_zombie_horse",
                     "minecraft:can_have_equipment"
                 ]
@@ -741,17 +744,13 @@ export const ZombieTemplate = createBPEntity({
                     "minecraft:on_zombie_horse"
                 ]
             },
-            setProperty: {
-                "minecraft:is_riding_zombie_horse": true
-            }
+            setProperty: { "minecraft:is_riding_zombie_horse": true }
         },
         "minecraft:on_start_riding_zombie_horse": {
             add: {
                 componentGroups: ["minecraft:on_zombie_horse"]
             },
-            setProperty: {
-                "minecraft:is_riding_zombie_horse": true
-            },
+            setProperty: { "minecraft:is_riding_zombie_horse": true },
             remove: {
                 componentGroups: ["minecraft:not_on_zombie_horse"]
             }
@@ -760,9 +759,7 @@ export const ZombieTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:not_on_zombie_horse"]
             },
-            setProperty: {
-                "minecraft:is_riding_zombie_horse": false
-            },
+            setProperty: { "minecraft:is_riding_zombie_horse": false },
             remove: {
                 componentGroups: ["minecraft:on_zombie_horse"]
             }
@@ -775,12 +772,23 @@ export const ZombieTemplate = createBPEntity({
                 componentGroups: ["minecraft:look_to_start_transformations"]
             }
         },
+        "minecraft:start_transforming_into_frostbite": {
+            add: {
+                componentGroups: ["minecraft:start_frostbite_transformation"]
+            },
+            remove: {
+                componentGroups: ["minecraft:look_to_start_transformations"]
+            }
+        },
         "minecraft:stop_transforming": {
             add: {
                 componentGroups: ["minecraft:look_to_start_transformations"]
             },
             remove: {
-                componentGroups: ["minecraft:start_drowned_transformation"]
+                componentGroups: [
+                    "minecraft:start_drowned_transformation",
+                    "minecraft:start_frostbite_transformation"
+                ]
             }
         },
         "minecraft:convert_to_drowned": {
@@ -804,6 +812,28 @@ export const ZombieTemplate = createBPEntity({
                     }
                 }
             ]
+        },
+        "minecraft:convert_to_frostbite": {
+            sequence: [
+                {
+                    filters: EntityFilters.hasComponent("minecraft:is_baby", "self", "not"),
+                    add: {
+                        componentGroups: ["minecraft:convert_to_frostbite"]
+                    },
+                    remove: {
+                        componentGroups: ["minecraft:start_frostbite_transformation"]
+                    }
+                },
+                {
+                    filters: EntityFilters.hasComponent("minecraft:is_baby"),
+                    add: {
+                        componentGroups: ["minecraft:convert_to_frostbite_baby"]
+                    },
+                    remove: {
+                        componentGroups: ["minecraft:start_frostbite_transformation"]
+                    }
+                }
+            ]
         }
-    }
+    },
 });

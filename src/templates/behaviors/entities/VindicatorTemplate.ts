@@ -1,21 +1,21 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Vindicador para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Vindicator para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const VindicatorTemplate = createBPEntity({
     id: MinecraftEntityTypes.Vindicator,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:default_targeting": [
@@ -47,7 +47,13 @@ export const VindicatorTemplate = createBPEntity({
         "minecraft:patrol_follower": [
             new BPEntityComponents.SetBehaviorFollowTargetLeader({
                 followDistance: 5,
+                leaderFilters: {
+                    test: "has_component",
+                    subject: "other",
+                    value: "minecraft:is_illager_captain"
+                },
                 priority: 5,
+                searchCooldown: 1,
                 speedMultiplier: 0.8,
                 withinRadius: 64
             })
@@ -56,19 +62,10 @@ export const VindicatorTemplate = createBPEntity({
             new BPEntityComponents.SetBehaviorCelebrate({
                 celebrationSound: "celebrate",
                 duration: 30,
-                jumpInterval: {
-                    max: 3.5,
-                    min: 1
-                },
-                onCelebrationEndEvent: {
-                    event: "minecraft:stop_celebrating",
-                    target: "self"
-                },
+                jumpInterval: { max: 3.5, min: 1 },
+                onCelebrationEndEvent: { event: "minecraft:stop_celebrating", target: "self" },
                 priority: 5,
-                soundInterval: {
-                    max: 7,
-                    min: 2
-                }
+                soundInterval: { max: 7, min: 2 }
             })
         ],
         "minecraft:raid_despawn": [
@@ -79,20 +76,13 @@ export const VindicatorTemplate = createBPEntity({
         "minecraft:illager_squad_captain": [
             new BPEntityComponents.SetEquipment({
                 slotDropChance: [
-                    {
-                        dropChance: 1,
-                        slot: "slot.armor.chest"
-                    }
+                    { dropChance: 1, slot: "slot.armor.chest" }
                 ],
                 table: "loot_tables/entities/vindicator_captain_equipment.json"
             }),
             new BPEntityComponents.SetIsIllagerCaptain(),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/pillager_captain.json"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pillager_captain.json" }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:patrol_captain": [
             new BPEntityComponents.SetBehaviorMoveToRandomBlock({
@@ -103,31 +93,21 @@ export const VindicatorTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetEquipment({
                 slotDropChance: [
-                    {
-                        dropChance: 1,
-                        slot: "slot.armor.chest"
-                    }
+                    { dropChance: 1, slot: "slot.armor.chest" }
                 ],
                 table: "loot_tables/entities/vindicator_captain_equipment.json"
             }),
             new BPEntityComponents.SetIsIllagerCaptain(),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/pillager_captain.json"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pillager_captain.json" }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:raid_configuration": [
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient.in.raid",
-                minRandomCooldownSound: 2,
-                maxRandomCooldownSound: 4
+                soundEvent: "ambient.in.raid",
+                minRandomCooldownSound: 4,
+                maxRandomCooldownSound: 2
             }),
-            new BPEntityComponents.SetAnnotationBreakDoor({
-                breakTime: 30,
-                minDifficulty: "normal"
-            }),
+            new BPEntityComponents.SetAnnotationBreakDoor({ breakTime: 30, minDifficulty: "normal" }),
             new BPEntityComponents.SetBehaviorMoveToVillage({
                 goalRadius: 2,
                 priority: 4,
@@ -142,9 +122,7 @@ export const VindicatorTemplate = createBPEntity({
                 updateIntervalBase: 60,
                 updateIntervalVariant: 40
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/vindicator_raid.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/vindicator_raid.json" }),
             new BPEntityComponents.SetNavigationWalk({
                 canBreakDoors: true,
                 canPassDoors: true,
@@ -157,10 +135,7 @@ export const VindicatorTemplate = createBPEntity({
         "minecraft:vindicator_aggro": [
             new BPEntityComponents.SetAngry({
                 broadcastAnger: false,
-                calmEvent: {
-                    event: "minecraft:stop_aggro",
-                    target: "self"
-                },
+                calmEvent: { event: "minecraft:stop_aggro", target: "self" },
                 duration: -1
             })
         ],
@@ -182,9 +157,7 @@ export const VindicatorTemplate = createBPEntity({
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 8
-        }),
+        new BPEntityComponents.SetAttack({ damage: 8 }),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             entityTypes: [
                 {
@@ -195,63 +168,40 @@ export const VindicatorTemplate = createBPEntity({
             ],
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
-            entityTypes: {
-                filters: EntityFilters.isFamily("illager", "other", "!="),
-                maxDist: 64
-            },
+            entityTypes: { filters: EntityFilters.isFamily("illager", "other", "!="), maxDist: 64 },
             priority: 1
         }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 10
         }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            priority: 3
-        }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ priority: 3 }),
         new BPEntityComponents.SetBehaviorPickupItems({
             goalRadius: 2,
             priority: 7,
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 9,
-            speedMultiplier: 1
-        }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 9, speedMultiplier: 1 }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanJoinRaid(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetEquipItem(),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/vindicator_gear.json"
+        new BPEntityComponents.SetEquipItem({
+            excludedItems: [
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
+            ]
         }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/vindicator_gear.json" }),
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? (${MoLang.isBaby()} ? 12 : 5) + (Math.die_roll(${MoLang.equipmentCount()},1,3)) : 0`
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 24,
-            value: 24
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
+        new BPEntityComponents.SetHealth({ max: 24, value: 24 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -263,40 +213,21 @@ export const VindicatorTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/vindication_illager.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.35
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/vindication_illager.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.35 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable({
-            defaultTrigger: {
-                event: "minecraft:stop_johnny",
-                target: "self"
-            },
+            defaultTrigger: { event: "minecraft:stop_johnny", target: "self" },
             nameActions: [
                 {
                     nameFilter: "Johnny",
-                    onNamed: {
-                        event: "minecraft:start_johnny",
-                        target: "self"
-                    }
+                    onNamed: { event: "minecraft:start_johnny", target: "self" }
                 }
             ]
         }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            usingDoorAnnotation: true
-        }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "minecraft:become_aggro",
-            target: "self"
-        }),
-        new BPEntityComponents.SetOnTargetEscape({
-            event: "minecraft:stop_aggro",
-            target: "self"
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, usingDoorAnnotation: true }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_aggro", target: "self" }),
+        new BPEntityComponents.SetOnTargetEscape({ event: "minecraft:stop_aggro", target: "self" }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -313,9 +244,7 @@ export const VindicatorTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["vindicator", "monster", "illager", "mob"]
         }),
-        new BPEntityComponents.SetVariant({
-            value: 0
-        })
+        new BPEntityComponents.SetVariant({ value: 0 })
     ],
     events: {
         "minecraft:spawn_for_raid": {
@@ -412,5 +341,5 @@ export const VindicatorTemplate = createBPEntity({
                 componentGroups: ["minecraft:celebrate"]
             }
         }
-    }
+    },
 });

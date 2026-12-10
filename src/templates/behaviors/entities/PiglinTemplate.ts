@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Piglin para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PiglinTemplate = createBPEntity({
     id: MinecraftEntityTypes.Piglin,
@@ -18,84 +18,58 @@ export const PiglinTemplate = createBPEntity({
         isSummonable: true
     },
     componentsGroups: {
-        "zombification_sensor": [
+        zombification_sensor: [
             new BPEntityComponents.SetEnvironmentSensor({
-                triggers: {
-                    filters: EntityFilters.inNether(false),
-                    event: "start_zombification_event"
-                }
+                triggers: [
+                    { filters: EntityFilters.inNether(false), event: "start_zombification_event" }
+                ]
             })
         ],
-        "start_zombification": [
+        start_zombification: [
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetEnvironmentSensor({
-                triggers: {
-                    filters: EntityFilters.inNether(),
-                    event: "stop_zombification_event"
-                }
+                triggers: [
+                    { filters: EntityFilters.inNether(), event: "stop_zombification_event" }
+                ]
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 15,
-                timeDownEvent: {
-                    event: "become_zombie_event"
-                }
+                time: { min: 15, max: 15 },
+                timeDownEvent: { event: "become_zombie_event" }
             })
         ],
-        "become_zombie": [
+        become_zombie: [
             new BPEntityComponents.SetTransformation({
                 into: "minecraft:zombie_pigman",
-                transformationSound: "converted_to_zombified",
+                transformationSound: ["converted_to_zombified"],
                 keepLevel: true,
                 dropInventory: true,
                 preserveEquipment: true
             })
         ],
-        "ranged_unit": [
+        ranged_unit: [
             new BPEntityComponents.SetBehaviorRangedAttack({
                 priority: 8,
-                attackRange: {
-                    min: 4,
-                    max: 8
-                },
-                attackInterval: {
-                    min: 1,
-                    max: 1,
-                },
+                attackInterval: { min: 1, max: 1 },
+                attackRange: { min: 4, max: 8 },
                 speedMultiplier: 1,
                 targetInSightTime: 0.1
             }),
-            new BPEntityComponents.SetShooter({
-                projectiles: [
-                    {
-                        def: 'minecraft:arrow'
-                    }
-                ]
-            }),
+            new BPEntityComponents.SetShooter({ def: "minecraft:arrow" }),
             new BPEntityComponents.SetBehaviorChargeHeldItem({
                 priority: 3,
                 items: ["minecraft:arrow"]
             }),
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/piglin_gear_ranged.json"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/piglin_gear_ranged.json" }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "melee_unit": [
+        melee_unit: [
             new BPEntityComponents.SetBehaviorUseKineticWeapon({
                 priority: 8,
                 trackTarget: true,
                 approachDistance: 10,
-                repositionDistance: {
-                    min: 6,
-                    max: 7
-                },
-                cooldownDistance: {
-                    min: 9,
-                    max: 11
-                },
+                repositionDistance: { min: 6, max: 7 },
+                cooldownDistance: { min: 9, max: 11 },
                 weaponReachMultiplier: 0.5,
                 weaponMinSpeedMultiplier: 0.2,
                 hijackMountNavigation: true
@@ -105,17 +79,11 @@ export const PiglinTemplate = createBPEntity({
                 speedMultiplier: 1,
                 trackTarget: true
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 5
-            }),
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/piglin_gear_melee.json"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetAttack({ damage: 5 }),
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/piglin_gear_melee.json" }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
-        "angry": [
+        angry: [
             new BPEntityComponents.SetAngry({
                 duration: 30,
                 broadcastAnger: true,
@@ -123,54 +91,35 @@ export const PiglinTemplate = createBPEntity({
                 broadcastAngerOnBeingAttacked: true,
                 broadcastRange: 16,
                 broadcastTargets: ["piglin"],
-                calmEvent: {
-                    event: "become_calm_event",
-                    target: "self"
-                },
+                calmEvent: { event: "become_calm_event", target: "self" },
                 filters: EntityFilters.allOf(
                     EntityFilters.isFamily("piglin", "other", "not"),
                     EntityFilters.hasComponent("minecraft:attack_cooldown", "self", "not")
                 ),
                 angrySoundId: "angry",
-                soundInterval: {
-                    range_min: 2,
-                    range_max: 5
-                }
+                soundInterval: { rangeMin: 2, rangeMax: 5 }
             })
         ],
-        "attack_cooldown": [
+        attack_cooldown: [
             new BPEntityComponents.SetAttackCooldown({
                 attackCooldownTime: [30, 120],
-                attackCooldownCompleteEvent: {
-                    event: "attack_cooldown_complete_event",
-                    target: "self"
-                }
+                attackCooldownCompleteEvent: { event: "attack_cooldown_complete_event", target: "self" }
             })
         ],
-        "piglin_baby": [
+        piglin_baby: [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.96,
-                width: 0.98
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.42
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.96, width: 0.98 }),
+            new BPEntityComponents.SetMovement({ value: 0.42 }),
             new BPEntityComponents.SetExperienceReward({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 1 + (${MoLang.equipmentCount()} * Math.Random(1,2)) : 0`
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1.1
-            }),
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.1 }),
             new BPEntityComponents.SetTypeFamily({
                 family: ["piglin", "baby_piglin", "monster", "mob"]
             })
         ],
-        "piglin_adult": [
+        piglin_adult: [
             new BPEntityComponents.SetGroupSize({
                 radius: 32,
                 filters: EntityFilters.allOf(
@@ -178,9 +127,7 @@ export const PiglinTemplate = createBPEntity({
                     EntityFilters.isFamily("piglin")
                 )
             }),
-            new BPEntityComponents.SetMovement({
-                value: 0.35
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.35 }),
             new BPEntityComponents.SetBarter({
                 barterTable: "loot_tables/entities/piglin_barter.json",
                 cooldownAfterBeingAttacked: 20
@@ -193,10 +140,7 @@ export const PiglinTemplate = createBPEntity({
                 broadcast: true,
                 duration: 10,
                 celebrateSound: "celebrate",
-                soundInterval: {
-                    rangeMin: 2,
-                    rangeMax: 5
-                },
+                soundInterval: { rangeMin: 2, rangeMax: 5 },
                 radius: 16
             }),
             new BPEntityComponents.SetBlockSensor({
@@ -244,12 +188,9 @@ export const PiglinTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.6,
-                height: 1.9
-            })
+            new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 1.9 })
         ],
-        "interactable_piglin": [
+        interactable_piglin: [
             new BPEntityComponents.SetInteract({
                 interactions: [
                     {
@@ -269,24 +210,26 @@ export const PiglinTemplate = createBPEntity({
                 ]
             })
         ],
-        "hunter": [
+        hunter: [
             new BPEntityComponents.SetTypeFamily({
                 family: ["piglin", "piglin_hunter", "monster", "mob"]
             })
         ],
-        "not_hunter": [
+        not_hunter: [
             new BPEntityComponents.SetTypeFamily({
                 family: ["piglin", "monster", "mob"]
             })
         ],
-        "alert_for_attack_targets": [
+        alert_for_attack_targets: [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 7,
                 withinRadius: 16,
                 persistTime: 0,
                 entityTypes: [
                     {
-                        filters: EntityFilters.anyOf(EntityFilters.isFamily("wither", "other")),
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.isFamily("wither", "other")
+                        ),
                         maxDist: 16
                     },
                     {
@@ -310,25 +253,24 @@ export const PiglinTemplate = createBPEntity({
                         reevaluateDescription: true
                     },
                     {
-                        filters: EntityFilters.anyOf(EntityFilters.hasContainerOpen(true, "other")),
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.hasContainerOpen(true, "other")
+                        ),
                         maxDist: 16
                     }
                 ],
                 mustSee: true
             })
         ],
-        "take_target_as_response_to_block_break": [
+        take_target_as_response_to_block_break: [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 7,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("player", "other"),
-                        maxDist: 16
-                    }
+                    { filters: EntityFilters.isFamily("player", "other"), maxDist: 16 }
                 ]
             })
         ],
-        "piglin_jockey": [
+        piglin_jockey: [
             new BPEntityComponents.SetBehaviorFindMount({
                 priority: 1,
                 withinRadius: 16,
@@ -341,31 +283,16 @@ export const PiglinTemplate = createBPEntity({
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetAdmireItem({
-            duration: 8,
-            cooldownAfterBeingAttacked: 20
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "become_angry_event",
-            target: "self"
-        }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 16,
-            max: 16
-        }),
+        new BPEntityComponents.SetAdmireItem({ duration: 8, cooldownAfterBeingAttacked: 20 }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "become_angry_event", target: "self" }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetHealth({ value: 16, max: 16 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -375,62 +302,44 @@ export const PiglinTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/piglin.json"
-        }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            canOpenDoors: true
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/piglin.json" }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, canOpenDoors: true }),
         new BPEntityComponents.SetAnnotationOpenDoor(),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:piglin": "minecraft:piglin"
-            }
+            offspringPairs: { "minecraft:piglin": "minecraft:piglin" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetInventory({
-            inventorySize: 8
-        }),
+        new BPEntityComponents.SetInventory({ inventorySize: 8 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorAdmireItem({
             priority: 2,
             admireItemSound: "admire",
-            soundInterval: {
-                min: 8,
-                max: 8
-            },
-            onAdmireItemStart: {
-                event: "admire_item_started_event",
-                target: "self"
-            },
-            onAdmireItemStop: {
-                event: "admire_item_stopped_event",
-                target: "self"
-            }
+            soundInterval: { min: 8, max: 8 },
+            onAdmireItemStart: { event: "admire_item_started_event", target: "self" },
+            onAdmireItemStop: { event: "admire_item_stopped_event", target: "self" }
         }),
-        new BPEntityComponents.SetBehaviorBarter({
-            priority: 3
-        }),
+        new BPEntityComponents.SetBehaviorBarter({ priority: 3 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             priority: 4,
             removeTarget: true,
             entityTypes: [
                 {
-                    filters: EntityFilters.anyOf(EntityFilters.isFamily("zombie_pigman", "other")),
+                    filters: EntityFilters.anyOf(
+                        EntityFilters.isFamily("zombie_pigman", "other")
+                    ),
                     maxDist: 6
                 },
                 {
-                    filters: EntityFilters.anyOf(EntityFilters.isFamily("zoglin", "other")),
+                    filters: EntityFilters.anyOf(
+                        EntityFilters.isFamily("zoglin", "other")
+                    ),
                     maxDist: 6
                 },
                 {
@@ -442,19 +351,11 @@ export const PiglinTemplate = createBPEntity({
                     checkIfOutnumbered: true
                 }
             ],
-            onEscapeEvent: {
-                event: "become_calm_event",
-                target: "self"
-            },
+            onEscapeEvent: { event: "become_calm_event", target: "self" },
             avoidMobSound: "retreat",
-            soundInterval: {
-                min: 2,
-                max: 5
-            }
+            soundInterval: { min: 2, max: 5 }
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 5 }),
         new BPEntityComponents.SetBehaviorPickupItems({
             priority: 6,
             maxDist: 10,
@@ -478,28 +379,15 @@ export const PiglinTemplate = createBPEntity({
                 "minecraft:item.soul_campfire"
             ],
             avoidBlockSound: "retreat",
-            soundInterval: {
-                min: 2,
-                max: 5
-            }
+            soundInterval: { min: 2, max: 5 }
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 10,
-            speedMultiplier: 0.6
-        }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 11,
-            lookDistance: 8
-        }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 12
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 10, speedMultiplier: 0.6 }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 11, lookDistance: 8 }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 12 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
         new BPEntityComponents.SetShareables({
             singularPickup: true,
             items: [
@@ -662,10 +550,7 @@ export const PiglinTemplate = createBPEntity({
                     pickupLimit: 1,
                     storedInInventory: true
                 },
-                {
-                    item: "minecraft:crossbow",
-                    priority: 2
-                },
+                { item: "minecraft:crossbow", priority: 2 },
                 {
                     item: "minecraft:porkchop",
                     consumeItem: true,
@@ -678,30 +563,12 @@ export const PiglinTemplate = createBPEntity({
                     priority: 3,
                     maxAmount: 64
                 },
-                {
-                    item: "minecraft:netherite_helmet",
-                    priority: 3
-                },
-                {
-                    item: "minecraft:diamond_helmet",
-                    priority: 4
-                },
-                {
-                    item: "minecraft:iron_helmet",
-                    priority: 5
-                },
-                {
-                    item: "minecraft:chainmail_helmet",
-                    priority: 6
-                },
-                {
-                    item: "minecraft:copper_helmet",
-                    priority: 7
-                },
-                {
-                    item: "minecraft:leather_helmet",
-                    priority: 8
-                },
+                { item: "minecraft:netherite_helmet", priority: 3 },
+                { item: "minecraft:diamond_helmet", priority: 4 },
+                { item: "minecraft:iron_helmet", priority: 5 },
+                { item: "minecraft:chainmail_helmet", priority: 6 },
+                { item: "minecraft:copper_helmet", priority: 7 },
+                { item: "minecraft:leather_helmet", priority: 8 },
                 {
                     item: "minecraft:skull:0",
                     wantAmount: 1,
@@ -750,74 +617,23 @@ export const PiglinTemplate = createBPEntity({
                     surplusAmount: 1,
                     priority: 9
                 },
-                {
-                    item: "minecraft:netherite_chestplate",
-                    priority: 3
-                },
-                {
-                    item: "minecraft:diamond_chestplate",
-                    priority: 4
-                },
-                {
-                    item: "minecraft:iron_chestplate",
-                    priority: 5
-                },
-                {
-                    item: "minecraft:chainmail_chestplate",
-                    priority: 6
-                },
-                {
-                    item: "minecraft:copper_chestplate",
-                    priority: 7
-                },
-                {
-                    item: "minecraft:leather_chestplate",
-                    priority: 8
-                },
-                {
-                    item: "minecraft:elytra",
-                    priority: 8
-                },
-                {
-                    item: "minecraft:netherite_leggings",
-                    priority: 3
-                },
-                {
-                    item: "minecraft:diamond_leggings",
-                    priority: 4
-                },
-                {
-                    item: "minecraft:iron_leggings",
-                    priority: 5
-                },
-                {
-                    item: "minecraft:chainmail_leggings",
-                    priority: 6
-                },
-                {
-                    item: "minecraft:copper_leggings",
-                    priority: 7
-                },
-                {
-                    item: "minecraft:leather_leggings",
-                    priority: 8
-                },
-                {
-                    item: "minecraft:netherite_boots",
-                    priority: 3
-                },
-                {
-                    item: "minecraft:diamond_boots",
-                    priority: 4
-                },
-                {
-                    item: "minecraft:iron_boots",
-                    priority: 5
-                },
-                {
-                    item: "minecraft:chainmail_boots",
-                    priority: 6
-                },
+                { item: "minecraft:netherite_chestplate", priority: 3 },
+                { item: "minecraft:diamond_chestplate", priority: 4 },
+                { item: "minecraft:iron_chestplate", priority: 5 },
+                { item: "minecraft:chainmail_chestplate", priority: 6 },
+                { item: "minecraft:copper_chestplate", priority: 7 },
+                { item: "minecraft:leather_chestplate", priority: 8 },
+                { item: "minecraft:elytra", priority: 8 },
+                { item: "minecraft:netherite_leggings", priority: 3 },
+                { item: "minecraft:diamond_leggings", priority: 4 },
+                { item: "minecraft:iron_leggings", priority: 5 },
+                { item: "minecraft:chainmail_leggings", priority: 6 },
+                { item: "minecraft:copper_leggings", priority: 7 },
+                { item: "minecraft:leather_leggings", priority: 8 },
+                { item: "minecraft:netherite_boots", priority: 3 },
+                { item: "minecraft:diamond_boots", priority: 4 },
+                { item: "minecraft:iron_boots", priority: 5 },
+                { item: "minecraft:chainmail_boots", priority: 6 },
                 {
                     item: "minecraft:bell",
                     priority: 2,
@@ -846,66 +662,21 @@ export const PiglinTemplate = createBPEntity({
                     pickupLimit: 1,
                     storedInInventory: true
                 },
-                {
-                    item: "minecraft:copper_boots",
-                    priority: 7
-                },
-                {
-                    item: "minecraft:leather_boots",
-                    priority: 8
-                },
-                {
-                    item: "minecraft:netherite_sword",
-                    priority: 3
-                },
-                {
-                    item: "minecraft:diamond_sword",
-                    priority: 4
-                },
-                {
-                    item: "minecraft:iron_sword",
-                    priority: 5
-                },
-                {
-                    item: "minecraft:copper_sword",
-                    priority: 6
-                },
-                {
-                    item: "minecraft:stone_sword",
-                    priority: 7
-                },
-                {
-                    item: "minecraft:wooden_sword",
-                    priority: 8
-                },
-                {
-                    item: "minecraft:netherite_spear",
-                    priority: 3
-                },
-                {
-                    item: "minecraft:diamond_spear",
-                    priority: 4
-                },
-                {
-                    item: "minecraft:iron_spear",
-                    priority: 5
-                },
-                {
-                    item: "minecraft:copper_spear",
-                    priority: 6
-                },
-                {
-                    item: "minecraft:stone_spear",
-                    priority: 7
-                },
-                {
-                    item: "minecraft:wooden_spear",
-                    priority: 8
-                },
-                {
-                    item: "minecraft:shield",
-                    priority: 9
-                },
+                { item: "minecraft:copper_boots", priority: 7 },
+                { item: "minecraft:leather_boots", priority: 8 },
+                { item: "minecraft:netherite_sword", priority: 3 },
+                { item: "minecraft:diamond_sword", priority: 4 },
+                { item: "minecraft:iron_sword", priority: 5 },
+                { item: "minecraft:copper_sword", priority: 6 },
+                { item: "minecraft:stone_sword", priority: 7 },
+                { item: "minecraft:wooden_sword", priority: 8 },
+                { item: "minecraft:netherite_spear", priority: 3 },
+                { item: "minecraft:diamond_spear", priority: 4 },
+                { item: "minecraft:iron_spear", priority: 5 },
+                { item: "minecraft:copper_spear", priority: 6 },
+                { item: "minecraft:stone_spear", priority: 7 },
+                { item: "minecraft:wooden_spear", priority: 8 },
+                { item: "minecraft:shield", priority: 9 },
                 {
                     item: "minecraft:golden_dandelion",
                     priority: 2,
@@ -926,44 +697,24 @@ export const PiglinTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 5,
-                    trigger: "spawn_baby"
-                },
-                {
-                    weight: 95,
-                    trigger: "spawn_adult"
-                }
+                { weight: 5, trigger: "spawn_baby" },
+                { weight: 95, trigger: "spawn_adult" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "spawn_baby"
-        },
-        "spawn_adult_no_hunting": {
+        "minecraft:entity_born": { trigger: "spawn_baby" },
+        spawn_adult_no_hunting: {
             randomize: [
-                {
-                    weight: 1,
-                    trigger: "spawn_adult_ranged_no_hunting"
-                },
-                {
-                    weight: 1,
-                    trigger: "spawn_adult_melee_no_hunting"
-                }
+                { weight: 1, trigger: "spawn_adult_ranged_no_hunting" },
+                { weight: 1, trigger: "spawn_adult_melee_no_hunting" }
             ]
         },
-        "spawn_adult": {
+        spawn_adult: {
             randomize: [
-                {
-                    weight: 1,
-                    trigger: "spawn_adult_ranged"
-                },
-                {
-                    weight: 1,
-                    trigger: "spawn_adult_melee"
-                }
+                { weight: 1, trigger: "spawn_adult_ranged" },
+                { weight: 1, trigger: "spawn_adult_melee" }
             ]
         },
-        "spawn_adult_ranged": {
+        spawn_adult_ranged: {
             add: {
                 componentGroups: [
                     "piglin_adult",
@@ -976,7 +727,7 @@ export const PiglinTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_adult_ranged_no_hunting": {
+        spawn_adult_ranged_no_hunting: {
             add: {
                 componentGroups: [
                     "piglin_adult",
@@ -989,7 +740,7 @@ export const PiglinTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_adult_melee": {
+        spawn_adult_melee: {
             add: {
                 componentGroups: [
                     "piglin_adult",
@@ -1002,7 +753,7 @@ export const PiglinTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_adult_melee_no_hunting": {
+        spawn_adult_melee_no_hunting: {
             add: {
                 componentGroups: [
                     "piglin_adult",
@@ -1015,7 +766,7 @@ export const PiglinTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_baby": {
+        spawn_baby: {
             randomize: [
                 {
                     weight: 9,
@@ -1031,7 +782,7 @@ export const PiglinTemplate = createBPEntity({
                 }
             ]
         },
-        "stop_zombification_event": {
+        stop_zombification_event: {
             add: {
                 componentGroups: ["zombification_sensor"]
             },
@@ -1039,7 +790,7 @@ export const PiglinTemplate = createBPEntity({
                 componentGroups: ["start_zombification"]
             }
         },
-        "start_zombification_event": {
+        start_zombification_event: {
             add: {
                 componentGroups: ["start_zombification"]
             },
@@ -1047,12 +798,12 @@ export const PiglinTemplate = createBPEntity({
                 componentGroups: ["zombification_sensor"]
             }
         },
-        "become_angry_event": {
+        become_angry_event: {
             add: {
                 componentGroups: ["angry"]
             }
         },
-        "become_calm_event": {
+        become_calm_event: {
             remove: {
                 componentGroups: ["angry", "take_target_as_response_to_block_break"]
             },
@@ -1060,17 +811,17 @@ export const PiglinTemplate = createBPEntity({
                 componentGroups: ["alert_for_attack_targets", "attack_cooldown"]
             }
         },
-        "attack_cooldown_complete_event": {
+        attack_cooldown_complete_event: {
             remove: {
                 componentGroups: ["attack_cooldown"]
             }
         },
-        "become_zombie_event": {
+        become_zombie_event: {
             add: {
                 componentGroups: ["become_zombie"]
             }
         },
-        "important_block_destroyed_event": {
+        important_block_destroyed_event: {
             remove: {
                 componentGroups: ["alert_for_attack_targets"]
             },
@@ -1078,15 +829,15 @@ export const PiglinTemplate = createBPEntity({
                 componentGroups: ["take_target_as_response_to_block_break"]
             }
         },
-        "admire_item_started_event": {
+        admire_item_started_event: {
             remove: {
                 componentGroups: ["interactable_piglin"]
             }
         },
-        "admire_item_stopped_event": {
+        admire_item_stopped_event: {
             add: {
                 componentGroups: ["interactable_piglin"]
             }
         }
-    }
+    },
 });

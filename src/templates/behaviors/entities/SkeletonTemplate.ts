@@ -1,87 +1,79 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Esqueleto para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Skeleton para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SkeletonTemplate = createBPEntity({
     id: MinecraftEntityTypes.Skeleton,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
-        "become_stray": [
+        become_stray: [
             new BPEntityComponents.SetTransformation({
                 dropInventory: true,
                 into: "minecraft:stray",
                 keepLevel: true,
                 preserveEquipment: true,
-                transformationSound: "convert_to_stray"
+                transformationSound: ["convert_to_stray"]
             })
         ],
-        "got_out_of_powder_snow_environment_sensor": [
+        got_out_of_powder_snow_environment_sensor: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.isUnderwater()
-                    },
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.hasRangedWeapon(false)
-                    },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) },
                     {
                         event: "minecraft:ranged_mode",
-                        filters: EntityFilters.allOf(EntityFilters.inWater(false), EntityFilters.hasRangedWeapon())
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inWater(false),
+                            EntityFilters.hasRangedWeapon()
+                        )
                     }
                 ]
             })
         ],
-        "in_powder_snow": [
+        in_powder_snow: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
                     {
                         event: "got_out_of_powder_snow",
-                        filters: EntityFilters.inBlock("minecraft:powder_snow", "self", "not")
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.inBlock("minecraft:powder_snow", "self", "not"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor")
+                        )
                     }
                 ]
             }),
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 20,
-                timeDownEvent: {
-                    event: "become_stray_event"
-                }
+                time: { min: 20, max: 20 },
+                timeDownEvent: { event: "become_stray_event" }
             })
         ],
         "minecraft:lightning_immune": [
             new BPEntityComponents.SetDamageSensor({
-                triggers: [
-                    {
-                        dealsDamage: "no",
-                        onDamage: {
-                            filters: {
-                                // @ts-ignore idk, a veces no entiendo a Mojang y sus filtros raros.
-                                otherWithFamilies: "lightning"
-                            }
-                        }
+                triggers: {
+                    dealsDamage: "no",
+                    onDamage: {
+                        // @ts-ignore no se xd
+                        filters: { otherWithFamilies: "lightning" }
                     }
-                ]
+                }
             })
         ],
         "minecraft:melee_attack": [
-            new BPEntityComponents.SetAttack({
-                damage: 2
-            }),
+            new BPEntityComponents.SetAttack({ damage: 2 }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 speedMultiplier: 1.25,
                 trackTarget: true,
@@ -91,40 +83,37 @@ export const SkeletonTemplate = createBPEntity({
                 triggers: [
                     {
                         event: "minecraft:ranged_mode",
-                        filters: EntityFilters.allOf(EntityFilters.inWater(false), EntityFilters.hasRangedWeapon())
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inWater(false),
+                            EntityFilters.hasRangedWeapon()
+                        )
                     },
                     {
                         event: "got_in_powder_snow",
-                        filters: EntityFilters.inBlock("minecraft:powder_snow")
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inBlock("minecraft:powder_snow"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                        )
                     }
                 ]
             })
         ],
         "minecraft:ranged_attack": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 3,
-                    max: 3
-                },
-                attackRange: {
-                    min: 0,
-                    max: 15
-                },
+                attackInterval: { min: 3, max: 3 },
+                attackRange: { min: 0, max: 15 },
                 priority: 0
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.isUnderwater()
-                    },
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.hasRangedWeapon(false)
-                    },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) },
                     {
                         event: "got_in_powder_snow",
-                        filters: EntityFilters.inBlock("minecraft:powder_snow")
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inBlock("minecraft:powder_snow"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                        )
                     },
                     {
                         event: "minecraft:switch_to_hard_ranged",
@@ -132,40 +121,24 @@ export const SkeletonTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetShooter({
-                projectiles: [
-                    {
-                        def: MinecraftEntityTypes.Arrow
-                    }
-                ],
-                sound: "bow"
-            })
+            new BPEntityComponents.SetShooter({ def: "minecraft:arrow", sound: "bow" })
         ],
         "minecraft:ranged_attack_hard": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 2,
-                    max: 2
-                },
-                attackRange: {
-                    min: 0,
-                    max: 15
-                },
+                attackInterval: { min: 2, max: 2 },
+                attackRange: { min: 0, max: 15 },
                 priority: 0
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.isUnderwater()
-                    },
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.hasRangedWeapon(false)
-                    },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) },
                     {
                         event: "got_in_powder_snow",
-                        filters: EntityFilters.inBlock("minecraft:powder_snow")
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inBlock("minecraft:powder_snow"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                        )
                     },
                     {
                         event: "minecraft:switch_to_normal_ranged",
@@ -173,14 +146,7 @@ export const SkeletonTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetShooter({
-                projectiles: [
-                    {
-                        def: MinecraftEntityTypes.Arrow
-                    }
-                ],
-                sound: "bow"
-            })
+            new BPEntityComponents.SetShooter({ def: "minecraft:arrow", sound: "bow" })
         ]
     },
     components: [
@@ -195,34 +161,21 @@ export const SkeletonTemplate = createBPEntity({
             ],
             priority: 4
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorFleeSun({
-            priority: 2,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorFleeSun({ priority: 2, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("breeze", "other", "not")
-                }
+                { filters: EntityFilters.isFamily("breeze", "other", "not") }
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 7
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 7 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             reselectTargets: true,
             mustSee: true,
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("player", "other")
-                },
-                {
-                    filters: EntityFilters.isFamily("irongolem", "other")
-                },
+                { filters: EntityFilters.isFamily("player", "other") },
+                { filters: EntityFilters.isFamily("irongolem", "other") },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.isFamily("baby_turtle", "other"),
@@ -235,9 +188,7 @@ export const SkeletonTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorPickupItems({
             canPickupAnyItem: true,
             excludedItems: [
-                {
-                    tags: `${MoLang.allTags('minecraft:is_spear')}`
-                }
+                { tags: "q.all_tags('minecraft:is_spear')" }
             ],
             pickupBasedOnChance: true,
             goalRadius: 2,
@@ -245,22 +196,11 @@ export const SkeletonTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorRangedAttack({
-            attackInterval: {
-                min: 3,
-                max: 3
-            },
-            attackRange: {
-                min: 0,
-                max: 15
-            },
+            attackInterval: { min: 3, max: 3 },
+            attackRange: { min: 0, max: 15 },
             priority: 0
         }),
         new BPEntityComponents.SetBreathable({
@@ -270,48 +210,37 @@ export const SkeletonTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetEnvironmentSensor({
             triggers: [
-                {
-                    event: "minecraft:melee_mode",
-                    filters: EntityFilters.isUnderwater()
-                },
-                {
-                    event: "minecraft:melee_mode",
-                    filters: EntityFilters.hasRangedWeapon(false)
-                },
+                { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) },
                 {
                     event: "got_in_powder_snow",
-                    filters: EntityFilters.inBlock("minecraft:powder_snow")
+                    filters: EntityFilters.allOf(
+                        EntityFilters.inBlock("minecraft:powder_snow"),
+                        EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                    )
                 }
             ]
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/skeleton_gear.json"
-        }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/skeleton_gear.json" }),
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
         }),
         new BPEntityComponents.SetFreezingImmune(),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -323,12 +252,11 @@ export const SkeletonTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/skeleton.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/skeleton.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -585,19 +513,13 @@ export const SkeletonTemplate = createBPEntity({
             ],
             singularPickup: true
         }),
-        new BPEntityComponents.SetShooter({
-            projectiles: [
-                {
-                    def: MinecraftEntityTypes.Arrow
-                }
-            ]
-        }),
+        new BPEntityComponents.SetShooter({ def: "minecraft:arrow" }),
         new BPEntityComponents.SetTypeFamily({
             family: ["skeleton", "undead", "monster", "mob"]
         })
     ],
     events: {
-        "become_stray_event": {
+        become_stray_event: {
             add: {
                 componentGroups: ["become_stray"]
             }
@@ -618,12 +540,12 @@ export const SkeletonTemplate = createBPEntity({
                 componentGroups: ["minecraft:ranged_attack_hard"]
             }
         },
-        "got_in_powder_snow": {
+        got_in_powder_snow: {
             add: {
                 componentGroups: ["in_powder_snow"]
             }
         },
-        "got_out_of_powder_snow": {
+        got_out_of_powder_snow: {
             add: {
                 componentGroups: ["got_out_of_powder_snow_environment_sensor"]
             },
@@ -694,5 +616,5 @@ export const SkeletonTemplate = createBPEntity({
                 componentGroups: ["minecraft:lightning_immune"]
             }
         }
-    }
+    },
 });

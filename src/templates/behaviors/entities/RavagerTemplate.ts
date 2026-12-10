@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Ravager para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const RavagerTemplate = createBPEntity({
     id: MinecraftEntityTypes.Ravager,
@@ -22,19 +22,10 @@ export const RavagerTemplate = createBPEntity({
             new BPEntityComponents.SetBehaviorCelebrate({
                 priority: 5,
                 celebrationSound: "celebrate",
-                soundInterval: {
-                    min: 2,
-                    max: 7
-                },
-                jumpInterval: {
-                    min: 1,
-                    max: 3.5
-                },
+                soundInterval: { min: 2, max: 7 },
+                jumpInterval: { min: 1, max: 3.5 },
                 duration: 30,
-                onCelebrationEndEvent: {
-                    event: "minecraft:stop_celebrating",
-                    target: "self"
-                }
+                onCelebrationEndEvent: { event: "minecraft:stop_celebrating", target: "self" }
             })
         ],
         "minecraft:pillager_rider": [
@@ -110,23 +101,18 @@ export const RavagerTemplate = createBPEntity({
                 speedMultiplier: 1,
                 goalRadius: 2
             }),
-            new BPEntityComponents.SetBehaviorRandomStroll({
-                priority: 6,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient.in.raid",
                 minRandomCooldownSound: 4,
-                maxRandomCooldownSound: 8
+                maxRandomCooldownSound: 8,
+                soundEvent: "ambient.in.raid"
             })
         ],
         "minecraft:raid_persistence": [
             new BPEntityComponents.SetPersistent()
         ],
         "minecraft:hostile": [
-            new BPEntityComponents.SetMovement({
-                value: 0.4
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.4 }),
             new BPEntityComponents.SetBehaviorDelayedAttack({
                 priority: 4,
                 attackOnce: false,
@@ -138,10 +124,7 @@ export const RavagerTemplate = createBPEntity({
                 attackDuration: 0.75,
                 hitDelayPct: 0.5
             }),
-            new BPEntityComponents.SetBehaviorRandomStroll({
-                priority: 6,
-                speedMultiplier: 0.4
-            }),
+            new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.4 }),
             new BPEntityComponents.SetBehaviorLookAtPlayer({
                 priority: 7,
                 lookDistance: 6,
@@ -156,10 +139,7 @@ export const RavagerTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetBehaviorHurtByTarget({
                 priority: 2,
-                entityTypes: {
-                    filters: EntityFilters.isFamily("illager", "other", "!="),
-                    maxDist: 64
-                }
+                entityTypes: { filters: EntityFilters.isFamily("illager", "other", "!="), maxDist: 64 }
             }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 3,
@@ -190,17 +170,15 @@ export const RavagerTemplate = createBPEntity({
                 trackTarget: true
             })
         ],
-        "stunned": [
+        stunned: [
             new BPEntityComponents.SetIsStunned(),
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 2,
-                timeDownEvent: {
-                    event: "minecraft:start_roar"
-                }
+                timeDownEvent: { event: "minecraft:start_roar" }
             })
         ],
-        "roaring": [
+        roaring: [
             new BPEntityComponents.SetBehaviorKnockbackRoar({
                 priority: 1,
                 duration: 1,
@@ -209,53 +187,41 @@ export const RavagerTemplate = createBPEntity({
                 knockbackHorizontalStrength: 3,
                 knockbackVerticalStrength: 3,
                 knockbackRange: 4,
-                knockbackFilters: EntityFilters.isFamily("ravager", "other", "!="),
-                damageFilters: EntityFilters.isFamily("illager", "other", "!="),
-                onRoarEnd: {
-                    event: "minecraft:end_roar"
+                knockbackFilters: {
+                    test: "is_family",
+                    subject: "other",
+                    operator: "!=",
+                    value: "ravager"
                 },
+                damageFilters: {
+                    test: "is_family",
+                    subject: "other",
+                    operator: "!=",
+                    value: "illager"
+                },
+                onRoarEnd: { event: "minecraft:end_roar" },
                 cooldownTime: 0.1
             })
         ]
     },
     components: [
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 20 : 0`
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 20 : 0` }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetRavagerBlocked({
             knockbackStrength: 3,
             reactionChoices: [
                 {
                     weight: 1,
-                    value: {
-                        event: "minecraft:become_stunned",
-                        target: "self"
-                    }
+                    value: { event: "minecraft:become_stunned", target: "self" }
                 },
-                {
-                    weight: 1
-                }
+                { weight: 1 }
             ]
         }),
-        new BPEntityComponents.SetAttack({
-            damage: 12
-        }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 2.2,
-            width: 1.95
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 100,
-            value: 100
-        }),
+        new BPEntityComponents.SetAttack({ damage: 12 }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
+        new BPEntityComponents.SetCollisionBox({ height: 2.2, width: 1.95 }),
+        new BPEntityComponents.SetHealth({ max: 100, value: 100 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -266,15 +232,9 @@ export const RavagerTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/ravager.json"
-        }),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 0.75
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/ravager.json" }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 0.75 }),
+        new BPEntityComponents.SetMovement({ value: 0 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -343,17 +303,13 @@ export const RavagerTemplate = createBPEntity({
                 "bush"
             ]
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
         new BPEntityComponents.SetRideable({
             seatCount: 1,
             familyTypes: ["pillager", "vindicator", "evocation_illager"],
-            seats: [
-                {
-                    position: [0, 2.025, -0.3]
-                }
-            ]
+            seats: [{
+                position: [0, 2.025, -0.3]
+            }]
         }),
         new BPEntityComponents.SetTypeFamily({
             family: ["monster", "ravager", "mob"]
@@ -468,5 +424,5 @@ export const RavagerTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

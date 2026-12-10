@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Abeja para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Bee para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 03-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BeeTemplate = createBPEntity({
     id: MinecraftEntityTypes.Bee,
@@ -19,17 +19,15 @@ export const BeeTemplate = createBPEntity({
     },
     properties: {
         "minecraft:has_nectar": {
-            clientSync: true,
             type: "bool",
-            default: `${MoLang.hadComponentGroup('has_nectar')}`
+            clientSync: true,
+            default: "query.had_component_group('has_nectar')"
         }
     },
     componentsGroups: {
-        "bee_baby": [
+        bee_baby: [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
@@ -64,26 +62,17 @@ export const BeeTemplate = createBPEntity({
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 11,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 11, speedMultiplier: 1.1 })
         ],
-        "bee_adult": [
+        bee_adult: [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 4,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 4, speedMultiplier: 1 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 breedsWith: {
@@ -121,34 +110,30 @@ export const BeeTemplate = createBPEntity({
                 ]
             })
         ],
-        "track_attacker": [
-            new BPEntityComponents.SetBehaviorHurtByTarget({
-                priority: 1
-            })
+        track_attacker: [
+            new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 })
         ],
-        "angry_bee": [
+        angry_bee: [
             new BPEntityComponents.SetAngry({
                 duration: 25,
                 broadcastAnger: true,
                 broadcastRange: 20,
                 broadcastAngerWhenDying: false,
-                broadcastFilters: EntityFilters.isFamily("pacified", "self", "!="),
-                calmEvent: {
-                    event: "calmed_down",
-                    target: "self"
-                }
+                broadcastFilters: {
+                    test: "is_family",
+                    operator: "!=",
+                    value: "pacified"
+                },
+                calmEvent: { event: "calmed_down", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 priority: 2,
                 attackOnce: true,
                 speedMultiplier: 1.4,
-                onAttack: {
-                    event: "countdown_to_perish_event",
-                    target: "self"
-                }
+                onAttack: { event: "countdown_to_perish_event", target: "self" }
             })
         ],
-        "escape_fire": [
+        escape_fire: [
             new BPEntityComponents.SetBehaviorPanic({
                 priority: 1,
                 speedMultiplier: 1.25,
@@ -157,16 +142,11 @@ export const BeeTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: [20, 50],
-                timeDownEvent: {
-                    event: "stop_panicking_after_fire",
-                    target: "self"
-                }
+                timeDownEvent: { event: "stop_panicking_after_fire", target: "self" }
             })
         ],
-        "countdown_to_perish": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
+        countdown_to_perish: [
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
             new BPEntityComponents.SetBehaviorPanic({
                 priority: 1,
                 speedMultiplier: 1.25,
@@ -175,45 +155,33 @@ export const BeeTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: [10, 60],
-                timeDownEvent: {
-                    event: "perish_event",
-                    target: "self"
-                }
+                timeDownEvent: { event: "perish_event", target: "self" }
             }),
             new BPEntityComponents.SetTypeFamily({
                 family: ["bee", "mob", "arthropod", "pacified"]
             })
         ],
-        "perish": [
+        perish: [
             new BPEntityComponents.SetHurtOnCondition({
                 damageConditions: [
-                    {
-                        cause: "none",
-                        damagePerTick: 999
-                    }
+                    { cause: "none", damagePerTick: 999 }
                 ]
             })
         ],
-        "take_nearest_target": [
+        take_nearest_target: [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 2,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("player", "other"),
-                        maxDist: 10
-                    }
+                    { filters: EntityFilters.isFamily("player", "other"), maxDist: 10 }
                 ]
             }),
             new BPEntityComponents.SetTimer({
                 looping: true,
                 time: 5,
-                timeDownEvent: {
-                    event: "calmed_down",
-                    target: "self"
-                }
+                timeDownEvent: { event: "calmed_down", target: "self" }
             })
         ],
-        "look_for_food": [
+        look_for_food: [
             new BPEntityComponents.SetBehaviorMoveToBlock({
                 priority: 10,
                 tickInterval: 1,
@@ -224,7 +192,12 @@ export const BeeTemplate = createBPEntity({
                 stayDuration: 20,
                 targetSelectionMethod: "random",
                 targetOffset: [0, 0.25, 0],
-                targetBlockFilters: EntityFilters.allOf(EntityFilters.isWaterlogged(false, "block", "==")),
+                targetBlockFilters: {
+                    test: "is_waterlogged",
+                    subject: "block",
+                    operator: "==",
+                    value: false
+                },
                 targetBlocks: [
                     "minecraft:poppy",
                     "minecraft:blue_orchid",
@@ -257,32 +230,24 @@ export const BeeTemplate = createBPEntity({
                     "minecraft:spore_blossom"
                 ],
                 onStayCompleted: [
-                    {
-                        event: "collected_nectar",
-                        target: "self"
-                    }
+                    { event: "collected_nectar", target: "self" }
                 ]
             }),
             new BPEntityComponents.SetTimer({
                 looping: true,
                 time: 180,
-                timeDownEvent: {
-                    event: "find_flower_timeout"
-                }
+                timeDownEvent: { event: "find_flower_timeout" }
             }),
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient.pollinate",
-                minRandomCooldownSound: 2,
-                maxRandomCooldownSound: 3
+                soundEvent: "ambient.pollinate",
+                minRandomCooldownSound: 3,
+                maxRandomCooldownSound: 2
             })
         ],
-        "has_nectar": [
-            new BPEntityComponents.SetGrowsCrop({
-                charges: 10,
-                chance: 0.03
-            })
+        has_nectar: [
+            new BPEntityComponents.SetGrowsCrop({ charges: 10, chance: 0.03 })
         ],
-        "return_to_home": [
+        return_to_home: [
             new BPEntityComponents.SetBehaviorGoHome({
                 priority: 4,
                 speedMultiplier: 1,
@@ -307,14 +272,11 @@ export const BeeTemplate = createBPEntity({
                     }
                 ],
                 onFailed: [
-                    {
-                        event: "find_hive_event",
-                        target: "self"
-                    }
+                    { event: "find_hive_event", target: "self" }
                 ]
             })
         ],
-        "find_hive": [
+        find_hive: [
             new BPEntityComponents.SetBehaviorMoveToBlock({
                 priority: 10,
                 searchRange: 16,
@@ -323,32 +285,23 @@ export const BeeTemplate = createBPEntity({
                 goalRadius: 0.633,
                 targetBlocks: ["bee_nest", "beehive"],
                 onReach: [
-                    {
-                        event: "minecraft:bee_returned_to_hive",
-                        target: "block"
-                    }
+                    { event: "minecraft:bee_returned_to_hive", target: "block" }
                 ]
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 180,
-                timeDownEvent: {
-                    event: "find_hive_timeout",
-                    target: "self"
-                }
+                timeDownEvent: { event: "find_hive_timeout", target: "self" }
             })
         ],
-        "hive_full": [
+        hive_full: [
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: [5, 20],
-                timeDownEvent: {
-                    event: "find_hive_event",
-                    target: "self"
-                }
+                timeDownEvent: { event: "find_hive_event", target: "self" }
             })
         ],
-        "shelter_detection": [
+        shelter_detection: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
                     {
@@ -365,7 +318,7 @@ export const BeeTemplate = createBPEntity({
                 ]
             })
         ],
-        "abort_shelter_detection": [
+        abort_shelter_detection: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
                     {
@@ -378,33 +331,31 @@ export const BeeTemplate = createBPEntity({
                 ]
             })
         ],
-        "easy_attack": [
-            new BPEntityComponents.SetAttack({
-                damage: 2
-            })
+        easy_attack: [
+            new BPEntityComponents.SetAttack({ damage: 2 })
         ],
-        "normal_attack": [
+        normal_attack: [
             new BPEntityComponents.SetAttack({
                 damage: 2,
                 effectName: "poison",
                 effectDuration: 10
             })
         ],
-        "hard_attack": [
+        hard_attack: [
             new BPEntityComponents.SetAttack({
                 damage: 2,
                 effectName: "poison",
                 effectDuration: 18
             })
         ],
-        "default_sound": [
+        default_sound: [
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient",
+                soundEvent: "ambient",
                 minRandomCooldownSound: 0,
                 maxRandomCooldownSound: 0
             })
         ],
-        "add_poison_effect": [
+        add_poison_effect: [
             new BPEntityComponents.SetSpellEffects({
                 addEffects: [
                     {
@@ -417,21 +368,12 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetBehaviorTimerFlagOne({
                 priority: 0,
-                cooldownRange: {
-                    min: 0,
-                    max: 0
-                },
-                durationRange: {
-                    min: 0.05,
-                    max: 0.05
-                },
-                onEnd: {
-                    event: "minecraft:on_poison_effect_added",
-                    target: "self"
-                }
+                cooldownRange: { min: 0, max: 0 },
+                durationRange: { min: 0.05, max: 0.05 },
+                onEnd: { event: "minecraft:on_poison_effect_added", target: "self" }
             })
         ],
-        "add_wither_effect": [
+        add_wither_effect: [
             new BPEntityComponents.SetSpellEffects({
                 addEffects: [
                     {
@@ -444,26 +386,15 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetBehaviorTimerFlagOne({
                 priority: 0,
-                cooldownRange: {
-                    min: 0,
-                    max: 0
-                },
-                durationRange: {
-                    min: 0.05,
-                    max: 0.05
-                },
-                onEnd: {
-                    event: "minecraft:on_wither_effect_added",
-                    target: "self"
-                }
+                cooldownRange: { min: 0, max: 0 },
+                durationRange: { min: 0.05, max: 0.05 },
+                onEnd: { event: "minecraft:on_wither_effect_added", target: "self" }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:bee": "minecraft:bee"
-            }
+            offspringPairs: { "minecraft:bee": "minecraft:bee" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
@@ -504,64 +435,37 @@ export const BeeTemplate = createBPEntity({
                 "minecraft:spore_blossom"
             ]
         }),
-        new BPEntityComponents.SetBehaviorMoveTowardsHomeRestriction({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorMoveTowardsHomeRestriction({ priority: 9 }),
         new BPEntityComponents.SetBehaviorRandomHover({
             priority: 12,
             xzDist: 8,
             yDist: 8,
             yOffset: -1,
             interval: 1,
-            hoverHeight: {
-                min: 1,
-                max: 4
-            }
+            hoverHeight: [1, 4]
         }),
         new BPEntityComponents.SetLeashable(),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.5
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 19
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.5 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 19 }),
         new BPEntityComponents.SetTypeFamily({
             family: ["bee", "mob", "arthropod"]
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "attacked",
-            target: "self"
-        }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 0,
-            suffocateTime: -1
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.55,
-            height: 0.5
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "attacked", target: "self" }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 0, suffocateTime: -1 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.55, height: 0.5 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetGameEventMovementTracking({
-            emitFlap: true
-        }),
+        new BPEntityComponents.SetGameEventMovementTracking({ emitFlap: true }),
         new BPEntityComponents.SetHome({
             restrictionType: "random_movement",
             restrictionRadius: 22,
             homeBlockList: ["minecraft:bee_nest", "minecraft:beehive"]
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 1024
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 1024 }),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
+                { cause: "fall", dealsDamage: "no" },
                 {
-                    cause: "fall",
-                    dealsDamage: "no"
-                },
-                {
-                    onDamage: {
-                        filters: EntityFilters.isBlock("minecraft:sweet_berry_bush", "block")
-                    },
+                    onDamage: { filters: EntityFilters.isBlock("minecraft:sweet_berry_bush", "block") },
                     dealsDamage: "no"
                 }
             ]
@@ -575,12 +479,8 @@ export const BeeTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
-        new BPEntityComponents.SetFlyingSpeed({
-            value: 0.15
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
+        new BPEntityComponents.SetFlyingSpeed({ value: 0.15 }),
         new BPEntityComponents.SetNavigationHover({
             canPathOverWater: true,
             canSink: false,
@@ -593,15 +493,16 @@ export const BeeTemplate = createBPEntity({
         new BPEntityComponents.SetMovementHover(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanFly(),
-        new BPEntityComponents.SetHealth({
-            value: 10,
-            max: 10
-        }),
+        new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetBlockSensor({
             sensorRadius: 16,
             sources: [
-                EntityFilters.hasSilkTouch(false, "other")
+                {
+                    test: "has_silk_touch",
+                    subject: "other",
+                    value: false
+                }
             ],
             onBreak: [
                 {
@@ -624,9 +525,7 @@ export const BeeTemplate = createBPEntity({
                         event: "fed_open_eyeblossom"
                     },
                     useItem: true,
-                    particleOnStart: {
-                        particleType: "food"
-                    },
+                    particleOnStart: { particleType: "food" },
                     interactText: "action.interact.feed"
                 },
                 {
@@ -638,9 +537,7 @@ export const BeeTemplate = createBPEntity({
                         event: "fed_wither_rose"
                     },
                     useItem: true,
-                    particleOnStart: {
-                        particleType: "food"
-                    },
+                    particleOnStart: { particleType: "food" },
                     interactText: "action.interact.feed"
                 }
             ]
@@ -704,11 +601,9 @@ export const BeeTemplate = createBPEntity({
                     "escape_fire"
                 ]
             },
-            setProperty: {
-                "minecraft:has_nectar": false
-            }
+            setProperty: { "minecraft:has_nectar": false }
         },
-        "hive_destroyed": {
+        hive_destroyed: {
             sequence: [
                 {
                     filters: EntityFilters.isFamily("pacified", "self", "!="),
@@ -721,7 +616,7 @@ export const BeeTemplate = createBPEntity({
                 }
             ]
         },
-        "stop_panicking_after_fire": {
+        stop_panicking_after_fire: {
             remove: {
                 componentGroups: ["escape_fire"]
             }
@@ -738,9 +633,7 @@ export const BeeTemplate = createBPEntity({
             remove: {
                 componentGroups: ["find_hive", "return_to_home", "has_nectar", "abort_shelter_detection"]
             },
-            setProperty: {
-                "minecraft:has_nectar": false
-            }
+            setProperty: { "minecraft:has_nectar": false }
         },
         "minecraft:hive_full": {
             add: {
@@ -750,7 +643,7 @@ export const BeeTemplate = createBPEntity({
                 componentGroups: ["find_hive", "return_to_home"]
             }
         },
-        "attacked": {
+        attacked: {
             sequence: [
                 {
                     add: {
@@ -789,7 +682,7 @@ export const BeeTemplate = createBPEntity({
                 }
             ]
         },
-        "calmed_down": {
+        calmed_down: {
             add: {
                 componentGroups: ["shelter_detection", "return_to_home"]
             },
@@ -797,18 +690,16 @@ export const BeeTemplate = createBPEntity({
                 componentGroups: ["angry_bee", "take_nearest_target"]
             }
         },
-        "collected_nectar": {
+        collected_nectar: {
             remove: {
                 componentGroups: ["look_for_food"]
             },
             add: {
                 componentGroups: ["return_to_home", "has_nectar", "default_sound"]
             },
-            setProperty: {
-                "minecraft:has_nectar": true
-            }
+            setProperty: { "minecraft:has_nectar": true }
         },
-        "find_hive_event": {
+        find_hive_event: {
             remove: {
                 componentGroups: ["return_to_home", "hive_full"]
             },
@@ -816,7 +707,7 @@ export const BeeTemplate = createBPEntity({
                 componentGroups: ["find_hive"]
             }
         },
-        "find_hive_timeout": {
+        find_hive_timeout: {
             sequence: [
                 {
                     filters: EntityFilters.boolProperty("minecraft:has_nectar", true, "self", "!="),
@@ -838,7 +729,7 @@ export const BeeTemplate = createBPEntity({
                 }
             ]
         },
-        "find_flower_timeout": {
+        find_flower_timeout: {
             remove: {
                 componentGroups: ["look_for_food"]
             },
@@ -846,15 +737,16 @@ export const BeeTemplate = createBPEntity({
                 componentGroups: ["return_to_home"]
             }
         },
-        "seek_shelter": {
+        seek_shelter: {
             remove: {
-                componentGroups: ["look_for_food", "shelter_detection"]
+                // @ts-ignore
+                componentGroups: ["look_for_food", "collect_nectar", "shelter_detection"]
             },
             add: {
                 componentGroups: ["default_sound", "return_to_home", "abort_shelter_detection"]
             }
         },
-        "abort_sheltering": {
+        abort_sheltering: {
             remove: {
                 componentGroups: ["abort_shelter_detection", "return_to_home", "escape_fire"]
             },
@@ -862,9 +754,11 @@ export const BeeTemplate = createBPEntity({
                 componentGroups: ["shelter_detection", "look_for_food"]
             }
         },
-        "countdown_to_perish_event": {
+        countdown_to_perish_event: {
             remove: {
                 componentGroups: [
+                    // @ts-ignore
+                    "collect_nectar",
                     "track_attacker",
                     "take_nearest_target",
                     "look_for_food",
@@ -878,30 +772,30 @@ export const BeeTemplate = createBPEntity({
                 componentGroups: ["countdown_to_perish"]
             }
         },
-        "perish_event": {
+        perish_event: {
             add: {
                 componentGroups: ["perish"]
             }
         },
-        "fed_open_eyeblossom": {
+        fed_open_eyeblossom: {
             add: {
                 componentGroups: ["add_poison_effect"]
             }
         },
-        "on_poison_effect_added": {
+        on_poison_effect_added: {
             remove: {
                 componentGroups: ["add_poison_effect"]
             }
         },
-        "fed_wither_rose": {
+        fed_wither_rose: {
             add: {
                 componentGroups: ["add_wither_effect"]
             }
         },
-        "on_wither_effect_added": {
+        on_wither_effect_added: {
             remove: {
                 componentGroups: ["add_wither_effect"]
             }
         }
-    }
+    },
 });

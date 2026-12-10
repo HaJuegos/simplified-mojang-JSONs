@@ -13,7 +13,7 @@ export class BehaviorBiomeBuilder {
      * @readonly
      * @private
      */
-    private readonly versionBiome: string = "1.26.50";
+    private readonly versionBiome: string = "1.26.70";
 
     /**
      * ID del bioma a crear en concreto.

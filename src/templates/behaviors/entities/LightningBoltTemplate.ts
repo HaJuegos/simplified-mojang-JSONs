@@ -1,20 +1,22 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Rayo para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Lightning Bolt para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const LightningBoltTemplate = createBPEntity({
     id: MinecraftEntityTypes.LightningBolt,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isExperimental: false,
+        isSpawneable: false,
         isSummonable: true,
-        isSpawneable: false
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
@@ -29,5 +31,5 @@ export const LightningBoltTemplate = createBPEntity({
             family: ["lightning"]
         })
     ],
-    events: {}
+    events: {},
 });

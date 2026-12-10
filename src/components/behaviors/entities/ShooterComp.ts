@@ -6,6 +6,8 @@ import { EntityFilter } from "../../../types/EntityFilters";
 interface ShooterData extends BPComponent {
     magic?: boolean;
     power?: number;
+    auxVal?: number;
+    def?: string | MinecraftEntityTypes;
     projectiles?: ProyectilesTypes[];
     sound?: string;
 }

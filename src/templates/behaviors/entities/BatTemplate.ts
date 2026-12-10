@@ -1,33 +1,29 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Bat para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 03-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BatTemplate = createBPEntity({
     id: MinecraftEntityTypes.Bat,
     description: {
         spawnCategory: SpawnCategoryEntities.Ambient,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorFloatWander({
-            priority: 1,
-            floatDuration: {
-                min: 0.1,
-                max: 0.35
-            },
+            priority: 0,
+            floatDuration: [0.1, 0.35],
             floatWanderHasMoveControl: false,
             randomReselect: true,
             yOffset: -2,
@@ -35,34 +31,20 @@ export const BatTemplate = createBPEntity({
             xzDist: 10,
             yDist: 7
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanFly(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.9,
-            width: 0.5
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.9, width: 0.5 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
+                { cause: "fall", dealsDamage: "no" }
             ]
         }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetGameEventMovementTracking({
-            emitFlap: true
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 6,
-            value: 6
-        }),
+        new BPEntityComponents.SetGameEventMovementTracking({ emitFlap: true }),
+        new BPEntityComponents.SetHealth({ max: 6, value: 6 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -74,19 +56,14 @@ export const BatTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetMovement({
-            value: 0.1
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.1 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationFloat({
-            canPathOverWater: true,
-            usingDoorAnnotation: true
-        }),
+        new BPEntityComponents.SetNavigationFloat({ canPathOverWater: true, usingDoorAnnotation: true }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetTypeFamily({
             family: ["bat", "mob"]
         })
     ],
-    events: {}
+    events: {},
 });

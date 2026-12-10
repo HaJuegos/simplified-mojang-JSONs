@@ -92,7 +92,7 @@ type TemperatureCategory = "cold" | "mild" | "ocean" | "warm";
  * Lista disponibles de efectos a evaluar en los filtros de entidades.
  * @author HaJuegos - 21-09-2026
  */
-type EntityEffectTypes = "absorption" | "bad_omen" | "blindness" | "conduit_power" | "darkness" | "fatal_poison" | "fire_resistance" | "haste" | "health_boost" | "hunger" | "infested" | "instant_damage" | "instant_health" | "invisibility" | "jump_boost" | "levitation" | "mining_fatigue" | "nausea" | "night_vision" | "oozing" | "poison" | "raid_omen" | "regeneration" | "resistance" | "saturation" | "slow_falling" | "slowness" | "speed" | "strength" | "trial_omen" | "village_hero" | "water_breathing" | "weakness" | "weaving" | "wind_charged" | "wither" | "breath_of_the_nautilus" | "heal";
+type EntityEffectTypes = "absorption" | "bad_omen" | "blindness" | "conduit_power" | "darkness" | "fatal_poison" | "fire_resistance" | "haste" | "health_boost" | "hunger" | "infested" | "instant_damage" | "instant_health" | "invisibility" | "jump_boost" | "levitation" | "mining_fatigue" | "nausea" | "night_vision" | "oozing" | "poison" | "raid_omen" | "regeneration" | "resistance" | "saturation" | "slow_falling" | "slowness" | "speed" | "strength" | "trial_omen" | "village_hero" | "water_breathing" | "weakness" | "weaving" | "wind_charged" | "wither" | "breath_of_the_nautilus" | "heal" | "freezing";
 
 /**
  * Lista de slots de armadura disponibles a usar en los componentes de entidades.
@@ -297,6 +297,12 @@ interface EntityFilterTrigger {
      * @type {?EntityFilter}
      */
     filters?: EntityFilter;
+
+    /**
+     * (Opcional) Filtro de target a asignar.
+     * @type {?EntityFilterSubject}
+     */
+    filter?: EntityFilterSubject;
 
     /**
      * Evento en concreto a ejecutar cuando la condicion se cumpla.
@@ -576,9 +582,9 @@ interface GlobalNavigationParams {
 interface BlockTagsTypes {
     /**
      * Lista de estados del bloque a cumplir.
-     * @type {?Record<string, string | boolean>}
+     * @type {?Record<string, string | boolean| number>}
      */
-    states?: Record<string, string | boolean>;
+    states?: Record<string, string | boolean | number>;
 
     /**
      * Nombre del item a cumplir.

@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,24 +8,24 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Slime para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SlimeTemplate = createBPEntity({
     id: MinecraftEntityTypes.Slime,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:slime_aggressive": [
             new BPEntityComponents.SetMovementJump({
-                jump_delay: [0.16, 0.5]
+                jumpDelay: [0.16, 0.5]
             })
         ],
         "minecraft:slime_calm": [
             new BPEntityComponents.SetMovementJump({
-                jump_delay: [0.5, 1.5]
+                jumpDelay: [0.5, 1.5]
             })
         ],
         "minecraft:slime_large": [
@@ -40,23 +40,11 @@ export const SlimeTemplate = createBPEntity({
                     EntityFilters.isFamily('snowgolem', 'other')
                 )
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 4
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 2.08,
-                width: 2.08
-            }),
-            new BPEntityComponents.SetHealth({
-                max: 16,
-                value: 16
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.6
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetAttack({ damage: 4 }),
+            new BPEntityComponents.SetCollisionBox({ height: 2.08, width: 2.08 }),
+            new BPEntityComponents.SetHealth({ max: 16, value: 16 }),
+            new BPEntityComponents.SetMovement({ value: 0.6 }),
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
         "minecraft:slime_medium": [
             new BPEntityComponents.SetAreaAttack({
@@ -70,45 +58,19 @@ export const SlimeTemplate = createBPEntity({
                     EntityFilters.isFamily('snowgolem', 'other')
                 )
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 2
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.04,
-                width: 1.04
-            }),
-            new BPEntityComponents.SetHealth({
-                max: 4,
-                value: 4
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.4
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetAttack({ damage: 2 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.04, width: 1.04 }),
+            new BPEntityComponents.SetHealth({ max: 4, value: 4 }),
+            new BPEntityComponents.SetMovement({ value: 0.4 }),
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:slime_small": [
-            new BPEntityComponents.SetAttack({
-                damage: 0
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 0.52,
-                width: 0.52
-            }),
-            new BPEntityComponents.SetHealth({
-                max: 1,
-                value: 1
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/slime.json"
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.3
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetAttack({ damage: 0 }),
+            new BPEntityComponents.SetCollisionBox({ height: 0.52, width: 0.52 }),
+            new BPEntityComponents.SetHealth({ max: 1, value: 1 }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/slime.json" }),
+            new BPEntityComponents.SetMovement({ value: 0.3 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ]
     },
     components: [
@@ -125,34 +87,18 @@ export const SlimeTemplate = createBPEntity({
             ],
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorSlimeAttack({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorSlimeFloat({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorSlimeKeepOnJumping({
-            priority: 5
-        }),
-        new BPEntityComponents.SetBehaviorSlimeRandomDirection({
-            priority: 4
-        }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBehaviorSlimeAttack({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorSlimeFloat({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorSlimeKeepOnJumping({ priority: 5 }),
+        new BPEntityComponents.SetBehaviorSlimeRandomDirection({ priority: 4 }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 2.08,
-            width: 2.08
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 2.08, width: 2.08 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? ${MoLang.variant()} : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? ${MoLang.variant()} : 0` }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -168,7 +114,7 @@ export const SlimeTemplate = createBPEntity({
             mobEffects: ["oozing"]
         }),
         new BPEntityComponents.SetMovementJump({
-            jump_delay: [0.5, 1.5]
+            jumpDelay: [0.5, 1.5]
         }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -176,14 +122,8 @@ export const SlimeTemplate = createBPEntity({
             canPathOverWater: true,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "minecraft:become_aggressive",
-            target: "self"
-        }),
-        new BPEntityComponents.SetOnTargetEscape({
-            event: "minecraft:become_calm",
-            target: "self"
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_aggressive", target: "self" }),
+        new BPEntityComponents.SetOnTargetEscape({ event: "minecraft:become_calm", target: "self" }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -202,36 +142,27 @@ export const SlimeTemplate = createBPEntity({
                 componentGroups: ["minecraft:slime_calm"]
             }
         },
-        "spawn_small": {
+        spawn_small: {
             add: {
                 componentGroups: ["minecraft:slime_small", "minecraft:slime_calm"]
             }
         },
-        "spawn_large": {
+        spawn_large: {
             add: {
                 componentGroups: ["minecraft:slime_large", "minecraft:slime_calm"]
             }
         },
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 1,
-                    trigger: "spawn_small"
-                },
-                {
-                    weight: 1,
-                    trigger: "spawn_medium"
-                },
-                {
-                    weight: 1,
-                    trigger: "spawn_large"
-                }
+                { trigger: "spawn_small", weight: 1 },
+                { trigger: "spawn_medium", weight: 1 },
+                { trigger: "spawn_large", weight: 1 }
             ]
         },
-        "spawn_medium": {
+        spawn_medium: {
             add: {
                 componentGroups: ["minecraft:slime_medium", "minecraft:slime_calm"]
             }
         }
-    }
+    },
 });

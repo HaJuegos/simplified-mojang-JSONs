@@ -1,29 +1,25 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
-import { EntityFireImmuneComponent } from "@minecraft/server";
 import { MoLang } from "../../../utils/MoLang";
 
-
 /**
- * Plantilla vanilla del Phatom para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Phantom para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PhantomTemplate = createBPEntity({
     id: MinecraftEntityTypes.Phantom,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {},
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 6
-        }),
+        new BPEntityComponents.SetAttack({ damage: 6 }),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             ignoreVisibility: true,
             maxDist: 16,
@@ -38,14 +34,8 @@ export const PhantomTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBehaviorCircleAroundAnchor({
             goalRadius: 1,
-            heightOffsetRange: {
-                min: -4,
-                max: 5
-            },
-            heightAboveTargetRange: {
-                min: 20,
-                max: 40
-            },
+            heightOffsetRange: { min: -4, max: 5 },
+            heightAboveTargetRange: { min: 20, max: 40 },
             priority: 3
         }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
@@ -62,9 +52,7 @@ export const PhantomTemplate = createBPEntity({
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorSwoopAttack({
-            priority: 2
-        }),
+        new BPEntityComponents.SetBehaviorSwoopAttack({ priority: 2 }),
         new BPEntityComponents.SetBreathable({
             breathesAir: true,
             breathesWater: true,
@@ -72,28 +60,16 @@ export const PhantomTemplate = createBPEntity({
             totalSupply: 15
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.5,
-            width: 0.9
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.5, width: 0.9 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0`
-        }),
-        new BPEntityComponents.SetFollowRange({
-            max: 64,
-            value: 64
-        }),
-        new BPEntityComponents.SetGameEventMovementTracking({
-            emitFlap: true
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0` }),
+        new BPEntityComponents.SetFollowRange({ max: 64, value: 64 }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetGameEventMovementTracking({ emitFlap: true }),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -104,20 +80,14 @@ export const PhantomTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/phantom.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/phantom.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 1.8
-        }),
-        new BPEntityComponents.SetMovementGlide({
-            speedWhenTurning: 0.2,
-            startSpeed: 0.1
-        }),
+        new BPEntityComponents.SetMovement({ value: 1.8 }),
+        new BPEntityComponents.SetMovementGlide({ speedWhenTurning: 0.2, startSpeed: 0.1 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetPhysics({
-            hasGravity: false
-        }),
+        new BPEntityComponents.SetPhysics({ hasGravity: false }),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetRendersWhenInvisible(),
@@ -125,5 +95,5 @@ export const PhantomTemplate = createBPEntity({
             family: ["phantom", "undead", "monster", "mob"]
         })
     ],
-    events: {}
+    events: {},
 });

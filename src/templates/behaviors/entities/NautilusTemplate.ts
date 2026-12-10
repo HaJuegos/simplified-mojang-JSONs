@@ -1,14 +1,14 @@
-import { MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Nautilo para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Nautilus para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const NautilusTemplate = createBPEntity({
     id: MinecraftEntityTypes.Nautilus,
@@ -19,36 +19,17 @@ export const NautilusTemplate = createBPEntity({
     },
     componentsGroups: {
         "minecraft:nautilus_baby": [
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.44,
-                height: 0.5
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 0.44, height: 0.5 }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetMovement({
-                value: 0.15
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.15
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.15 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.15 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
-                    {
-                        item: "pufferfish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
-                    {
-                        item: "cod_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
-                    {
-                        item: "salmon_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
-                    {
-                        item: "tropical_fish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
+                    { item: "pufferfish_bucket", resultItem: "water_bucket:0" },
+                    { item: "cod_bucket", resultItem: "water_bucket:0" },
+                    { item: "salmon_bucket", resultItem: "water_bucket:0" },
+                    { item: "tropical_fish_bucket", resultItem: "water_bucket:0" },
                     "pufferfish",
                     "fish",
                     "salmon",
@@ -58,10 +39,7 @@ export const NautilusTemplate = createBPEntity({
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorTempt({
                 priority: 4,
@@ -78,38 +56,18 @@ export const NautilusTemplate = createBPEntity({
                     "cooked_fish",
                     "cooked_salmon"
                 ],
-                onTemptEnd: {
-                    event: 'minecraft:on_stop_tempting'
-                }
+                onTemptEnd: { event: "minecraft:on_stop_tempting" }
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1.6
-            })
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.6 })
         ],
         "minecraft:nautilus_adult": [
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.875,
-                height: 0.95
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 0.875, height: 0.95 }),
             new BPEntityComponents.SetBreedable({
                 breedItems: [
-                    {
-                        item: "pufferfish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
-                    {
-                        item: "cod_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
-                    {
-                        item: "salmon_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
-                    {
-                        item: "tropical_fish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
+                    { item: "pufferfish_bucket", resultItem: "water_bucket:0" },
+                    { item: "cod_bucket", resultItem: "water_bucket:0" },
+                    { item: "salmon_bucket", resultItem: "water_bucket:0" },
+                    { item: "tropical_fish_bucket", resultItem: "water_bucket:0" },
                     "pufferfish",
                     "fish",
                     "salmon",
@@ -123,10 +81,7 @@ export const NautilusTemplate = createBPEntity({
                 requireTame: true
             }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 })
         ],
         "minecraft:nautilus_wild_adult_calm": [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
@@ -135,14 +90,13 @@ export const NautilusTemplate = createBPEntity({
                 reselectTargets: true,
                 withinRadius: 25,
                 mustSeeForgetDuration: 17,
-                attackInterval: {
-                    min: 120,
-                    max: 180
-                },
+                attackInterval: { min: 120, max: 180 },
                 targetAcquisitionProbability: 0.5,
                 entityTypes: [
                     {
-                        filters: EntityFilters.anyOf(EntityFilters.isFamily("pufferfish", "other")),
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.isFamily("pufferfish", "other")
+                        ),
                         maxDist: 35
                     }
                 ]
@@ -151,28 +105,17 @@ export const NautilusTemplate = createBPEntity({
                 priority: 4,
                 speedMultiplier: 2,
                 items: ["pufferfish", "pufferfish_bucket"],
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                }
+                onTemptEnd: { event: "minecraft:on_stop_tempting" }
             }),
             new BPEntityComponents.SetTameable({
                 probability: 0.33,
                 tameItems: [
-                    {
-                        item: "pufferfish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
+                    { item: "pufferfish_bucket", resultItem: "water_bucket:0" },
                     "pufferfish"
                 ],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             }),
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry",
-                target: "self"
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry", target: "self" })
         ],
         "minecraft:nautilus_tame": [
             new BPEntityComponents.SetBehaviorTempt({
@@ -190,63 +133,40 @@ export const NautilusTemplate = createBPEntity({
                     "cooked_fish",
                     "cooked_salmon"
                 ],
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                }
+                onTemptEnd: { event: "minecraft:on_stop_tempting" }
             }),
             new BPEntityComponents.SetIsTamed(),
             new BPEntityComponents.SetHealable({
                 items: [
                     {
                         item: "pufferfish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket,
+                        resultItem: "water_bucket:0",
                         healAmount: 2
                     },
                     {
                         item: "cod_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket,
+                        resultItem: "water_bucket:0",
                         healAmount: 4
                     },
                     {
                         item: "salmon_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket,
+                        resultItem: "water_bucket:0",
                         healAmount: 4
                     },
                     {
                         item: "tropical_fish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket,
+                        resultItem: "water_bucket:0",
                         healAmount: 2
                     },
-                    {
-                        item: "fish",
-                        healAmount: 4
-                    },
-                    {
-                        item: "salmon",
-                        healAmount: 4
-                    },
-                    {
-                        item: "clownfish",
-                        healAmount: 2
-                    },
-                    {
-                        item: "pufferfish",
-                        healAmount: 2
-                    },
-                    {
-                        item: "cooked_fish",
-                        healAmount: 10
-                    },
-                    {
-                        item: "cooked_salmon",
-                        healAmount: 12
-                    }
+                    { item: "fish", healAmount: 4 },
+                    { item: "salmon", healAmount: 4 },
+                    { item: "clownfish", healAmount: 2 },
+                    { item: "pufferfish", healAmount: 2 },
+                    { item: "cooked_fish", healAmount: 10 },
+                    { item: "cooked_salmon", healAmount: 12 }
                 ]
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1.6
-            })
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.6 })
         ],
         "minecraft:nautilus_tame_adult": [
             new BPEntityComponents.SetRideable({
@@ -256,28 +176,20 @@ export const NautilusTemplate = createBPEntity({
                 familyTypes: ["player"],
                 onRiderEnterEvent: "minecraft:on_mount",
                 onRiderExitEvent: "minecraft:on_dismount",
-                seats: [
-                    {
-                        position: [0, 0.925, 0],
-                        thirdPersonCameraRadius: 7
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.925, 0],
+                    thirdPersonCameraRadius: 7
+                }]
             }),
-            new BPEntityComponents.SetInventory({
-                containerType: "horse"
-            }),
+            new BPEntityComponents.SetInventory({ containerType: "horse" }),
             new BPEntityComponents.SetEquippable({
                 slots: [
                     {
                         slot: 0,
                         item: "saddle",
                         acceptedItems: ["saddle"],
-                        onEquip: {
-                            event: "minecraft:on_saddled"
-                        },
-                        onUnequip: {
-                            event: "minecraft:on_unsaddled"
-                        }
+                        onEquip: { event: "minecraft:on_saddled" },
+                        onUnequip: { event: "minecraft:on_unsaddled" }
                     },
                     {
                         slot: 1,
@@ -289,9 +201,7 @@ export const NautilusTemplate = createBPEntity({
                             "minecraft:diamond_nautilus_armor",
                             "minecraft:netherite_nautilus_armor"
                         ],
-                        onEquip: {
-                            event: "minecraft:on_armor_equip"
-                        }
+                        onEquip: { event: "minecraft:on_armor_equip" }
                     }
                 ]
             }),
@@ -358,15 +268,9 @@ export const NautilusTemplate = createBPEntity({
         ],
         "minecraft:nautilus_leashable": [
             new BPEntityComponents.SetLeashable({
-                onUnleash: {
-                    event: "minecraft:on_unleashed",
-                    target: "self"
-                },
+                onUnleash: { event: "minecraft:on_unleashed", target: "self" },
                 presets: [
-                    {
-                        hardDistance: 10,
-                        maxDistance: 14
-                    }
+                    { hardDistance: 10, maxDistance: 14 }
                 ]
             })
         ],
@@ -381,10 +285,7 @@ export const NautilusTemplate = createBPEntity({
                     EntityFilters.isRidingSelf(true, "other")
                 )
             }),
-            new BPEntityComponents.SetFreeCameraControlled({
-                strafeSpeedModifier: 0.7,
-                backwardsMovementModifier: 0.5
-            }),
+            new BPEntityComponents.SetFreeCameraControlled({ strafeSpeedModifier: 0.7, backwardsMovementModifier: 0.5 }),
             new BPEntityComponents.SetDashAction({
                 cooldownTime: 2,
                 horizontalMomentum: 154,
@@ -413,44 +314,25 @@ export const NautilusTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        filters: EntityFilters.inWater(),
-                        event: "minecraft:on_saddled_in_water"
-                    }
+                    { filters: EntityFilters.inWater(), event: "minecraft:on_saddled_in_water" }
                 ]
             })
         ],
         "minecraft:nautilus_tame_saddled": [
             new BPEntityComponents.SetIsSaddled(),
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 16,
-                restrictionType: 'random_movement'
-            }),
-            new BPEntityComponents.SetBehaviorPlayerRideTamed({
-                priority: 0
-            })
+            new BPEntityComponents.SetHome({ restrictionRadius: 16, restrictionType: "random_movement" }),
+            new BPEntityComponents.SetBehaviorPlayerRideTamed({ priority: 0 })
         ],
         "minecraft:nautilus_tame_unsaddled": [
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 32,
-                restrictionType: 'random_movement'
-            })
+            new BPEntityComponents.SetHome({ restrictionRadius: 32, restrictionType: "random_movement" })
         ],
         "minecraft:nautilus_player_controlled": [
-            new BPEntityComponents.SetMovement({
-                value: 0.015
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.055
-            })
+            new BPEntityComponents.SetMovement({ value: 0.015 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.055 })
         ],
         "minecraft:nautilus_ai_controlled": [
-            new BPEntityComponents.SetMovement({
-                value: 0.15
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.07
-            })
+            new BPEntityComponents.SetMovement({ value: 0.15 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.07 })
         ],
         "minecraft:nautilus_wild_adult_angry": [
             new BPEntityComponents.SetAngry({
@@ -458,10 +340,7 @@ export const NautilusTemplate = createBPEntity({
                 broadcastAnger: false,
                 broadcastRange: 16,
                 broadcastAngerWhenDying: false,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorAquaticChargeAttack({
                 priority: 3,
@@ -470,28 +349,21 @@ export const NautilusTemplate = createBPEntity({
                 attackReach: 0,
                 knockbackForce: 2,
                 chargeOvershootDistance: 1.5,
-                chargeCooldownTime: {
-                    min: 4,
-                    max: 4
-                }
+                chargeCooldownTime: { min: 4, max: 4 }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.in.water",
-                    condition: `${MoLang.headIsInWater()}`
-                }
+                { condition: `${MoLang.headIsInWater()}`, soundID: "ambient.in.water" }
             ],
-            minRandomCooldownSound: 8,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 8
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:nautilus": "minecraft:nautilus"
-            }
+            offspringPairs: { "minecraft:nautilus": "minecraft:nautilus" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetBreathable({
@@ -504,13 +376,8 @@ export const NautilusTemplate = createBPEntity({
             onDeath: `${MoLang.lastHitByPlayer()} && !${MoLang.isBaby()} ? Math.Random(1,3) : 0`,
             onBred: "Math.Random(1,7)"
         }),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/nautilus.json"
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 15,
-            max: 15
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/nautilus.json" }),
+        new BPEntityComponents.SetHealth({ value: 15, max: 15 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -541,9 +408,7 @@ export const NautilusTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "nautilus", "mob"]
         }),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 0.3
-        }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 0.3 }),
         new BPEntityComponents.SetMobEffectImmunity({
             mobEffects: ["poison"]
         }),
@@ -556,21 +421,12 @@ export const NautilusTemplate = createBPEntity({
             canSink: false,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
         new BPEntityComponents.SetDespawn({
-            despawnFromDistance: {
-                minDistance: 32,
-                maxDistance: 40
-            }
+            despawnFromDistance: { minDistance: 32, maxDistance: 40 }
         }),
-        new BPEntityComponents.SetAttack({
-            damage: 3
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetAttack({ damage: 3 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorRandomSwim({
             priority: 6,
             speedMultiplier: 1.5,
@@ -594,19 +450,11 @@ export const NautilusTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 90,
-                    trigger: "minecraft:spawn_wild_adult"
-                },
-                {
-                    weight: 10,
-                    trigger: "minecraft:spawn_wild_baby"
-                }
+                { weight: 90, trigger: "minecraft:spawn_wild_adult" },
+                { weight: 10, trigger: "minecraft:spawn_wild_baby" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "minecraft:spawn_tame_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:spawn_tame_baby" },
         "minecraft:spawn_wild_adult": {
             add: {
                 componentGroups: [
@@ -683,18 +531,13 @@ export const NautilusTemplate = createBPEntity({
                     },
                     setHomePosition: {}
                 },
-                {
-                    filters: EntityFilters.inWater(),
-                    trigger: "minecraft:on_saddled_in_water"
-                },
+                { filters: EntityFilters.inWater(), trigger: "minecraft:on_saddled_in_water" },
                 {
                     filters: EntityFilters.inWater(false),
                     trigger: "minecraft:on_saddled_out_of_water"
                 },
                 {
-                    playSound: {
-                        sound: "saddle"
-                    }
+                    playSound: { sound: "saddle" }
                 }
             ]
         },
@@ -736,9 +579,7 @@ export const NautilusTemplate = createBPEntity({
             ]
         },
         "minecraft:on_armor_equip": {
-            playSound: {
-                sound: "armor.equip_generic"
-            }
+            playSound: { sound: "armor.equip_generic" }
         },
         "minecraft:on_tame": {
             sequence: [
@@ -768,12 +609,8 @@ export const NautilusTemplate = createBPEntity({
             setHomePosition: {}
         },
         "minecraft:on_mount": {
-            sequence: [
-                {
-                    filters: EntityFilters.hasComponent("minecraft:is_saddled"),
-                    trigger: "minecraft:switch_to_player_controlled"
-                }
-            ]
+            filters: EntityFilters.hasComponent("minecraft:is_saddled"),
+            trigger: "minecraft:switch_to_player_controlled"
         },
         "minecraft:on_dismount": {
             trigger: "minecraft:switch_to_ai_controlled",
@@ -811,5 +648,5 @@ export const NautilusTemplate = createBPEntity({
                 componentGroups: ["minecraft:nautilus_ai_controlled"]
             }
         }
-    }
+    },
 });

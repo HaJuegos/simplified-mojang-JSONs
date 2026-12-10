@@ -1,49 +1,48 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la tolva en un Minecart para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Hopper Minecart para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const HopperMinecartTemplate = createBPEntity({
     id: MinecraftEntityTypes.HopperMinecart,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isExperimental: false,
+        isSpawneable: false,
         isSummonable: true,
-        isSpawneable: false
+        isExperimental: false
     },
     componentsGroups: {
         "minecraft:hopper_active": [
             new BPEntityComponents.SetItemHopper(),
             new BPEntityComponents.SetRailSensor({
-                onActivate: {
-                    event: "minecraft:hopper_deactivate"
-                }
+                onActivate: { event: "minecraft:hopper_deactivate" }
             })
         ],
         "minecraft:hopper_inactive": [
             new BPEntityComponents.SetRailSensor({
-                onDeactivate: {
-                    event: "minecraft:hopper_activate"
-                }
+                onDeactivate: { event: "minecraft:hopper_activate" }
             })
         ]
     },
     components: [
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.7,
-            width: 0.98
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.7, width: 0.98 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             conditionalValues: [
                 {
                     conditionalValues: [
-                        EntityFilters.isMoving(true, "self", "==")
+                        {
+                            operator: "==",
+                            test: "is_moving",
+                            subject: "self",
+                            value: true
+                        }
                     ],
                     maxDroppedTicks: 0,
                     maxOptimizedDistance: 0
@@ -101,5 +100,5 @@ export const HopperMinecartTemplate = createBPEntity({
                 componentGroups: ["minecraft:hopper_active"]
             }
         }
-    }
+    },
 });

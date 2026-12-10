@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,18 +8,18 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Piglin Brute para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PiglinBruteTemplate = createBPEntity({
     id: MinecraftEntityTypes.PiglinBrute,
     description: {
-        isExperimental: false,
-        isSummonable: true,
+        spawnCategory: SpawnCategoryEntities.Monster,
         isSpawneable: true,
-        spawnCategory: SpawnCategoryEntities.Monster
+        isSummonable: true,
+        isExperimental: false
     },
     componentsGroups: {
-        "alert_for_attack_targets": [
+        alert_for_attack_targets: [
             new BPEntityComponents.SetBehaviorNearestPrioritizedAttackableTarget({
                 entityTypes: [
                     {
@@ -39,15 +39,15 @@ export const PiglinBruteTemplate = createBPEntity({
                 priority: 3
             })
         ],
-        "become_zombie": [
+        become_zombie: [
             new BPEntityComponents.SetTransformation({
                 into: "minecraft:zombie_pigman",
                 keepLevel: true,
                 preserveEquipment: true,
-                transformationSound: "converted_to_zombified"
+                transformationSound: ["converted_to_zombified"]
             })
         ],
-        "take_target_as_response_to_block_break": [
+        take_target_as_response_to_block_break: [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 entityTypes: [
                     {
@@ -57,27 +57,23 @@ export const PiglinBruteTemplate = createBPEntity({
                 priority: 3
             })
         ],
-        "angry": [
+        angry: [
             new BPEntityComponents.SetAngry({
                 angrySoundId: "angry",
                 broadcastAnger: false,
-                calmEvent: {
-                    event: "become_calm_event",
-                    target: "self"
-                },
+                calmEvent: { event: "become_calm_event", target: "self" },
                 broadcastAngerOnAttack: false,
                 broadcastAngerOnBeingAttacked: true,
                 broadcastRange: 16,
                 duration: 30,
                 broadcastTargets: ["piglin"],
-                filters: EntityFilters.allOf(EntityFilters.isFamily("piglin", "other", "!=")),
-                soundInterval: {
-                    range_max: 5,
-                    range_min: 2
-                }
+                filters: EntityFilters.allOf(
+                    EntityFilters.isFamily("piglin", "other", "!=")
+                ),
+                soundInterval: { rangeMax: 5, rangeMin: 2 }
             })
         ],
-        "zombification_sensor": [
+        zombification_sensor: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: {
                     event: "start_zombification_event",
@@ -85,36 +81,24 @@ export const PiglinBruteTemplate = createBPEntity({
                 }
             })
         ],
-        "go_back_to_spawn": [
+        go_back_to_spawn: [
             new BPEntityComponents.SetBehaviorGoHome({
                 goalRadius: 4,
                 priority: 6,
                 interval: 200,
                 onFailed: [
-                    {
-                        event: "go_back_to_spawn_failed",
-                        target: "self"
-                    }
+                    { event: "go_back_to_spawn_failed", target: "self" }
                 ],
                 speedMultiplier: 0.6
             })
         ],
-        "melee_unit": [
-            new BPEntityComponents.SetAttack({
-                damage: 7
-            }),
-            new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-                trackTarget: true,
-                priority: 4
-            }),
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/piglin_brute_gear.json"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+        melee_unit: [
+            new BPEntityComponents.SetAttack({ damage: 7 }),
+            new BPEntityComponents.SetBehaviorMeleeBoxAttack({ trackTarget: true, priority: 4 }),
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/piglin_brute_gear.json" }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
-        "start_zombification": [
+        start_zombification: [
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: {
                     event: "stop_zombification_event",
@@ -125,39 +109,21 @@ export const PiglinBruteTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 15,
-                timeDownEvent: {
-                    event: "become_zombie_event"
-                }
+                timeDownEvent: { event: "become_zombie_event" }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetAnnotationOpenDoor(),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 8
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 0.6
-        }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 0.6 }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             filters: EntityFilters.anyOf(
@@ -173,16 +139,9 @@ export const PiglinBruteTemplate = createBPEntity({
                 )
             )
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 20 : 0`
-        }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 50,
-            value: 50
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 20 : 0` }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
+        new BPEntityComponents.SetHealth({ max: 50, value: 50 }),
         new BPEntityComponents.SetHome(),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
@@ -195,12 +154,8 @@ export const PiglinBruteTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/piglin.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.35
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/piglin.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.35 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -208,19 +163,16 @@ export const PiglinBruteTemplate = createBPEntity({
             usingDoorAnnotation: true,
             canPathOverWater: true
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "become_angry_event",
-            target: "self"
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "become_angry_event", target: "self" }),
         new BPEntityComponents.SetPhysics(),
-        new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
+        new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetTypeFamily({
             family: ["piglin", "adult_piglin", "piglin_brute", "monster"]
         })
     ],
     events: {
-        "stop_zombification_event": {
+        stop_zombification_event: {
             add: {
                 componentGroups: ["zombification_sensor"]
             },
@@ -228,7 +180,7 @@ export const PiglinBruteTemplate = createBPEntity({
                 componentGroups: ["start_zombification"]
             }
         },
-        "become_calm_event": {
+        become_calm_event: {
             add: {
                 componentGroups: ["alert_for_attack_targets"]
             },
@@ -236,12 +188,12 @@ export const PiglinBruteTemplate = createBPEntity({
                 componentGroups: ["angry"]
             }
         },
-        "become_angry_event": {
+        become_angry_event: {
             add: {
                 componentGroups: ["angry"]
             }
         },
-        "important_block_destroyed_event": {
+        important_block_destroyed_event: {
             add: {
                 componentGroups: ["take_target_as_response_to_block_break"]
             },
@@ -249,12 +201,12 @@ export const PiglinBruteTemplate = createBPEntity({
                 componentGroups: ["alert_for_attack_targets"]
             }
         },
-        "become_zombie_event": {
+        become_zombie_event: {
             add: {
                 componentGroups: ["become_zombie"]
             }
         },
-        "go_back_to_spawn_failed": {
+        go_back_to_spawn_failed: {
             remove: {
                 componentGroups: ["go_back_to_spawn"]
             }
@@ -269,7 +221,7 @@ export const PiglinBruteTemplate = createBPEntity({
                 ]
             }
         },
-        "start_zombification_event": {
+        start_zombification_event: {
             add: {
                 componentGroups: ["start_zombification"]
             },
@@ -277,5 +229,5 @@ export const PiglinBruteTemplate = createBPEntity({
                 componentGroups: ["zombification_sensor"]
             }
         }
-    }
+    },
 });

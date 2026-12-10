@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,42 +8,39 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Breeze para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BreezeTemplate = createBPEntity({
     id: MinecraftEntityTypes.Breeze,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     properties: {
         "minecraft:is_playing_idle_ground_sound": {
             clientSync: false,
-            type: "bool",
-            default: false
+            default: false,
+            type: "bool"
         }
     },
     componentsGroups: {},
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.in.air",
-                    condition: `!${MoLang.isOnGround()}`
-                }
+                { condition: `!${MoLang.isOnGround()}`, soundID: "ambient.in.air" }
             ],
-            minRandomCooldownSound: 8,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 8
         }),
         new BPEntityComponents.SetBehaviorFireAtTarget({
             postShootDelay: 0.2,
             attackCooldown: 0.5,
-            attackRange: {
-                min: 0,
-                max: 16
-            },
-            filters: EntityFilters.allOf(EntityFilters.isNavigating(false)),
+            attackRange: { min: 0, max: 16 },
+            filters: EntityFilters.allOf(
+                EntityFilters.isNavigating(false)
+            ),
             ownerAnchor: 2,
             ownerOffset: [0, 0.3, 0],
             preShootDelay: 0.75,
@@ -53,9 +50,7 @@ export const BreezeTemplate = createBPEntity({
             targetAnchor: 0,
             targetOffset: [0, 0.5, 0]
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
             entityTypes: [
                 {
@@ -76,44 +71,41 @@ export const BreezeTemplate = createBPEntity({
             jumpCooldownDuration: 0.5,
             checkCollision: false,
             filters: EntityFilters.allOf(
-                EntityFilters.anyOf(EntityFilters.inWater(), EntityFilters.onGround()),
+                EntityFilters.anyOf(
+                    EntityFilters.inWater(),
+                    EntityFilters.onGround()
+                ),
                 EntityFilters.isRiding(false),
                 EntityFilters.inLava(false)
             ),
             entityBoundingBoxScale: 0.7,
             landingPositionSpreadDegrees: 90,
             requiredVerticalSpace: 4,
-            jumpAngles: [40, 55, 60, 75, 80],
+            jumpAngles: [
+                40,
+                55,
+                60,
+                75,
+                80
+            ],
             jumpCooldownWhenHurtDuration: 0.1,
-            landingDistanceFromTarget: {
-                min: 4,
-                max: 8
-            },
+            landingDistanceFromTarget: { min: 4, max: 8 },
             lastHurtDuration: 2,
             lineOfSightObstructionHeightIgnore: 4,
             maxJumpVelocity: 1.4,
             prepareJumpDuration: 0.5,
             priority: 5,
             snapToSurfaceBlockRange: 10,
-            validDistanceToTarget: {
-                min: 4,
-                max: 20
-            }
+            validDistanceToTarget: { min: 4, max: 20 }
         }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 16,
             priority: 7
         }),
         new BPEntityComponents.SetBehaviorMoveAroundTarget({
             destinationPosSpreadDegrees: 360,
-            destinationPositionRange: {
-                min: 4,
-                max: 8
-            },
+            destinationPositionRange: { min: 4, max: 8 },
             priority: 3,
             filters: EntityFilters.allOf(
                 EntityFilters.onGround(),
@@ -137,34 +129,18 @@ export const BreezeTemplate = createBPEntity({
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 1
-        }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.77,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.77, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                },
+                { cause: "fall", dealsDamage: "no" },
                 {
                     cause: "projectile",
-                    onDamage: {
-                        filters: EntityFilters.isFamily("wind_charge", "damager", "!=")
-                    },
+                    onDamage: { filters: EntityFilters.isFamily("wind_charge", "damager", "!=") },
                     dealsDamage: "no"
                 }
             ]
@@ -183,22 +159,17 @@ export const BreezeTemplate = createBPEntity({
                     event: "minecraft:start_playing_idle_ground_sound",
                     filters: EntityFilters.allOf(
                         EntityFilters.boolProperty("minecraft:is_playing_idle_ground_sound", true, "self", "!="),
-                        EntityFilters.anyOf(EntityFilters.onGround(false), EntityFilters.hasTarget(false))
+                        EntityFilters.anyOf(
+                            EntityFilters.onGround(false),
+                            EntityFilters.hasTarget(false)
+                        )
                     )
                 }
             ]
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onBred: "Math.Random(1,7)",
-            onDeath: `${MoLang.lastHitByPlayer()} ? 10 : 0`
-        }),
-        new BPEntityComponents.SetFollowRange({
-            value: 32
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 30,
-            value: 30
-        }),
+        new BPEntityComponents.SetExperienceReward({ onBred: "Math.Random(1,7)", onDeath: `${MoLang.lastHitByPlayer()} ? 10 : 0` }),
+        new BPEntityComponents.SetFollowRange({ value: 32 }),
+        new BPEntityComponents.SetHealth({ max: 30, value: 30 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -210,22 +181,14 @@ export const BreezeTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 0
-        }),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/breeze.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.4
-        }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 0 }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/breeze.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.4 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
             blocksToAvoid: [
-                {
-                    tags: `${MoLang.anyTag('trapdoors')}`
-                }
+                { tags: "query.any_tag('trapdoors')" }
             ],
             usingDoorAnnotation: true
         }),
@@ -263,14 +226,18 @@ export const BreezeTemplate = createBPEntity({
     ],
     events: {
         "minecraft:stop_playing_idle_ground_sound": {
-            setProperty: {
-                "minecraft:is_playing_idle_ground_sound": false
+            setProperty: { "minecraft:is_playing_idle_ground_sound": false },
+            remove: {
+                // @ts-ignore
+                componentGroups: ["minecraft:playing_idle_ground_sound"]
             }
         },
         "minecraft:start_playing_idle_ground_sound": {
-            setProperty: {
-                "minecraft:is_playing_idle_ground_sound": true
-            }
+            add: {
+                // @ts-ignore
+                componentGroups: ["minecraft:playing_idle_ground_sound"]
+            },
+            setProperty: { "minecraft:is_playing_idle_ground_sound": true }
         }
-    }
+    },
 });

@@ -1,28 +1,23 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la bola del dragon para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Dragon Fireball para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DragonFireballTemplate = createBPEntity({
     id: MinecraftEntityTypes.DragonFireball,
-    description: {
-        isSummonable: false,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: false },
     componentsGroups: {},
     components: [
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "dragon_fireball"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.31,
-            width: 0.31
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.31, width: 0.31 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -58,5 +53,5 @@ export const DragonFireballTemplate = createBPEntity({
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock()
     ],
-    events: {}
+    events: {},
 });

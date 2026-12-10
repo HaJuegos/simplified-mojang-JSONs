@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Tortuga para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Turtle para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const TurtleTemplate = createBPEntity({
     id: MinecraftEntityTypes.Turtle,
@@ -22,17 +22,10 @@ export const TurtleTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["aquatic", "turtle", "baby_turtle", "mob"]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 4,
-                height: 1.333333
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.06
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 4, height: 1.333333 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.06 }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.16
-            }),
+            new BPEntityComponents.SetScale({ value: 0.16 }),
             new BPEntityComponents.SetBehaviorMoveToWater({
                 priority: 1,
                 searchRange: 15,
@@ -45,10 +38,7 @@ export const TurtleTemplate = createBPEntity({
                 dropItemsOnGrow: ["turtle_shell_piece"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             })
         ],
         "minecraft:adult": [
@@ -59,41 +49,25 @@ export const TurtleTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["aquatic", "turtle", "mob"]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.2,
-                height: 0.4
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.12
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/sea_turtle.json"
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.2, height: 0.4 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.12 }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/sea_turtle.json" }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 causesPregnancy: true,
                 breedsWith: {
-                    "minecraft:turtle": {
-                        event: "minecraft:become_pregnant",
-                        target: "self"
-                    }
+                    "minecraft:turtle": { event: "minecraft:become_pregnant", target: "self" }
                 },
                 breedItems: ["seagrass"]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 1 }),
             new BPEntityComponents.SetBehaviorMoveToLand({
                 priority: 6,
                 searchRange: 16,
                 searchHeight: 5,
                 goalRadius: 0.5
             }),
-            new BPEntityComponents.SetBehaviorRandomStroll({
-                priority: 9,
-                interval: 100
-            })
+            new BPEntityComponents.SetBehaviorRandomStroll({ priority: 9, interval: 100 })
         ],
         "minecraft:pregnant": [
             new BPEntityComponents.SetBehaviorGoHome({
@@ -102,10 +76,7 @@ export const TurtleTemplate = createBPEntity({
                 interval: 700,
                 goalRadius: 4,
                 onHome: [
-                    {
-                        event: "minecraft:go_lay_egg",
-                        target: "self"
-                    }
+                    { event: "minecraft:go_lay_egg", target: "self" }
                 ]
             })
         ],
@@ -116,19 +87,14 @@ export const TurtleTemplate = createBPEntity({
                 searchRange: 16,
                 searchHeight: 4,
                 goalRadius: 1.5,
-                onLay: {
-                    event: "minecraft:laid_egg",
-                    target: "self"
-                }
+                onLay: { event: "minecraft:laid_egg", target: "self" }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:turtle": "minecraft:turtle"
-            }
+            offspringPairs: { "minecraft:turtle": "minecraft:turtle" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
@@ -140,17 +106,13 @@ export const TurtleTemplate = createBPEntity({
             generatesBubbles: false
         }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 30
-        }),
+        new BPEntityComponents.SetHealth({ value: 30 }),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "lightning",
-                    dealsDamage: "yes",
-                    damageMultiplier: 2000
-                }
-            ]
+            triggers: {
+                cause: "lightning",
+                dealsDamage: "yes",
+                damageMultiplier: 2000
+            }
         }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
@@ -161,12 +123,8 @@ export const TurtleTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.1
-        }),
-        new BPEntityComponents.SetWaterMovement({
-            dragFactor: 0.9
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.1 }),
+        new BPEntityComponents.SetWaterMovement({ dragFactor: 0.9 }),
         new BPEntityComponents.SetNavigationGeneric({
             isAmphibious: true,
             canPathOverWater: false,
@@ -175,17 +133,13 @@ export const TurtleTemplate = createBPEntity({
             canSink: false,
             avoidDamageBlocks: true
         }),
-        new BPEntityComponents.SetMovementAmphibious({
-            maxTurn: 5
-        }),
+        new BPEntityComponents.SetMovementAmphibious({ maxTurn: 5 }),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetHome(),
-        new BPEntityComponents.SetFollowRange({
-            value: 1024
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 1024 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
@@ -194,9 +148,7 @@ export const TurtleTemplate = createBPEntity({
             preferWater: true,
             speedMultiplier: 1.2
         }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 3,
             speedMultiplier: 1.1,
@@ -270,5 +222,5 @@ export const TurtleTemplate = createBPEntity({
                 componentGroups: ["minecraft:wants_to_lay_egg"]
             }
         }
-    }
+    },
 });

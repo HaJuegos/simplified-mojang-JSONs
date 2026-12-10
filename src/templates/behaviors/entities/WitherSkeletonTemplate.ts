@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,15 +8,15 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Wither Skeleton para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WitherSkeletonTemplate = createBPEntity({
     id: MinecraftEntityTypes.WitherSkeleton,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
@@ -25,17 +25,10 @@ export const WitherSkeletonTemplate = createBPEntity({
             effectDuration: 10,
             effectName: "wither"
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 7
         }),
         new BPEntityComponents.SetBehaviorMeleeBoxAttack({
@@ -75,53 +68,40 @@ export const WitherSkeletonTemplate = createBPEntity({
             speedMultiplier: 1,
             pickupBasedOnChance: true
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
         new BPEntityComponents.SetBreathable({
             breathesWater: true,
             suffocateTime: 0,
             totalSupply: 15
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 2.01,
-            width: 0.72
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 2.01, width: 0.72 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/wither_skeleton_gear.json"
-        }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/wither_skeleton_gear.json" }),
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
         }),
         new BPEntityComponents.SetFireImmune(),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/wither_skeleton.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/wither_skeleton.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -134,9 +114,7 @@ export const WitherSkeletonTemplate = createBPEntity({
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
-        new BPEntityComponents.SetScale({
-            value: 1.2
-        }),
+        new BPEntityComponents.SetScale({ value: 1.2 }),
         new BPEntityComponents.SetShareables({
             items: [
                 {
@@ -236,12 +214,6 @@ export const WitherSkeletonTemplate = createBPEntity({
                     wantAmount: 1
                 },
                 {
-                    item: "minecraft:copper_pickaxe",
-                    priority: 7,
-                    surplusAmount: 1,
-                    wantAmount: 1
-                },
-                {
                     item: "minecraft:golden_pickaxe",
                     priority: 7,
                     surplusAmount: 1,
@@ -266,6 +238,12 @@ export const WitherSkeletonTemplate = createBPEntity({
                     wantAmount: 1
                 },
                 {
+                    item: "minecraft:copper_pickaxe",
+                    priority: 7,
+                    surplusAmount: 1,
+                    wantAmount: 1
+                },
+                {
                     item: "minecraft:wooden_axe",
                     priority: 7,
                     surplusAmount: 1,
@@ -273,12 +251,6 @@ export const WitherSkeletonTemplate = createBPEntity({
                 },
                 {
                     item: "minecraft:stone_axe",
-                    priority: 7,
-                    surplusAmount: 1,
-                    wantAmount: 1
-                },
-                {
-                    item: "minecraft:copper_axe",
                     priority: 7,
                     surplusAmount: 1,
                     wantAmount: 1
@@ -308,6 +280,12 @@ export const WitherSkeletonTemplate = createBPEntity({
                     wantAmount: 1
                 },
                 {
+                    item: "minecraft:copper_axe",
+                    priority: 7,
+                    surplusAmount: 1,
+                    wantAmount: 1
+                },
+                {
                     item: "minecraft:wooden_hoe",
                     priority: 7,
                     surplusAmount: 1,
@@ -315,12 +293,6 @@ export const WitherSkeletonTemplate = createBPEntity({
                 },
                 {
                     item: "minecraft:stone_hoe",
-                    priority: 7,
-                    surplusAmount: 1,
-                    wantAmount: 1
-                },
-                {
-                    item: "minecraft:copper_hoe",
                     priority: 7,
                     surplusAmount: 1,
                     wantAmount: 1
@@ -345,6 +317,12 @@ export const WitherSkeletonTemplate = createBPEntity({
                 },
                 {
                     item: "minecraft:netherite_hoe",
+                    priority: 7,
+                    surplusAmount: 1,
+                    wantAmount: 1
+                },
+                {
+                    item: "minecraft:copper_hoe",
                     priority: 7,
                     surplusAmount: 1,
                     wantAmount: 1
@@ -540,15 +518,27 @@ export const WitherSkeletonTemplate = createBPEntity({
                     priority: 6,
                     surplusAmount: 1,
                     wantAmount: 1
+                },
+                {
+                    item: "minecraft:ice_ball",
+                    priority: 9,
+                    surplusAmount: 1,
+                    wantAmount: 1
                 }
             ],
             singularPickup: true
         }),
         new BPEntityComponents.SetTypeFamily({
-            family: ["wither", "monster", "undead", "skeleton", "mob"]
+            family: [
+                "wither",
+                "monster",
+                "undead",
+                "skeleton",
+                "mob"
+            ]
         })
     ],
     events: {
         "minecraft:entity_spawned": {}
-    }
+    },
 });

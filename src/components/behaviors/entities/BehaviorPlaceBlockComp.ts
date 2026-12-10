@@ -11,11 +11,11 @@ interface BehaviorPlaceBlockData extends BPComponent {
     onPlace?: string | EntityFiltersTarget;
     placeableCarriedBlocks?: (string | MinecraftBlockTypes | BlockTagsTypes)[];
     randomlyPlaceableBlocks?: (string | MinecraftBlockTypes | RandomPlaceBlockTypes)[];
-    xzRange?: {
+    xzRange?: number | {
         min: number;
         max: number;
     };
-    yRange?: {
+    yRange?: number | {
         min: number;
         max: number;
     };

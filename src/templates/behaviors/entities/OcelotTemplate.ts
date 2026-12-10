@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Ocelote para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Ocelot para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const OcelotTemplate = createBPEntity({
     id: MinecraftEntityTypes.Ocelot,
@@ -20,18 +20,13 @@ export const OcelotTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:ocelot_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: ["fish", "salmon"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             })
         ],
         "minecraft:ocelot_adult": [
@@ -39,18 +34,14 @@ export const OcelotTemplate = createBPEntity({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/ocelot.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/ocelot.json" }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetScale({
-                value: 1
-            })
+            new BPEntityComponents.SetScale({ value: 1 })
         ],
         "minecraft:wild_child_ocelot_spawn": [
             new BPEntityComponents.SetSpawnEntity({
                 entities: {
-                    filters: EntityFilters.allOf(EntityFilters.randomChance(7)),
+                    filters: EntityFilters.randomChance(7),
                     minWaitTime: 0,
                     maxWaitTime: 0,
                     numToSpawn: 2,
@@ -66,10 +57,7 @@ export const OcelotTemplate = createBPEntity({
             new BPEntityComponents.SetTrusting({
                 probability: 0.33,
                 trustItems: ["fish", "salmon"],
-                trustEvent: {
-                    event: "minecraft:on_trust",
-                    target: "self"
-                }
+                trustEvent: { event: "minecraft:on_trust", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorTempt({
                 priority: 5,
@@ -107,10 +95,7 @@ export const OcelotTemplate = createBPEntity({
                 },
                 breedItems: ["fish", "salmon"]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
             new BPEntityComponents.SetBehaviorTempt({
                 priority: 5,
                 speedMultiplier: 0.5,
@@ -120,10 +105,7 @@ export const OcelotTemplate = createBPEntity({
         ],
         "minecraft:ocelot_tame": [
             new BPEntityComponents.SetIsTamed(),
-            new BPEntityComponents.SetHealth({
-                value: 20,
-                max: 20
-            }),
+            new BPEntityComponents.SetHealth({ value: 20, max: 20 }),
             new BPEntityComponents.SetSittable(),
             new BPEntityComponents.SetBehaviorTeleportToOwner({
                 priority: 0,
@@ -132,27 +114,19 @@ export const OcelotTemplate = createBPEntity({
                     EntityFilters.isPanicking()
                 )
             }),
-            new BPEntityComponents.SetBehaviorStayWhileSitting({
-                priority: 3
-            }),
+            new BPEntityComponents.SetBehaviorStayWhileSitting({ priority: 3 }),
             new BPEntityComponents.SetBehaviorFollowOwner({
                 priority: 4,
                 speedMultiplier: 1,
                 startDistance: 10,
                 stopDistance: 2
             }),
-            new BPEntityComponents.SetBehaviorOcelotSitOnBlock({
-                priority: 7,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorOcelotSitOnBlock({ priority: 7, speedMultiplier: 1 })
         ]
     },
     components: [
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetHealth({
-            value: 10,
-            max: 10
-        }),
+        new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -162,30 +136,18 @@ export const OcelotTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetAttackDamage({
-            value: 3
-        }),
+        new BPEntityComponents.SetAttackDamage({ value: 3 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:ocelot": "minecraft:ocelot"
-            }
+            offspringPairs: { "minecraft:ocelot": "minecraft:ocelot" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetTypeFamily({
             family: ["ocelot", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.6,
-            height: 0.7
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 0.7 }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidWater: true,
@@ -195,48 +157,27 @@ export const OcelotTemplate = createBPEntity({
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
-            ]
+            triggers: { cause: "fall", dealsDamage: "no" }
         }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetLeashable({
-            onLeash: {
-                event: "minecraft:on_leash",
-                target: "self"
-            },
-            onUnleash: {
-                event: "minecraft:on_unleash",
-                target: "self"
-            }
+            onLeash: { event: "minecraft:on_leash", target: "self" },
+            onUnleash: { event: "minecraft:on_unleash", target: "self" }
         }),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.7
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.7 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.25
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             priority: 1,
             reselectTargets: true,
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("chicken", "other"),
-                    maxDist: 8
-                },
+                { filters: EntityFilters.isFamily("chicken", "other"), maxDist: 8 },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.isFamily("baby_turtle", "other"),
@@ -252,9 +193,7 @@ export const OcelotTemplate = createBPEntity({
             targetDist: 0,
             trackTarget: true
         }),
-        new BPEntityComponents.SetBehaviorLeapAtTarget({
-            priority: 3
-        }),
+        new BPEntityComponents.SetBehaviorLeapAtTarget({ priority: 3 }),
         new BPEntityComponents.SetBehaviorOcelotattack({
             priority: 4,
             cooldownTime: 1,
@@ -268,13 +207,8 @@ export const OcelotTemplate = createBPEntity({
             sprintSpeedMultiplier: 1.33,
             walkSpeedMultiplier: 0.8
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 8,
-            speedMultiplier: 0.8
-        }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 9
-        })
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 0.8 }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 9 })
     ],
     events: {
         "minecraft:entity_spawned": {
@@ -339,6 +273,18 @@ export const OcelotTemplate = createBPEntity({
                     }
                 }
             ]
+        },
+        "minecraft:on_leash": {
+            add: {
+                // @ts-ignore
+                componentGroups: ["minecraft:ocelot_leashed"]
+            }
+        },
+        "minecraft:on_unleash": {
+            remove: {
+                // @ts-ignore
+                componentGroups: ["minecraft:ocelot_leashed"]
+            }
         }
-    }
+    },
 });

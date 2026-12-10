@@ -1,70 +1,51 @@
-import { MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Zombie Nautilo para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Zombie Nautilus para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ZombieNautilusTemplate = createBPEntity({
     id: MinecraftEntityTypes.ZombieNautilus,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     properties: {
         "minecraft:variant": {
             clientSync: true,
-            type: "enum",
             default: "default",
+            type: "enum",
             values: ["default", "coral"]
         }
     },
     componentsGroups: {
         "minecraft:zombie_nautilus_ai_controlled": [
-            new BPEntityComponents.SetMovement({
-                value: 0.15
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.1
-            })
+            new BPEntityComponents.SetMovement({ value: 0.15 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.1 })
         ],
         "minecraft:zombie_nautilus_tame_saddled": [
-            new BPEntityComponents.SetBehaviorPlayerRideTamed({
-                priority: 0
-            }),
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 16,
-                restrictionType: 'random_movement'
-            }),
+            new BPEntityComponents.SetBehaviorPlayerRideTamed({ priority: 0 }),
+            new BPEntityComponents.SetHome({ restrictionRadius: 16, restrictionType: "random_movement" }),
             new BPEntityComponents.SetIsSaddled()
         ],
         "minecraft:zombie_nautilus_leashable": [
             new BPEntityComponents.SetLeashable({
-                onUnleash: {
-                    event: "minecraft:on_unleashed",
-                    target: "self"
-                },
+                onUnleash: { event: "minecraft:on_unleashed", target: "self" },
                 presets: [
-                    {
-                        hardDistance: 10,
-                        maxDistance: 14
-                    }
+                    { hardDistance: 10, maxDistance: 14 }
                 ]
             })
         ],
         "minecraft:zombie_nautilus_player_controlled": [
-            new BPEntityComponents.SetMovement({
-                value: 0.015
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.055
-            })
+            new BPEntityComponents.SetMovement({ value: 0.015 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.055 })
         ],
         "minecraft:zombie_nautilus_tame_saddled_in_water": [
             new BPEntityComponents.SetDashAction({
@@ -82,10 +63,7 @@ export const ZombieNautilusTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetFreeCameraControlled({
-                backwardsMovementModifier: 0.5,
-                strafeSpeedModifier: 0.7
-            }),
+            new BPEntityComponents.SetFreeCameraControlled({ backwardsMovementModifier: 0.5, strafeSpeedModifier: 0.7 }),
             new BPEntityComponents.SetMobEffect({
                 ambient: true,
                 mobEffect: "breath_of_the_nautilus",
@@ -112,9 +90,7 @@ export const ZombieNautilusTemplate = createBPEntity({
                     "cooked_fish",
                     "cooked_salmon"
                 ],
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                },
+                onTemptEnd: { event: "minecraft:on_stop_tempting" },
                 priority: 3,
                 speedMultiplier: 1.3
             }),
@@ -123,12 +99,8 @@ export const ZombieNautilusTemplate = createBPEntity({
                     {
                         acceptedItems: ["saddle"],
                         item: "saddle",
-                        onEquip: {
-                            event: "minecraft:on_saddled"
-                        },
-                        onUnequip: {
-                            event: "minecraft:on_unsaddled"
-                        },
+                        onEquip: { event: "minecraft:on_saddled" },
+                        onUnequip: { event: "minecraft:on_unsaddled" },
                         slot: 0
                     },
                     {
@@ -140,9 +112,7 @@ export const ZombieNautilusTemplate = createBPEntity({
                             "minecraft:netherite_nautilus_armor"
                         ],
                         item: "nautilusarmor",
-                        onEquip: {
-                            event: "minecraft:on_armor_equip"
-                        },
+                        onEquip: { event: "minecraft:on_armor_equip" },
                         slot: 1
                     }
                 ]
@@ -152,47 +122,29 @@ export const ZombieNautilusTemplate = createBPEntity({
                     {
                         healAmount: 2,
                         item: "pufferfish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
+                        resultItem: "water_bucket:0"
                     },
                     {
                         healAmount: 4,
                         item: "cod_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
+                        resultItem: "water_bucket:0"
                     },
                     {
                         healAmount: 4,
                         item: "salmon_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
+                        resultItem: "water_bucket:0"
                     },
                     {
                         healAmount: 2,
                         item: "tropical_fish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
+                        resultItem: "water_bucket:0"
                     },
-                    {
-                        healAmount: 4,
-                        item: "fish"
-                    },
-                    {
-                        healAmount: 4,
-                        item: "salmon"
-                    },
-                    {
-                        healAmount: 2,
-                        item: "clownfish"
-                    },
-                    {
-                        healAmount: 2,
-                        item: "pufferfish"
-                    },
-                    {
-                        healAmount: 10,
-                        item: "cooked_fish"
-                    },
-                    {
-                        healAmount: 12,
-                        item: "cooked_salmon"
-                    }
+                    { healAmount: 4, item: "fish" },
+                    { healAmount: 4, item: "salmon" },
+                    { healAmount: 2, item: "clownfish" },
+                    { healAmount: 2, item: "pufferfish" },
+                    { healAmount: 10, item: "cooked_fish" },
+                    { healAmount: 12, item: "cooked_salmon" }
                 ]
             }),
             new BPEntityComponents.SetInteract({
@@ -255,9 +207,7 @@ export const ZombieNautilusTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetInventory({
-                containerType: "horse"
-            }),
+            new BPEntityComponents.SetInventory({ containerType: "horse" }),
             new BPEntityComponents.SetIsTamed(),
             new BPEntityComponents.SetRideable({
                 crouchingSkipInteract: true,
@@ -284,40 +234,26 @@ export const ZombieNautilusTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:on_saddled_in_water",
-                        filters: EntityFilters.inWater()
-                    }
+                    { event: "minecraft:on_saddled_in_water", filters: EntityFilters.inWater() }
                 ]
             }),
             new BPEntityComponents.SetInputGroundControlled()
         ],
         "minecraft:zombie_nautilus_tame_unsaddled": [
-            new BPEntityComponents.SetHome({
-                restrictionRadius: 32,
-                restrictionType: 'random_movement'
-            })
+            new BPEntityComponents.SetHome({ restrictionRadius: 32, restrictionType: "random_movement" })
         ],
         "minecraft:zombie_nautilus_tameable": [
             new BPEntityComponents.SetBehaviorTempt({
                 items: ["pufferfish", "pufferfish_bucket"],
-                onTemptEnd: {
-                    event: "minecraft:on_stop_tempting"
-                },
+                onTemptEnd: { event: "minecraft:on_stop_tempting" },
                 priority: 3,
                 speedMultiplier: 1.3
             }),
             new BPEntityComponents.SetTameable({
                 probability: 0.33,
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                },
+                tameEvent: { event: "minecraft:on_tame", target: "self" },
                 tameItems: [
-                    {
-                        item: "pufferfish_bucket",
-                        resultItem: MinecraftItemTypes.WaterBucket
-                    },
+                    { item: "pufferfish_bucket", resultItem: "water_bucket:0" },
                     "pufferfish"
                 ]
             })
@@ -341,26 +277,17 @@ export const ZombieNautilusTemplate = createBPEntity({
                 broadcastAnger: false,
                 broadcastAngerWhenDying: false,
                 broadcastRange: 16,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                },
+                calmEvent: { event: "minecraft:on_calm", target: "self" },
                 duration: 20
             }),
             new BPEntityComponents.SetBehaviorAquaticChargeAttack({
                 chargeSpeed: 0.96,
-                chargeCooldownTime: {
-                    min: 4,
-                    max: 4
-                },
+                chargeCooldownTime: { min: 4, max: 4 },
                 priority: 2
             })
         ],
         "minecraft:zombie_nautilus_wild_calm": [
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry",
-                target: "self"
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry", target: "self" })
         ],
         "minecraft:zombie_nautilus_wild_mounted": [
             new BPEntityComponents.SetBehaviorMountPathing({
@@ -370,56 +297,42 @@ export const ZombieNautilusTemplate = createBPEntity({
                 trackTarget: true
             }),
             new BPEntityComponents.SetEnvironmentSensor({
-                triggers: {
-                    event: "minecraft:on_drowned_dismount",
-                    filters: EntityFilters.riderCount(0)
-                }
+                triggers: { event: "minecraft:on_drowned_dismount", filters: EntityFilters.riderCount(0) }
             }),
-            new BPEntityComponents.SetMovement({
-                value: 0.15
-            }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.15
-            })
+            new BPEntityComponents.SetMovement({ value: 0.15 }),
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.15 })
         ],
         "minecraft:zombie_nautilus_wild_unmounted": [
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 reselectTargets: true,
-                attackInterval: {
-                    min: 120,
-                    max: 180
-                },
+                attackInterval: { min: 120, max: 180 },
                 targetAcquisitionProbability: 0.5,
                 mustSee: true,
                 withinRadius: 25,
                 mustSeeForgetDuration: 17,
                 entityTypes: [
                     {
-                        filters: EntityFilters.anyOf(EntityFilters.isFamily("pufferfish", "other")),
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.isFamily("pufferfish", "other")
+                        ),
                         maxDist: 35
                     }
                 ],
-                priority: 5
+                priority: 6
             })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.in.water",
-                    condition: `${MoLang.headIsInWater()}`
-                }
+                { condition: `${MoLang.headIsInWater()}`, soundID: "ambient.in.water" }
             ],
-            minRandomCooldownSound: 8,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 8
         }),
-        new BPEntityComponents.SetAttack({
-            damage: 3
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetAttack({ damage: 3 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorRandomSwim({
             interval: 0,
             xzDist: 16,
@@ -427,9 +340,7 @@ export const ZombieNautilusTemplate = createBPEntity({
             speedMultiplier: 1.5,
             yDist: 4
         }),
-        new BPEntityComponents.SetBehaviorSwimIdle({
-            priority: 7
-        }),
+        new BPEntityComponents.SetBehaviorSwimIdle({ priority: 7 }),
         new BPEntityComponents.SetBehaviorSwimWander({
             interval: 10,
             lookAhead: 2,
@@ -442,26 +353,14 @@ export const ZombieNautilusTemplate = createBPEntity({
             suffocateTime: 0,
             totalSupply: 15
         }),
-        new BPEntityComponents.SetBurnsInDaylight({
-            protectionSlot: "slot.armor.body"
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.95,
-            width: 0.875
-        }),
+        new BPEntityComponents.SetBurnsInDaylight({ protectionSlot: "slot.armor.body" }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.95, width: 0.875 }),
         new BPEntityComponents.SetDespawn({
-            despawnFromDistance: {
-                maxDistance: 40,
-                minDistance: 32
-            }
+            despawnFromDistance: { maxDistance: 40, minDistance: 32 }
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 15,
-            value: 15
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 15, value: 15 }),
         new BPEntityComponents.SetHome(),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
@@ -473,19 +372,13 @@ export const ZombieNautilusTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 0.3
-        }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 0.3 }),
         new BPEntityComponents.SetLeashableTo(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/zombie_nautilus.json"
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie_nautilus.json" }),
         new BPEntityComponents.SetMobEffectImmunity({
-            mobEffects: ["poison"]
+            mobEffects: ["freezing", "poison"]
         }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
             canBreach: false,
@@ -512,7 +405,13 @@ export const ZombieNautilusTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetTypeFamily({
-            family: ["aquatic", "zombie_nautilus", "undead", "monster", "mob"]
+            family: [
+                "aquatic",
+                "zombie_nautilus",
+                "undead",
+                "monster",
+                "mob"
+            ]
         })
     ],
     events: {
@@ -552,18 +451,13 @@ export const ZombieNautilusTemplate = createBPEntity({
                     },
                     setHomePosition: {}
                 },
-                {
-                    filters: EntityFilters.inWater(),
-                    trigger: "minecraft:on_saddled_in_water"
-                },
+                { filters: EntityFilters.inWater(), trigger: "minecraft:on_saddled_in_water" },
                 {
                     filters: EntityFilters.inWater(false),
                     trigger: "minecraft:on_saddled_out_of_water"
                 },
                 {
-                    playSound: {
-                        sound: "saddle"
-                    }
+                    playSound: { sound: "saddle" }
                 }
             ]
         },
@@ -580,15 +474,11 @@ export const ZombieNautilusTemplate = createBPEntity({
             }
         },
         "minecraft:on_armor_equip": {
-            playSound: {
-                sound: "armor.equip_generic"
-            }
+            playSound: { sound: "armor.equip_generic" }
         },
         "minecraft:entity_spawned": {
             sequence: [
-                {
-                    trigger: "minecraft:spawn_wild"
-                },
+                { trigger: "minecraft:spawn_wild" },
                 {
                     firstValid: [
                         {
@@ -597,9 +487,7 @@ export const ZombieNautilusTemplate = createBPEntity({
                                 EntityFilters.hasBiomeTag("warm"),
                                 EntityFilters.hasBiomeTag("deep", "self", "not")
                             ),
-                            setProperty: {
-                                "minecraft:variant": "coral"
-                            }
+                            setProperty: { "minecraft:variant": "coral" }
                         }
                     ]
                 }
@@ -638,12 +526,8 @@ export const ZombieNautilusTemplate = createBPEntity({
             }
         },
         "minecraft:on_player_mount": {
-            sequence: [
-                {
-                    filters: EntityFilters.hasComponent("minecraft:is_saddled"),
-                    trigger: "minecraft:switch_to_player_controlled"
-                }
-            ]
+            filters: EntityFilters.hasComponent("minecraft:is_saddled"),
+            trigger: "minecraft:switch_to_player_controlled"
         },
         "minecraft:on_saddled_out_of_water": {
             add: {
@@ -658,7 +542,12 @@ export const ZombieNautilusTemplate = createBPEntity({
         },
         "minecraft:on_tame": {
             add: {
-                componentGroups: ["minecraft:zombie_nautilus_tame", "minecraft:zombie_nautilus_tame_unsaddled"]
+                componentGroups: [
+                    "minecraft:zombie_nautilus_tame",
+                    // @ts-ignore
+                    "minecraft:zombie_nautilus_tame_unmounted",
+                    "minecraft:zombie_nautilus_tame_unsaddled"
+                ]
             },
             remove: {
                 componentGroups: [
@@ -696,6 +585,8 @@ export const ZombieNautilusTemplate = createBPEntity({
             add: {
                 componentGroups: [
                     "minecraft:zombie_nautilus_tame",
+                    // @ts-ignore
+                    "minecraft:zombie_nautilus_tame_unmounted",
                     "minecraft:zombie_nautilus_tame_unsaddled",
                     "minecraft:zombie_nautilus_leashable",
                     "minecraft:zombie_nautilus_ai_controlled"
@@ -730,5 +621,5 @@ export const ZombieNautilusTemplate = createBPEntity({
                 componentGroups: ["minecraft:zombie_nautilus_ai_controlled"]
             }
         }
-    }
+    },
 });

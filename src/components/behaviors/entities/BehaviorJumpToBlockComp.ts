@@ -6,7 +6,7 @@ import { TargetItemsTypes } from "../../../types/EntityFilters";
 
 interface BehaviorJumpToBlockData extends BPComponent {
     priority: number;
-    cooldownRange?: {
+    cooldownRange?: [number, number] | {
         min: number,
         max: number;
     };

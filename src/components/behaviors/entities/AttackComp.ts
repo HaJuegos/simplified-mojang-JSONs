@@ -2,7 +2,7 @@ import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/enti
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { EntityEffectTypes } from "../../../types/EntityFilters";
 
-type AttackDamageOption = number | [number, number] | { rangeMax: number, rangeMin: number; };
+type AttackDamageOption = number | [number, number] | { min: number, max: number; };
 
 /**
  * Lista de parametros fijos del componente en concreto.

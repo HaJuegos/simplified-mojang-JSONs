@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,28 +8,21 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Endermite para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const EndermiteTemplate = createBPEntity({
     id: MinecraftEntityTypes.Endermite,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 2
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            trackTarget: true,
-            priority: 3
-        }),
+        new BPEntityComponents.SetAttack({ damage: 2 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ trackTarget: true, priority: 3 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             mustSee: true,
             withinRadius: 16,
@@ -43,31 +36,17 @@ export const EndermiteTemplate = createBPEntity({
             ],
             priority: 5
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
         new BPEntityComponents.SetBlockClimber(),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.3,
-            width: 0.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.3, width: 0.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 3 : 0`
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 8,
-            value: 8
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 3 : 0` }),
+        new BPEntityComponents.SetHealth({ max: 8, value: 8 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -79,15 +58,10 @@ export const EndermiteTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            usingDoorAnnotation: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, usingDoorAnnotation: true }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -96,5 +70,5 @@ export const EndermiteTemplate = createBPEntity({
             family: ["endermite", "arthropod", "monster", "mob"]
         })
     ],
-    events: {}
+    events: {},
 });

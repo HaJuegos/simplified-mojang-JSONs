@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,14 +8,14 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Silverfish para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SilverfishTemplate = createBPEntity({
     id: MinecraftEntityTypes.Silverfish,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:silverfish_angry": [
@@ -23,41 +23,22 @@ export const SilverfishTemplate = createBPEntity({
                 broadcastAnger: true,
                 broadcastAngerWhenDying: false,
                 broadcastRange: 20,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                },
+                calmEvent: { event: "minecraft:on_calm", target: "self" },
                 duration: -1
             }),
-            new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-                trackTarget: true,
-                priority: 4
-            }),
-            new BPEntityComponents.SetBehaviorSilverfishWakeUpFriends({
-                priority: 1
-            })
+            new BPEntityComponents.SetBehaviorMeleeBoxAttack({ trackTarget: true, priority: 4 }),
+            new BPEntityComponents.SetBehaviorSilverfishWakeUpFriends({ priority: 1 })
         ],
         "minecraft:silverfish_calm": [
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry",
-                target: "self"
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry", target: "self" })
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 1
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetAttack({ damage: 1 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
-            attackInterval: {
-                max: 10
-            },
+            attackInterval: { max: 10 },
             entityTypes: [
                 {
                     filters: EntityFilters.anyOf(
@@ -70,30 +51,17 @@ export const SilverfishTemplate = createBPEntity({
             ],
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorSilverfishMergeWithStone({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorSilverfishMergeWithStone({ priority: 5 }),
         new BPEntityComponents.SetBlockClimber(),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.3,
-            width: 0.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.3, width: 0.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0`
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 8,
-            value: 8
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0` }),
+        new BPEntityComponents.SetHealth({ max: 8, value: 8 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -105,21 +73,14 @@ export const SilverfishTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/silverfish.json"
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/silverfish.json" }),
         new BPEntityComponents.SetMobEffectImmunity({
             mobEffects: ["infested"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            usingDoorAnnotation: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, usingDoorAnnotation: true }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -154,5 +115,5 @@ export const SilverfishTemplate = createBPEntity({
                 ]
             }
         }
-    }
+    },
 });

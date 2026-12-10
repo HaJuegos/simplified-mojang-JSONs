@@ -101,7 +101,7 @@ interface BPBaseProperty {
      * Parametro que indica si esta propiedad debe sincronizarse con el client side.
      * @type {boolean}
      */
-    clientSync: boolean;
+    clientSync?: boolean;
 }
 
 /**
@@ -480,14 +480,16 @@ type BPEntityEvents<G extends string = string> = BaseEvents<G> | SequenceEvents<
  * @author HaJuegos - 16-09-2026
  */
 enum FormatVersionEntities {
-    MostRecent = '1.26.50',
+    MostRecent = '1.26.70',
     MostOlder = '1.21.90',
+    V1_21_90 = '1.21.90',
     V1_26_0 = '1.26.0',
     V1_26_10 = '1.26.10',
     V1_26_20 = '1.26.20',
     V1_26_30 = '1.26.30',
     V1_26_40 = '1.26.40',
-    V1_21_90 = '1.21.90',
+    V1_26_50 = '1.26.50',
+    V1_26_60 = '1.26.60',
 }
 
 /**

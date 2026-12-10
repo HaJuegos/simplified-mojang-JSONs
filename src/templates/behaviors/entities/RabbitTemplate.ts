@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Conejo para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Rabbit para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const RabbitTemplate = createBPEntity({
     id: MinecraftEntityTypes.Rabbit,
@@ -18,50 +18,29 @@ export const RabbitTemplate = createBPEntity({
         isSummonable: true
     },
     componentsGroups: {
-        "baby": [
+        baby: [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.4
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.6,
-                height: 1
-            }),
+            new BPEntityComponents.SetScale({ value: 0.4 }),
+            new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 1 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: ["golden_carrot", "carrot", "dandelion"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 6,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 6, speedMultiplier: 1.1 })
         ],
-        "adult": [
-            new BPEntityComponents.SetScale({
-                value: 0.6
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 0.81666666,
-                height: 1
-            }),
+        adult: [
+            new BPEntityComponents.SetScale({ value: 0.6 }),
+            new BPEntityComponents.SetCollisionBox({ width: 0.81666666, height: 1 }),
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/rabbit.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/rabbit.json" }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 0.75
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 0.75 }),
             new BPEntityComponents.SetBreedable({
                 breedItems: ["golden_carrot", "carrot", "dandelion"],
                 breedsWith: {
@@ -70,35 +49,23 @@ export const RabbitTemplate = createBPEntity({
                 requireTame: false
             })
         ],
-        "coat_brown": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+        coat_brown: [
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "coat_white": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+        coat_white: [
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
-        "coat_black": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+        coat_black: [
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
-        "coat_splotched": [
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+        coat_splotched: [
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
-        "coat_desert": [
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+        coat_desert: [
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
-        "coat_salt": [
-            new BPEntityComponents.SetVariant({
-                value: 5
-            })
+        coat_salt: [
+            new BPEntityComponents.SetVariant({ value: 5 })
         ]
     },
     components: [
@@ -107,24 +74,14 @@ export const RabbitTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["rabbit", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:rabbit": "minecraft:rabbit"
-            },
-            mutationFactor: {
-                variant: 0.2
-            }
+            offspringPairs: { "minecraft:rabbit": "minecraft:rabbit" },
+            mutationFactor: { variant: 0.2 }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetHealth({
-            value: 3,
-            max: 3
-        }),
+        new BPEntityComponents.SetHealth({ value: 3, max: 3 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -134,13 +91,8 @@ export const RabbitTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            avoidWater: true
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, avoidWater: true }),
         new BPEntityComponents.SetMovementSkip(),
         new BPEntityComponents.SetJumpDynamic({
             regularSkipData: {
@@ -158,19 +110,12 @@ export const RabbitTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetCanClimb(),
         new BPEntityComponents.SetLeashable(),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.4
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.4 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 2.2
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 2.2 }),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             priority: 4,
             entityTypes: [
@@ -212,9 +157,7 @@ export const RabbitTemplate = createBPEntity({
             xzDist: 2,
             yDist: 1
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 11
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 11 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -222,12 +165,12 @@ export const RabbitTemplate = createBPEntity({
         new BPEntityComponents.SetBlockClimber()
     ],
     events: {
-        "in_desert": {
+        in_desert: {
             add: {
                 componentGroups: ["coat_desert"]
             }
         },
-        "in_snow": {
+        in_snow: {
             randomize: [
                 {
                     weight: 80,
@@ -262,6 +205,7 @@ export const RabbitTemplate = createBPEntity({
                     ]
                 },
                 {
+                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                     randomize: [
                         {
                             weight: 50,
@@ -290,6 +234,7 @@ export const RabbitTemplate = createBPEntity({
                     }
                 },
                 {
+                    filters: EntityFilters.isSnowCovered(),
                     randomize: [
                         {
                             weight: 80,
@@ -315,6 +260,7 @@ export const RabbitTemplate = createBPEntity({
                     }
                 },
                 {
+                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                     randomize: [
                         {
                             weight: 50,
@@ -343,6 +289,7 @@ export const RabbitTemplate = createBPEntity({
                     }
                 },
                 {
+                    filters: EntityFilters.isSnowCovered(),
                     randomize: [
                         {
                             weight: 80,
@@ -360,7 +307,7 @@ export const RabbitTemplate = createBPEntity({
                 }
             ]
         },
-        "grow_up": {
+        grow_up: {
             remove: {
                 componentGroups: ["baby"]
             },
@@ -368,5 +315,5 @@ export const RabbitTemplate = createBPEntity({
                 componentGroups: ["adult"]
             }
         }
-    }
+    },
 });

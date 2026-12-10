@@ -54,7 +54,8 @@ export const StonyPeaksBiomeTemplate = createBPBiome({
                 "mountains",
                 "monster",
                 "overworld",
-                "spawns_cold_variant_farm_animals"
+                "spawns_cold_variant_farm_animals",
+                "spawns_cold_variant_frogs"
             ]
         })
     ]

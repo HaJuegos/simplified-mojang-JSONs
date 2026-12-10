@@ -2,7 +2,7 @@ import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/enti
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { EntityFilter, EntityFilterTrigger } from "../../../types/EntityFilters";
 
-type SoundIntervalOption = [number, number] | { range_min: number; range_max: number; };
+type SoundIntervalOption = [number, number] | { rangeMin?: number; rangeMax: number; };
 
 /**
  * Lista de parametros fijos del componente en concreto.

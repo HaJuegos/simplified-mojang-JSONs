@@ -6,11 +6,11 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Lista de componentes fijos del componente.
- * @interface AngelevelData
+ * @interface AngerLevelData
  * @extends {BPComponent}
  * @author HaJuegos - 22-09-2026
  */
-interface AngelevelData extends BPComponent {
+interface AngerLevelData extends BPComponent {
     /**
      * (Opcional) El nivel de ira que disminuira con el tiempo. Este reduce el nivel de ira hacia todas las molestias.
      * @type {number}
@@ -85,15 +85,15 @@ interface IncreaseEntitySounds {
     condition: MoLangValue;
 }
 
-export class SetAngelevel extends BehaviorEntityComponentBuilder<AngelevelData, "minecraft:anger_level"> {
+export class SetAngerLevel extends BehaviorEntityComponentBuilder<AngerLevelData, "minecraft:anger_level"> {
     /**
      * Componente que permite que la entidad lleve registro de enojo hacia una serie de molestias.
-     * @param {AngelevelData} params Parametros del componente.
+     * @param {AngerLevelData} params Parametros del componente.
      * @author HaJuegos - 22-09-2026
      * @constructor
      * @public
      */
-    public constructor (params: AngelevelData) {
+    public constructor (params: AngerLevelData) {
         const isEvnsArray = Array.isArray(params.onIncreaseSounds);
 
         super("minecraft:anger_level", {

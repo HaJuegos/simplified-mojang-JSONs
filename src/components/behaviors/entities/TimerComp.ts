@@ -1,10 +1,13 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityFilter, EntityFilterTrigger } from "../../../types/EntityFilters";
+import { EntityFilterTrigger } from "../../../types/EntityFilters";
 
 interface TimerData extends BPComponent {
     looping?: boolean;
-    time?: [number, number] | number;
+    time?: number | [number, number] | {
+        min?: number;
+        max?: number;
+    };
     timeDownEvent?: EntityFilterTrigger;
     randomTimeChoices?: RandomTimeRypes[];
 }

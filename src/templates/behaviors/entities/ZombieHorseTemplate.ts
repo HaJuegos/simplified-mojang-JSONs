@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Zoglin para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Zombie Horse para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ZombieHorseTemplate = createBPEntity({
     id: MinecraftEntityTypes.ZombieHorse,
@@ -19,37 +19,22 @@ export const ZombieHorseTemplate = createBPEntity({
     },
     properties: {
         "minecraft:was_upgraded_to_1_21_130": {
-            clientSync: false,
             type: "bool",
+            clientSync: false,
             default: false
         }
     },
     componentsGroups: {
         "minecraft:horse_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.96,
-                height: 2.24
-            }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 4,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.96, height: 2.24 }),
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 4, speedMultiplier: 1 })
         ],
         "minecraft:horse_adult": [
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.4,
-                height: 1.6
-            }),
-            new BPEntityComponents.SetExperienceReward({
-                onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/zombie_horse.json"
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.6 }),
+            new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zombie_horse.json" }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetEquippable({
                 slots: [
@@ -57,12 +42,8 @@ export const ZombieHorseTemplate = createBPEntity({
                         slot: 0,
                         item: "saddle",
                         acceptedItems: ["saddle"],
-                        onEquip: {
-                            event: "minecraft:horse_saddled"
-                        },
-                        onUnequip: {
-                            event: "minecraft:horse_unsaddled"
-                        }
+                        onEquip: { event: "minecraft:horse_saddled" },
+                        onUnequip: { event: "minecraft:horse_unsaddled" }
                     },
                     {
                         slot: 1,
@@ -78,10 +59,7 @@ export const ZombieHorseTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({
-                priority: 1,
-                speedMultiplier: 1.2
-            }),
+            new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({ priority: 1, speedMultiplier: 1.2 }),
             new BPEntityComponents.SetBehaviorMountPathing({
                 priority: 2,
                 speedMultiplier: 1.5,
@@ -112,38 +90,18 @@ export const ZombieHorseTemplate = createBPEntity({
                 feedText: "action.interact.feed",
                 rideText: "action.interact.mount",
                 feedItems: [
-                    {
-                        item: "red_mushroom",
-                        temperMod: 10
-                    }
+                    { item: "red_mushroom", temperMod: 10 }
                 ],
                 autoRejectItems: [
-                    {
-                        item: "horsearmorleather"
-                    },
-                    {
-                        item: "horsearmoriron"
-                    },
-                    {
-                        item: "horsearmorgold"
-                    },
-                    {
-                        item: "horsearmordiamond"
-                    },
-                    {
-                        item: "minecraft:copper_horse_armor"
-                    },
-                    {
-                        item: "minecraft:netherite_horse_armor"
-                    },
-                    {
-                        item: "saddle"
-                    }
+                    { item: "horsearmorleather" },
+                    { item: "horsearmoriron" },
+                    { item: "horsearmorgold" },
+                    { item: "horsearmordiamond" },
+                    { item: "minecraft:copper_horse_armor" },
+                    { item: "minecraft:netherite_horse_armor" },
+                    { item: "saddle" }
                 ],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             })
         ],
         "minecraft:horse_tamed": [
@@ -220,10 +178,7 @@ export const ZombieHorseTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetInventory({
-                inventorySize: 2,
-                containerType: "horse"
-            })
+            new BPEntityComponents.SetInventory({ inventorySize: 2, containerType: "horse" })
         ],
         "minecraft:horse_saddled": [
             new BPEntityComponents.SetIsSaddled(),
@@ -234,36 +189,28 @@ export const ZombieHorseTemplate = createBPEntity({
         "minecraft:horse_wild_with_rider": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:zombie",
-                        spawnEvent: "minecraft:spawn_as_rider"
-                    }
+                    { entityType: "minecraft:zombie", spawnEvent: "minecraft:spawn_as_rider" }
                 ]
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        filters: EntityFilters.riderCount(0),
-                        event: "minecraft:hostile_dismounted"
-                    }
+                    { filters: EntityFilters.riderCount(0), event: "minecraft:hostile_dismounted" }
                 ]
             })
         ],
         "minecraft:horse_can_be_leashed": [
             new BPEntityComponents.SetLeashable({
-                onUnleash: {
-                    event: "minecraft:on_unleashed",
-                    target: "self"
-                },
+                onUnleash: { event: "minecraft:on_unleashed", target: "self" },
                 presets: [
                     {
-                        filter: EntityFilters.isFamily("happy_ghast", "other"),
+                        filter: {
+                            test: "is_family",
+                            subject: "other",
+                            value: "happy_ghast"
+                        },
                         springType: "quad_dampened"
                     },
-                    {
-                        hardDistance: 10,
-                        maxDistance: 14
-                    }
+                    { hardDistance: 10, maxDistance: 14 }
                 ]
             }),
             new BPEntityComponents.SetEnvironmentSensor({
@@ -289,19 +236,12 @@ export const ZombieHorseTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "red_mushroom",
-                    healAmount: 3
-                }
+                { item: "red_mushroom", healAmount: 3 }
             ]
         }),
-        new BPEntityComponents.SetBurnsInDaylight({
-            protectionSlot: "slot.armor.body"
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 25,
-            max: 25
-        }),
+        new BPEntityComponents.SetBurnsInDaylight({ protectionSlot: "slot.armor.body" }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ value: 25, max: 25 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -311,31 +251,26 @@ export const ZombieHorseTemplate = createBPEntity({
                 }
             ]
         }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
+        }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidWater: true,
             avoidDamageBlocks: true
         }),
         new BPEntityComponents.SetMovement({
-            value: {
-                rangeMin: 0.205,
-                rangeMax: 0.275
-            }
+            value: { rangeMin: 0.205, rangeMax: 0.275 }
         }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:zombie_horse": "minecraft:zombie_horse"
-            }
+            offspringPairs: { "minecraft:zombie_horse": "minecraft:zombie_horse" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetHorseJumpStrength({
-            value: {
-                rangeMin: 0.5,
-                rangeMax: 0.7
-            }
+            value: { rangeMin: 0.5, rangeMax: 0.7 }
         }),
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetDespawn({
@@ -363,22 +298,14 @@ export const ZombieHorseTemplate = createBPEntity({
             speedMultiplier: 1.2,
             items: ["red_mushroom"]
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.7
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.7 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02,
-            lookTime: {
-                min: 2,
-                max: 4
-            }
+            lookTime: { min: 2, max: 4 }
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity({
             presets: [
@@ -406,14 +333,8 @@ export const ZombieHorseTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 36,
-                    trigger: "minecraft:spawn_adult"
-                },
-                {
-                    weight: 9,
-                    trigger: "minecraft:entity_born"
-                }
+                { weight: 36, trigger: "minecraft:spawn_adult" },
+                { weight: 9, trigger: "minecraft:entity_born" }
             ]
         },
         "minecraft:spawn_adult": {
@@ -463,9 +384,7 @@ export const ZombieHorseTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:horse_saddled"]
             },
-            playSound: {
-                sound: "saddle"
-            }
+            playSound: { sound: "saddle" }
         },
         "minecraft:horse_unsaddled": {
             remove: {
@@ -500,17 +419,17 @@ export const ZombieHorseTemplate = createBPEntity({
                     }
                 },
                 {
-                    filters: EntityFilters.allOf(EntityFilters.hasComponent("minecraft:leashable", "self", "!=")),
+                    filters: EntityFilters.allOf(
+                        EntityFilters.hasComponent("minecraft:leashable", "self", "!=")
+                    ),
                     add: {
                         componentGroups: ["minecraft:horse_can_be_leashed"]
                     }
                 },
                 {
-                    setProperty: {
-                        "minecraft:was_upgraded_to_1_21_130": true
-                    }
+                    setProperty: { "minecraft:was_upgraded_to_1_21_130": true }
                 }
             ]
         }
-    }
+    },
 });

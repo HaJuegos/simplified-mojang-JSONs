@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Gato para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Cat para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CatTemplate = createBPEntity({
     id: MinecraftEntityTypes.Cat,
@@ -19,27 +19,22 @@ export const CatTemplate = createBPEntity({
     },
     properties: {
         "minecraft:sound_variant": {
-            clientSync: true,
             type: "enum",
+            values: ["default", "royal"],
             default: "default",
-            values: ["default", "royal"]
+            clientSync: true
         }
     },
     componentsGroups: {
         "minecraft:cat_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.4
-            }),
+            new BPEntityComponents.SetScale({ value: 0.4 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: ["fish", "salmon"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             })
         ],
         "minecraft:cat_adult": [
@@ -47,15 +42,9 @@ export const CatTemplate = createBPEntity({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/cat.json"
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.8
-            }),
-            new BPEntityComponents.SetLeashableTo({
-                unleashOnRemoval: false
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/cat.json" }),
+            new BPEntityComponents.SetScale({ value: 0.8 }),
+            new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false }),
             new BPEntityComponents.SetBreedable({
                 requireTame: true,
                 requireFullHealth: true,
@@ -65,23 +54,14 @@ export const CatTemplate = createBPEntity({
                 },
                 breedItems: ["fish", "salmon"]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 })
         ],
         "minecraft:cat_wild": [
-            new BPEntityComponents.SetHealth({
-                value: 10,
-                max: 10
-            }),
+            new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
             new BPEntityComponents.SetTameable({
                 probability: 0.33,
                 tameItems: ["fish", "salmon"],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
@@ -97,10 +77,7 @@ export const CatTemplate = createBPEntity({
                 reselectTargets: true,
                 withinRadius: 16,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("rabbit", "other"),
-                        maxDist: 8
-                    },
+                    { filters: EntityFilters.isFamily("rabbit", "other"), maxDist: 8 },
                     {
                         filters: EntityFilters.allOf(
                             EntityFilters.isFamily("baby_turtle", "other"),
@@ -130,27 +107,15 @@ export const CatTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetBehaviorMoveTowardsDwellingRestriction({
-                priority: 7
-            })
+            new BPEntityComponents.SetBehaviorMoveTowardsDwellingRestriction({ priority: 7 })
         ],
         "minecraft:cat_tame": [
             new BPEntityComponents.SetIsTamed(),
-            new BPEntityComponents.SetHealth({
-                value: 20,
-                max: 20
-            }),
-            new BPEntityComponents.SetColor({
-                value: 14
-            }),
+            new BPEntityComponents.SetHealth({ value: 20, max: 20 }),
+            new BPEntityComponents.SetColor({ value: 14 }),
             new BPEntityComponents.SetSittable(),
-            new BPEntityComponents.SetIsDyeable({
-                interactText: "action.interact.dye"
-            }),
-            new BPEntityComponents.SetOnWakeWithOwner({
-                event: "minecraft:pet_slept_with_owner",
-                target: "self"
-            }),
+            new BPEntityComponents.SetIsDyeable({ interactText: "action.interact.dye" }),
+            new BPEntityComponents.SetOnWakeWithOwner({ event: "minecraft:pet_slept_with_owner", target: "self" }),
             new BPEntityComponents.SetBehaviorTeleportToOwner({
                 priority: 0,
                 filters: EntityFilters.allOf(
@@ -164,9 +129,7 @@ export const CatTemplate = createBPEntity({
                 searchHeight: 10,
                 goalRadius: 1
             }),
-            new BPEntityComponents.SetBehaviorStayWhileSitting({
-                priority: 3
-            }),
+            new BPEntityComponents.SetBehaviorStayWhileSitting({ priority: 3 }),
             new BPEntityComponents.SetBehaviorFollowOwner({
                 priority: 4,
                 speedMultiplier: 1,
@@ -181,10 +144,7 @@ export const CatTemplate = createBPEntity({
                 withinRadius: 16,
                 items: ["fish", "salmon"]
             }),
-            new BPEntityComponents.SetBehaviorOcelotSitOnBlock({
-                priority: 7,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorOcelotSitOnBlock({ priority: 7, speedMultiplier: 1 })
         ],
         "minecraft:cat_gift_for_owner": [
             new BPEntityComponents.SetBehaviorDropItemFor({
@@ -197,132 +157,79 @@ export const CatTemplate = createBPEntity({
                 maxHeadLookAtHeight: 10,
                 targetRange: [5, 5, 5],
                 teleportOffset: [0, 1, 0],
-                timeOfDayRange: {
-                    min: 0.74999,
-                    max: 0.8
-                },
+                timeOfDayRange: { min: 0.74999, max: 0.8 },
                 searchRange: 5,
                 searchHeight: 2,
                 goalRadius: 1,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("player", "other"),
-                        maxDist: 6
-                    }
+                    { filters: EntityFilters.isFamily("player", "other"), maxDist: 6 }
                 ],
                 lootTable: "loot_tables/entities/cat_gift.json",
-                onDropAttempt: {
-                    event: "minecraft:cat_gifted_owner",
-                    target: "self"
-                }
+                onDropAttempt: { event: "minecraft:cat_gifted_owner", target: "self" }
             })
         ],
         "minecraft:cat_white": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:cat_tuxedo": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:cat_red": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:cat_siamese": [
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
         "minecraft:cat_british": [
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
         "minecraft:cat_calico": [
-            new BPEntityComponents.SetVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetVariant({ value: 5 })
         ],
         "minecraft:cat_persian": [
-            new BPEntityComponents.SetVariant({
-                value: 6
-            })
+            new BPEntityComponents.SetVariant({ value: 6 })
         ],
         "minecraft:cat_ragdoll": [
-            new BPEntityComponents.SetVariant({
-                value: 7
-            })
+            new BPEntityComponents.SetVariant({ value: 7 })
         ],
         "minecraft:cat_tabby": [
-            new BPEntityComponents.SetVariant({
-                value: 8
-            })
+            new BPEntityComponents.SetVariant({ value: 8 })
         ],
         "minecraft:cat_black": [
-            new BPEntityComponents.SetVariant({
-                value: 9
-            })
+            new BPEntityComponents.SetVariant({ value: 9 })
         ],
         "minecraft:cat_jellie": [
-            new BPEntityComponents.SetVariant({
-                value: 10
-            })
+            new BPEntityComponents.SetVariant({ value: 10 })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.baby",
-                    condition: `${MoLang.isBaby()}`
-                }
+                { condition: `${MoLang.isBaby()}`, soundID: "ambient.baby" }
             ],
-            minRandomCooldownSound: 6,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 6
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:cat": "minecraft:cat"
-            },
+            offspringPairs: { "minecraft:cat": "minecraft:cat" },
             combineParentColors: true
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetLeashable({
-            unleashOnRemoval: false
-        }),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.6
-        }),
+        new BPEntityComponents.SetLeashable({ unleashOnRemoval: false }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.6 }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetAttackDamage({
-            value: 4
-        }),
+        new BPEntityComponents.SetAttackDamage({ value: 4 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetTypeFamily({
             family: ["cat", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.6,
-            height: 0.7
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 0.7 }),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "fish",
-                    healAmount: 2
-                },
-                {
-                    item: "salmon",
-                    healAmount: 2
-                }
+                { item: "fish", healAmount: 2 },
+                { item: "salmon", healAmount: 2 }
             ]
         }),
         new BPEntityComponents.SetHurtOnCondition({
@@ -334,9 +241,7 @@ export const CatTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
         new BPEntityComponents.SetNavigationWalk({
             canFloat: true,
             avoidWater: true,
@@ -347,12 +252,7 @@ export const CatTemplate = createBPEntity({
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
-            ]
+            triggers: { cause: "fall", dealsDamage: "no" }
         }),
         new BPEntityComponents.SetDweller({
             dwellingType: "village",
@@ -370,22 +270,15 @@ export const CatTemplate = createBPEntity({
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.25
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 1,
             speedMultiplier: 1.25,
             targetDist: 0,
             trackTarget: true
         }),
-        new BPEntityComponents.SetBehaviorLeapAtTarget({
-            priority: 3
-        }),
+        new BPEntityComponents.SetBehaviorLeapAtTarget({ priority: 3 }),
         new BPEntityComponents.SetBehaviorOcelotattack({
             priority: 4,
             cooldownTime: 1,
@@ -399,13 +292,8 @@ export const CatTemplate = createBPEntity({
             sprintSpeedMultiplier: 1.33,
             walkSpeedMultiplier: 0.8
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 8,
-            speedMultiplier: 0.8
-        }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 0.8 }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 9 }),
         new BPEntityComponents.SetUsesLegacyFriction()
     ],
     events: {
@@ -497,23 +385,15 @@ export const CatTemplate = createBPEntity({
                         }
                     ]
                 },
-                {
-                    trigger: "minecraft:randomize_sound_variant"
-                }
+                { trigger: "minecraft:randomize_sound_variant" }
             ]
         },
         "minecraft:spawn_from_village": {
             sequence: [
                 {
                     randomize: [
-                        {
-                            weight: 3,
-                            trigger: "minecraft:spawn_wild_adult"
-                        },
-                        {
-                            weight: 1,
-                            trigger: "minecraft:spawn_wild_baby"
-                        }
+                        { weight: 3, trigger: "minecraft:spawn_wild_adult" },
+                        { weight: 1, trigger: "minecraft:spawn_wild_baby" }
                     ]
                 },
                 {
@@ -594,14 +474,8 @@ export const CatTemplate = createBPEntity({
         },
         "minecraft:entity_born": {
             sequence: [
-                {
-                    filters: EntityFilters.isTamed(),
-                    trigger: "minecraft:spawn_tame_baby"
-                },
-                {
-                    filters: EntityFilters.isTamed(false),
-                    trigger: "minecraft:spawn_wild_baby"
-                }
+                { filters: EntityFilters.isTamed(), trigger: "minecraft:spawn_tame_baby" },
+                { filters: EntityFilters.isTamed(false), trigger: "minecraft:spawn_wild_baby" }
             ]
         },
         "minecraft:spawn_wild_baby": {
@@ -663,17 +537,13 @@ export const CatTemplate = createBPEntity({
             randomize: [
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "default"
-                    }
+                    setProperty: { "minecraft:sound_variant": "default" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "royal"
-                    }
+                    setProperty: { "minecraft:sound_variant": "royal" }
                 }
             ]
         }
-    }
+    },
 });

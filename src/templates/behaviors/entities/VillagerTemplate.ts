@@ -2,35 +2,25 @@ import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
-import { VillagerV2Template } from "./VillagerV2Template";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Aldeano Legacy para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Villager para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @deprecated Esto ya no se usa en versiones actuales. Usa {@link VillagerV2Template} en su lugar.
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const VillagerTemplate = createBPEntity({
     id: MinecraftEntityTypes.Villager,
-    description: {
-        isSummonable: true,
-        isSpawneable: true
-    },
+    description: { isSpawneable: true, isSummonable: true },
     componentsGroups: {
-        "adult": [
-            new BPEntityComponents.SetBehaviorMakeLove({
-                priority: 6
-            }),
-            new BPEntityComponents.SetBehaviorReceiveLove({
-                priority: 7
-            })
+        adult: [
+            new BPEntityComponents.SetBehaviorMakeLove({ priority: 6 }),
+            new BPEntityComponents.SetBehaviorReceiveLove({ priority: 7 })
         ],
-        "become_zombie": [
-            new BPEntityComponents.SetTransformation({
-                into: "minecraft:zombie_villager"
-            })
+        become_zombie: [
+            new BPEntityComponents.SetTransformation({ into: "minecraft:zombie_villager" })
         ],
-        "armorer": [
+        armorer: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.armor",
@@ -39,38 +29,27 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "blacksmith", "armorer", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
-        "baby": [
+        baby: [
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorPlay({
-                priority: 8,
-                speedMultiplier: 0.32
-            }),
+            new BPEntityComponents.SetBehaviorPlay({ priority: 8, speedMultiplier: 0.32 }),
             new BPEntityComponents.SetBehaviorTakeFlower({
-                filters: EntityFilters.allOf(EntityFilters.isDaytime()),
+                filters: EntityFilters.allOf(
+                    EntityFilters.isDaytime()
+                ),
                 priority: 7
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            })
+            new BPEntityComponents.SetScale({ value: 0.5 })
         ],
-        "become_villager_v2": [
-            new BPEntityComponents.SetTransformation({
-                into: "minecraft:villager_v2",
-                keepLevel: true
-            })
+        become_villager_v2: [
+            new BPEntityComponents.SetTransformation({ into: "minecraft:villager_v2", keepLevel: true })
         ],
-        "weaponsmith": [
+        weaponsmith: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.weapon",
@@ -79,11 +58,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "blacksmith", "weaponsmith", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
-        "butcher": [
+        butcher: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.butcher",
@@ -92,15 +69,10 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "artisan", "butcher", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
-        "behavior_peasant": [
-            new BPEntityComponents.SetBehaviorHarvestFarmBlock({
-                priority: 9,
-                speedMultiplier: 0.5
-            }),
+        behavior_peasant: [
+            new BPEntityComponents.SetBehaviorHarvestFarmBlock({ priority: 9, speedMultiplier: 0.5 }),
             new BPEntityComponents.SetShareables({
                 items: [
                     {
@@ -151,7 +123,7 @@ export const VillagerTemplate = createBPEntity({
                 ]
             })
         ],
-        "behavior_non_peasant": [
+        behavior_non_peasant: [
             new BPEntityComponents.SetShareables({
                 items: [
                     {
@@ -181,13 +153,10 @@ export const VillagerTemplate = createBPEntity({
                 ]
             })
         ],
-        "become_witch": [
-            new BPEntityComponents.SetTransformation({
-                delay: 0.5,
-                into: "minecraft:witch"
-            })
+        become_witch: [
+            new BPEntityComponents.SetTransformation({ delay: 0.5, into: "minecraft:witch" })
         ],
-        "cartographer": [
+        cartographer: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.cartographer",
@@ -196,11 +165,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "cartographer", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
-        "cleric": [
+        cleric: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.cleric",
@@ -209,11 +176,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "priest", "cleric", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
-        "farmer": [
+        farmer: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.farmer",
@@ -222,11 +187,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "peasant", "farmer", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "fisherman": [
+        fisherman: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.fisherman",
@@ -235,11 +198,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "peasant", "fisherman", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "fletcher": [
+        fletcher: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.fletcher",
@@ -248,11 +209,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "peasant", "fletcher", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "leatherworker": [
+        leatherworker: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.leather",
@@ -261,11 +220,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "artisan", "leatherworker", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
-        "librarian": [
+        librarian: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.librarian",
@@ -274,21 +231,13 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "librarian", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:celebrate": [
             new BPEntityComponents.SetBehaviorCelebrateSurvive({
                 duration: 30,
-                fireworksInterval: {
-                    max: 7,
-                    min: 2
-                },
-                onCelebrationEndEvent: {
-                    event: "minecraft:stop_celebrating",
-                    target: "self"
-                },
+                fireworksInterval: { max: 7, min: 2 },
+                onCelebrationEndEvent: { event: "minecraft:stop_celebrating", target: "self" },
                 priority: 5
             }),
             new BPEntityComponents.SetBehaviorMoveOutdoors({
@@ -297,7 +246,7 @@ export const VillagerTemplate = createBPEntity({
                 timeoutCooldown: 8
             })
         ],
-        "shepherd": [
+        shepherd: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.shepherd",
@@ -306,11 +255,9 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "peasant", "shepherd", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "toolsmith": [
+        toolsmith: [
             new BPEntityComponents.SetTradeTable({
                 convertTradesEconomy: true,
                 displayName: "entity.villager.tool",
@@ -319,9 +266,7 @@ export const VillagerTemplate = createBPEntity({
             new BPEntityComponents.SetTypeFamily({
                 family: ["villager", "blacksmith", "toolsmith", "mob"]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ]
     },
     components: [
@@ -342,35 +287,18 @@ export const VillagerTemplate = createBPEntity({
             ],
             priority: 3
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 12
         }),
         new BPEntityComponents.SetBehaviorLookAtTradingPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorMoveIndoors({
-            priority: 4,
-            speedMultiplier: 0.8
-        }),
-        new BPEntityComponents.SetBehaviorOpenDoor({
-            closeDoorAfter: true,
-            priority: 6
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 3,
-            speedMultiplier: 0.6
-        }),
+        new BPEntityComponents.SetBehaviorMoveIndoors({ priority: 4, speedMultiplier: 0.8 }),
+        new BPEntityComponents.SetBehaviorOpenDoor({ closeDoorAfter: true, priority: 6 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 3, speedMultiplier: 0.6 }),
         new BPEntityComponents.SetBehaviorPickupItems({
             canPickupToHandOrEquipment: false,
             goalRadius: 2,
@@ -378,18 +306,11 @@ export const VillagerTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 0.5
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 11,
-            speedMultiplier: 0.6
-        }),
-        new BPEntityComponents.SetBehaviorRestrictOpenDoor({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 11, speedMultiplier: 0.6 }),
+        new BPEntityComponents.SetBehaviorRestrictOpenDoor({ priority: 5 }),
         new BPEntityComponents.SetBehaviorShareItems({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("villager", "other")
-                }
+                { filters: EntityFilters.isFamily("villager", "other") }
             ],
             goalRadius: 2,
             priority: 8,
@@ -398,29 +319,25 @@ export const VillagerTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBehaviorTradeWithPlayer({
             filters: EntityFilters.allOf(
-                EntityFilters.allOf(EntityFilters.inWater(false)),
-                EntityFilters.anyOf(EntityFilters.onGround(), EntityFilters.isSleeping())
+                EntityFilters.allOf(
+                    EntityFilters.inWater(false)
+                ),
+                EntityFilters.anyOf(
+                    EntityFilters.onGround(),
+                    EntityFilters.isSleeping()
+                )
             ),
             priority: 1
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
             triggers: [
                 {
                     dealsDamage: "no",
-                    onDamage: {
-                        event: "become_witch",
-                        filters: EntityFilters.isFamily("lightning", "other")
-                    }
+                    onDamage: { event: "become_witch", filters: EntityFilters.isFamily("lightning", "other") }
                 },
                 {
                     onDamage: {
@@ -436,10 +353,7 @@ export const VillagerTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -449,15 +363,10 @@ export const VillagerTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetInventory({
-            inventorySize: 8,
-            private: true
-        }),
+        new BPEntityComponents.SetInventory({ inventorySize: 8, private: true }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetMovement({
-            value: 0.5
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.5 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -478,7 +387,7 @@ export const VillagerTemplate = createBPEntity({
         })
     ],
     events: {
-        "become_witch": {
+        become_witch: {
             add: {
                 componentGroups: ["become_witch"]
             }
@@ -571,20 +480,19 @@ export const VillagerTemplate = createBPEntity({
                 }
             ]
         },
-        "become_zombie": {
+        become_zombie: {
             sequence: [
                 {
                     randomize: [
                         {
-                            weight: 50,
                             add: {
                                 componentGroups: ["become_zombie"]
-                            }
-                        },
-                        {
+                            },
                             weight: 50
-                        }
-                    ]
+                        },
+                        { weight: 50 }
+                    ],
+                    filters: EntityFilters.isDifficulty("normal")
                 },
                 {
                     filters: EntityFilters.isDifficulty("hard"),
@@ -609,98 +517,98 @@ export const VillagerTemplate = createBPEntity({
         "minecraft:entity_spawned": {
             sequence: [
                 {
-                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                     randomize: [
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["baby"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 95,
                             add: {
                                 componentGroups: ["adult"]
-                            }
+                            },
+                            weight: 95
                         }
-                    ]
+                    ],
+                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!=")
                 },
                 {
-                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!="),
                     randomize: [
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["farmer", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["fisherman", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["shepherd", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["fletcher", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 20,
                             add: {
                                 componentGroups: ["librarian", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 20
                         },
                         {
-                            weight: 20,
                             add: {
                                 componentGroups: ["cartographer", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 20
                         },
                         {
-                            weight: 20,
                             add: {
                                 componentGroups: ["cleric", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 20
                         },
                         {
-                            weight: 6,
                             add: {
                                 componentGroups: ["armorer", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 6
                         },
                         {
-                            weight: 6,
                             add: {
                                 componentGroups: ["weaponsmith", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 6
                         },
                         {
-                            weight: 6,
                             add: {
                                 componentGroups: ["toolsmith", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 6
                         },
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["butcher", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 10
                         },
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["leatherworker", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 10
                         }
-                    ]
+                    ],
+                    filters: EntityFilters.hasComponent("minecraft:variant", "self", "!=")
                 }
             ]
         },
@@ -722,76 +630,76 @@ export const VillagerTemplate = createBPEntity({
                 {
                     randomize: [
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["farmer", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["fisherman", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["shepherd", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 5,
                             add: {
                                 componentGroups: ["fletcher", "behavior_peasant"]
-                            }
+                            },
+                            weight: 5
                         },
                         {
-                            weight: 20,
                             add: {
                                 componentGroups: ["librarian", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 20
                         },
                         {
-                            weight: 20,
                             add: {
                                 componentGroups: ["cartographer", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 20
                         },
                         {
-                            weight: 20,
                             add: {
                                 componentGroups: ["cleric", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 20
                         },
                         {
-                            weight: 6,
                             add: {
                                 componentGroups: ["armorer", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 6
                         },
                         {
-                            weight: 6,
                             add: {
                                 componentGroups: ["weaponsmith", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 6
                         },
                         {
-                            weight: 6,
                             add: {
                                 componentGroups: ["toolsmith", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 6
                         },
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["butcher", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 10
                         },
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["leatherworker", "behavior_non_peasant"]
-                            }
+                            },
+                            weight: 10
                         }
                     ]
                 }
@@ -808,115 +716,115 @@ export const VillagerTemplate = createBPEntity({
         "minecraft:spawn_armorer": {
             randomize: [
                 {
-                    weight: 6,
                     add: {
                         componentGroups: ["armorer", "adult", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 6
                 },
                 {
-                    weight: 6,
                     add: {
                         componentGroups: ["weaponsmith", "adult", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 6
                 },
                 {
-                    weight: 6,
                     add: {
                         componentGroups: ["toolsmith", "adult", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 6
                 }
             ]
         },
         "minecraft:spawn_butcher": {
             randomize: [
                 {
-                    weight: 10,
                     add: {
                         componentGroups: ["butcher", "adult", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 10
                 },
                 {
-                    weight: 10,
                     add: {
                         componentGroups: ["leatherworker", "adult", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 10
                 }
             ]
         },
         "minecraft:spawn_farmer": {
             randomize: [
                 {
-                    weight: 5,
                     add: {
                         componentGroups: ["farmer", "adult", "behavior_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 5
                 },
                 {
-                    weight: 5,
                     add: {
                         componentGroups: ["fisherman", "adult", "behavior_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 5
                 },
                 {
-                    weight: 5,
                     add: {
                         componentGroups: ["shepherd", "adult", "behavior_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 5
                 },
                 {
-                    weight: 5,
                     add: {
                         componentGroups: ["fletcher", "adult", "behavior_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 5
                 }
             ]
         },
         "minecraft:spawn_librarian": {
             randomize: [
                 {
-                    weight: 20,
                     add: {
                         componentGroups: ["librarian", "adult", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 20
                 },
                 {
-                    weight: 20,
                     add: {
                         componentGroups: ["cartographer", "behavior_non_peasant"]
                     },
                     remove: {
                         componentGroups: ["baby"]
-                    }
+                    },
+                    weight: 20
                 }
             ]
         },
@@ -930,5 +838,5 @@ export const VillagerTemplate = createBPEntity({
                 componentGroups: ["minecraft:celebrate"]
             }
         }
-    }
+    },
 });

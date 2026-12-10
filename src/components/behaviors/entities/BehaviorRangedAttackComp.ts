@@ -5,11 +5,11 @@ interface BehaviorRangedAttackData extends BPComponent {
     priority?: number;
     speedMultiplier?: number;
     attackInterval?: {
-        min: number;
+        min?: number;
         max: number;
     };
-    attackRange: {
-        min: number;
+    attackRange?: {
+        min?: number;
         max: number;
     },
     inRangeMovementMode?: "follow_target" | "hold_position";

@@ -1,14 +1,14 @@
-import { MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la vaca para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Cow para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CowTemplate = createBPEntity({
     id: MinecraftEntityTypes.Cow,
@@ -19,47 +19,37 @@ export const CowTemplate = createBPEntity({
     },
     properties: {
         "minecraft:climate_variant": {
-            clientSync: true,
             type: "enum",
+            values: ["temperate", "warm", "cold"],
             default: "temperate",
-            values: ["temperate", "warm", "cold"]
+            clientSync: true
         },
         "minecraft:sound_variant": {
-            clientSync: true,
             type: "enum",
+            values: ["default", "moody"],
             default: "default",
-            values: ["default", "moody"]
+            clientSync: true
         }
     },
     componentsGroups: {
         "minecraft:cow_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: "wheat",
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
-                seats: [
-                    {
-                        position: [0, 1, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 1, 0]
+                }]
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 6,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 6, speedMultiplier: 1.1 })
         ],
         "minecraft:cow_adult": [
             new BPEntityComponents.SetLeashableTo(),
@@ -67,22 +57,15 @@ export const CowTemplate = createBPEntity({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/cow.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/cow.json" }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
-                seats: [
-                    {
-                        position: [0, 1.15, 0]
-                    }
-                ]
+                seats: [{
+                    position: [0, 1.15, 0]
+                }]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 breedItems: ["wheat"],
@@ -96,12 +79,12 @@ export const CowTemplate = createBPEntity({
                         onInteract: {
                             filters: EntityFilters.allOf(
                                 EntityFilters.isFamily("player", "other"),
-                                EntityFilters.hasEquipment(MinecraftItemTypes.Bucket, "hand", "other")
+                                EntityFilters.hasEquipment("bucket:0", "hand", "other")
                             )
                         },
                         useItem: true,
                         swing: true,
-                        transformToItem: MinecraftItemTypes.Bucket,
+                        transformToItem: "bucket:1",
                         playSounds: ["milk"],
                         interactText: "action.interact.milk"
                     }
@@ -111,9 +94,7 @@ export const CowTemplate = createBPEntity({
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:cow": "minecraft:cow"
-            },
+            offspringPairs: { "minecraft:cow": "minecraft:cow" },
             propertyInheritance: {
                 "minecraft:climate_variant": {}
             }
@@ -123,10 +104,7 @@ export const CowTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["cow", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidWater: true,
@@ -135,15 +113,9 @@ export const CowTemplate = createBPEntity({
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.9,
-            height: 1.3
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.9, height: 1.3 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 10,
-            max: 10
-        }),
+        new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -153,50 +125,32 @@ export const CowTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.25
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 2,
             speedMultiplier: 1.5,
             targetDist: 0,
             trackTarget: true
         }),
-        new BPEntityComponents.SetBehaviorBreed({
-            priority: 3,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 4,
             speedMultiplier: 1.25,
             items: ["wheat"]
         }),
-        new BPEntityComponents.SetBehaviorFollowParent({
-            priority: 5,
-            speedMultiplier: 1.1
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.8
-        }),
+        new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 1.1 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.8 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetLeashable(),
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetPhysics(),
@@ -209,10 +163,7 @@ export const CowTemplate = createBPEntity({
             sequence: [
                 {
                     randomize: [
-                        {
-                            weight: 95,
-                            trigger: "minecraft:spawn_adult"
-                        },
+                        { weight: 95, trigger: "minecraft:spawn_adult" },
                         {
                             weight: 5,
                             add: {
@@ -225,15 +176,11 @@ export const CowTemplate = createBPEntity({
                     firstValid: [
                         {
                             filters: EntityFilters.hasBiomeTag("spawns_warm_variant_farm_animals"),
-                            setProperty: {
-                                "minecraft:climate_variant": "warm"
-                            }
+                            setProperty: { "minecraft:climate_variant": "warm" }
                         },
                         {
                             filters: EntityFilters.hasBiomeTag("spawns_cold_variant_farm_animals"),
-                            setProperty: {
-                                "minecraft:climate_variant": "cold"
-                            }
+                            setProperty: { "minecraft:climate_variant": "cold" }
                         }
                     ]
                 }
@@ -268,17 +215,13 @@ export const CowTemplate = createBPEntity({
             randomize: [
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "default"
-                    }
+                    setProperty: { "minecraft:sound_variant": "default" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "moody"
-                    }
+                    setProperty: { "minecraft:sound_variant": "moody" }
                 }
             ]
         }
-    }
+    },
 });

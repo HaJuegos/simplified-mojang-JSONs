@@ -1,29 +1,26 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Glowing Squid para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Glow Squid para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const GlowSquidTemplate = createBPEntity({
     id: MinecraftEntityTypes.GlowSquid,
     description: {
         spawnCategory: SpawnCategoryEntities.UndergroundWaterCreature,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:squid_adult": [
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetCollisionBox({
-                height: 0.8,
-                width: 0.8
-            })
+            new BPEntityComponents.SetCollisionBox({ height: 0.8, width: 0.8 })
         ],
         "minecraft:squid_baby": [
             new BPEntityComponents.SetIsBaby(),
@@ -31,39 +28,19 @@ export const GlowSquidTemplate = createBPEntity({
                 duration: 1200,
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1,
-                width: 1
-            })
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1, width: 1 })
         ]
     },
     components: [
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.5
-        }),
-        new BPEntityComponents.SetBehaviorSquidDive({
-            priority: 2
-        }),
-        new BPEntityComponents.SetBehaviorSquidFlee({
-            priority: 2
-        }),
-        new BPEntityComponents.SetBehaviorSquidIdle({
-            priority: 2
-        }),
-        new BPEntityComponents.SetBehaviorSquidMoveAwayFromGround({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorSquidOutOfWater({
-            priority: 2
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.5 }),
+        new BPEntityComponents.SetBehaviorSquidDive({ priority: 2 }),
+        new BPEntityComponents.SetBehaviorSquidFlee({ priority: 2 }),
+        new BPEntityComponents.SetBehaviorSquidIdle({ priority: 2 }),
+        new BPEntityComponents.SetBehaviorSquidMoveAwayFromGround({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorSquidOutOfWater({ priority: 2 }),
         new BPEntityComponents.SetBreathable({
             breathesAir: false,
             breathesWater: true,
@@ -71,20 +48,14 @@ export const GlowSquidTemplate = createBPEntity({
             totalSupply: 15
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.8,
-            width: 0.8
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.8, width: 0.8 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.isBaby()} && ${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
+            onDeath: `!${MoLang.isBaby()} && ${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
         }),
-        new BPEntityComponents.SetHealth({
-            max: 10,
-            value: 10
-        }),
+        new BPEntityComponents.SetHealth({ max: 10, value: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -97,22 +68,13 @@ export const GlowSquidTemplate = createBPEntity({
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetLeashable(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/glow_squid.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.2
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/glow_squid.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.2 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            canSink: false
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, canSink: false }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:glow_squid": "minecraft:glow_squid"
-            }
+            offspringPairs: { "minecraft:glow_squid": "minecraft:glow_squid" }
         }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -131,15 +93,12 @@ export const GlowSquidTemplate = createBPEntity({
         "minecraft:entity_spawned": {
             randomize: [
                 {
-                    weight: 95,
                     add: {
                         componentGroups: ["minecraft:squid_adult"]
-                    }
+                    },
+                    weight: 95
                 },
-                {
-                    weight: 5,
-                    trigger: "minecraft:entity_born"
-                }
+                { trigger: "minecraft:entity_born", weight: 5 }
             ]
         },
         "minecraft:ageable_grow_up": {
@@ -150,5 +109,5 @@ export const GlowSquidTemplate = createBPEntity({
                 componentGroups: ["minecraft:squid_adult"]
             }
         }
-    }
+    },
 });

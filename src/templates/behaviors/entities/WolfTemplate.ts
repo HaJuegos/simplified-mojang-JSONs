@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Lobo para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Wolf para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WolfTemplate = createBPEntity({
     id: MinecraftEntityTypes.Wolf,
@@ -19,33 +19,39 @@ export const WolfTemplate = createBPEntity({
     },
     properties: {
         "minecraft:is_armorable": {
-            clientSync: false,
             type: "bool",
+            clientSync: false,
             default: false
         },
         "minecraft:has_increased_max_health": {
-            clientSync: false,
             type: "bool",
+            clientSync: false,
             default: false
         },
         "minecraft:sound_variant": {
-            clientSync: true,
             type: "enum",
+            values: [
+                "default",
+                "big",
+                "cute",
+                "grumpy",
+                "mad",
+                "puglin",
+                "sad"
+            ],
             default: "default",
-            values: ["default", "big", "cute", "grumpy", "mad", "puglin", "sad"]
+            clientSync: true
         },
         "minecraft:was_upgraded_to_1_21_100": {
-            clientSync: false,
             type: "bool",
+            clientSync: false,
             default: false
         }
     },
     componentsGroups: {
         "minecraft:wolf_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
@@ -63,27 +69,17 @@ export const WolfTemplate = createBPEntity({
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1.25
-            })
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 })
         ],
         "minecraft:wolf_adult": [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/wolf.json"
-            }),
-            new BPEntityComponents.SetLeashableTo({
-                unleashOnRemoval: false
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/wolf.json" }),
+            new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false }),
             new BPEntityComponents.SetBreedable({
                 requireTame: true,
                 requireFullHealth: true,
@@ -111,20 +107,15 @@ export const WolfTemplate = createBPEntity({
                 broadcastAnger: true,
                 broadcastRange: 20,
                 broadcastAngerWhenDying: false,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetOnTargetAcquired(),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
-                seats: [
-                    {
-                        position: [0, 0.625, -0.1]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.625, -0.1]
+                }]
             })
         ],
         "minecraft:wolf_wild": [
@@ -142,11 +133,8 @@ export const WolfTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTameable({
                 probability: 0.33,
-                tameItems: ["bone"],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameItems: "bone",
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 4,
@@ -178,36 +166,24 @@ export const WolfTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry",
-                target: "self"
-            }),
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry", target: "self" }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
-                seats: [
-                    {
-                        position: [0, 0.625, -0.1]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.625, -0.1]
+                }]
             })
         ],
         "minecraft:wolf_increased_max_health": [
-            new BPEntityComponents.SetHealth({
-                value: 40,
-                max: 40
-            })
+            new BPEntityComponents.SetHealth({ value: 40, max: 40 })
         ],
         "minecraft:on_tame_collar_color": [
-            new BPEntityComponents.SetColor({
-                value: 14
-            })
+            new BPEntityComponents.SetColor({ value: 14 })
         ],
         "minecraft:wolf_tame": [
             new BPEntityComponents.SetIsTamed(),
-            new BPEntityComponents.SetAttack({
-                damage: 4
-            }),
+            new BPEntityComponents.SetAttack({ damage: 4 }),
             new BPEntityComponents.SetBehaviorTeleportToOwner({
                 priority: 1,
                 filters: EntityFilters.anyOf(
@@ -221,24 +197,14 @@ export const WolfTemplate = createBPEntity({
                     )
                 )
             }),
-            new BPEntityComponents.SetBehaviorOwnerHurtByTarget({
-                priority: 1
-            }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 1
-            }),
-            new BPEntityComponents.SetBehaviorOwnerHurtTarget({
-                priority: 2
-            }),
+            new BPEntityComponents.SetBehaviorOwnerHurtByTarget({ priority: 1 }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 1 }),
+            new BPEntityComponents.SetBehaviorOwnerHurtTarget({ priority: 2 }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 5,
                 mustSee: true,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("skeleton", "other"),
-                        maxDist: 16
-                    }
+                    { filters: EntityFilters.isFamily("skeleton", "other"), maxDist: 16 }
                 ]
             }),
             new BPEntityComponents.SetBehaviorFollowOwner({
@@ -250,9 +216,7 @@ export const WolfTemplate = createBPEntity({
                 ignoreVibration: true
             }),
             new BPEntityComponents.SetSittable(),
-            new BPEntityComponents.SetIsDyeable({
-                interactText: "action.interact.dye"
-            })
+            new BPEntityComponents.SetIsDyeable({ interactText: "action.interact.dye" })
         ],
         "minecraft:wolf_armorable": [
             new BPEntityComponents.SetInteract({
@@ -301,10 +265,7 @@ export const WolfTemplate = createBPEntity({
                             ),
                             target: "self"
                         },
-                        repairEntityItem: {
-                            slot: "slot.armor.body",
-                            amount: 8
-                        },
+                        repairEntityItem: { slot: "slot.armor.body", amount: 8 },
                         useItem: true,
                         swing: true,
                         playSounds: ["armor.repair_wolf"],
@@ -315,101 +276,62 @@ export const WolfTemplate = createBPEntity({
         ],
         "minecraft:wolf_leashable": [
             new BPEntityComponents.SetLeashable({
-                onLeash: {
-                    event: "minecraft:on_leash",
-                    target: "self"
-                },
-                onUnleash: {
-                    event: "minecraft:on_unleash",
-                    target: "self"
-                },
+                onLeash: { event: "minecraft:on_leash", target: "self" },
+                onUnleash: { event: "minecraft:on_unleash", target: "self" },
                 unleashOnRemoval: false
             })
         ],
         "minecraft:wolf_pale": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:wolf_ashen": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:wolf_black": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:wolf_chestnut": [
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
         "minecraft:wolf_rusty": [
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
         "minecraft:wolf_snowy": [
-            new BPEntityComponents.SetVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetVariant({ value: 5 })
         ],
         "minecraft:wolf_spotted": [
-            new BPEntityComponents.SetVariant({
-                value: 6
-            })
+            new BPEntityComponents.SetVariant({ value: 6 })
         ],
         "minecraft:wolf_striped": [
-            new BPEntityComponents.SetVariant({
-                value: 7
-            })
+            new BPEntityComponents.SetVariant({ value: 7 })
         ],
         "minecraft:wolf_woods": [
-            new BPEntityComponents.SetVariant({
-                value: 8
-            })
+            new BPEntityComponents.SetVariant({ value: 8 })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.baby",
-                    condition: `${MoLang.isBaby()}`
-                }
+                { condition: `${MoLang.isBaby()}`, soundID: "ambient.baby" }
             ],
-            minRandomCooldownSound: 6,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 6
         }),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.8
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.8 }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
             combineParentColors: true,
-            offspringPairs: {
-                "minecraft:wolf": "minecraft:wolf"
-            }
+            offspringPairs: { "minecraft:wolf": "minecraft:wolf" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetTypeFamily({
             family: ["wolf", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.6,
-            height: 0.8
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 8,
-            max: 8
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 0.8 }),
+        new BPEntityComponents.SetHealth({ value: 8, max: 8 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -419,9 +341,7 @@ export const WolfTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.3
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.3 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidDamageBlocks: true,
@@ -430,83 +350,27 @@ export const WolfTemplate = createBPEntity({
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetAttack({
-            damage: 3
-        }),
+        new BPEntityComponents.SetAttack({ damage: 3 }),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "porkchop",
-                    healAmount: 6
-                },
-                {
-                    item: "cooked_porkchop",
-                    healAmount: 16
-                },
-                {
-                    item: "fish",
-                    healAmount: 4
-                },
-                {
-                    item: "salmon",
-                    healAmount: 4
-                },
-                {
-                    item: "clownfish",
-                    healAmount: 2
-                },
-                {
-                    item: "pufferfish",
-                    healAmount: 2
-                },
-                {
-                    item: "cooked_fish",
-                    healAmount: 10
-                },
-                {
-                    item: "cooked_salmon",
-                    healAmount: 12
-                },
-                {
-                    item: "beef",
-                    healAmount: 6
-                },
-                {
-                    item: "cooked_beef",
-                    healAmount: 16
-                },
-                {
-                    item: "chicken",
-                    healAmount: 4
-                },
-                {
-                    item: "cooked_chicken",
-                    healAmount: 12
-                },
-                {
-                    item: "muttonRaw",
-                    healAmount: 4
-                },
-                {
-                    item: "muttonCooked",
-                    healAmount: 12
-                },
-                {
-                    item: "rotten_flesh",
-                    healAmount: 8
-                },
-                {
-                    item: "rabbit",
-                    healAmount: 6
-                },
-                {
-                    item: "cooked_rabbit",
-                    healAmount: 10
-                },
-                {
-                    item: "rabbit_stew",
-                    healAmount: 20
-                }
+                { item: "porkchop", healAmount: 6 },
+                { item: "cooked_porkchop", healAmount: 16 },
+                { item: "fish", healAmount: 4 },
+                { item: "salmon", healAmount: 4 },
+                { item: "clownfish", healAmount: 2 },
+                { item: "pufferfish", healAmount: 2 },
+                { item: "cooked_fish", healAmount: 10 },
+                { item: "cooked_salmon", healAmount: 12 },
+                { item: "beef", healAmount: 6 },
+                { item: "cooked_beef", healAmount: 16 },
+                { item: "chicken", healAmount: 4 },
+                { item: "cooked_chicken", healAmount: 12 },
+                { item: "muttonRaw", healAmount: 4 },
+                { item: "muttonCooked", healAmount: 12 },
+                { item: "rotten_flesh", healAmount: 8 },
+                { item: "rabbit", healAmount: 6 },
+                { item: "cooked_rabbit", healAmount: 10 },
+                { item: "rabbit_stew", healAmount: 20 }
             ]
         }),
         new BPEntityComponents.SetEnvironmentSensor({
@@ -539,9 +403,7 @@ export const WolfTemplate = createBPEntity({
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 1,
             speedMultiplier: 1.25,
@@ -564,72 +426,33 @@ export const WolfTemplate = createBPEntity({
             ],
             ignoreMobDamage: true
         }),
-        new BPEntityComponents.SetBehaviorStayWhileSitting({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorLeapAtTarget({
-            priority: 4,
-            yd: 0.4
-        }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorStayWhileSitting({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorLeapAtTarget({ priority: 4, yd: 0.4 }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ priority: 5 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 6,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 8,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorBeg({
             priority: 9,
             lookDistance: 8,
-            lookTime: {
-                min: 20,
-                max: 40
-            },
+            lookTime: { min: 20, max: 40 },
             items: [
-                {
-                    item: "minecraft:bone"
-                },
-                {
-                    item: "minecraft:porkchop"
-                },
-                {
-                    item: "minecraft:cooked_porkchop"
-                },
-                {
-                    item: "minecraft:chicken"
-                },
-                {
-                    item: "minecraft:cooked_chicken"
-                },
-                {
-                    item: "minecraft:beef"
-                },
-                {
-                    item: "minecraft:cooked_beef"
-                },
-                {
-                    item: "minecraft:rotten_flesh"
-                },
-                {
-                    item: "minecraft:muttonraw"
-                },
-                {
-                    item: "minecraft:muttoncooked"
-                },
-                {
-                    item: "minecraft:rabbit"
-                },
-                {
-                    item: "minecraft:cooked_rabbit"
-                }
+                { name: "minecraft:bone" },
+                { name: "minecraft:porkchop" },
+                { name: "minecraft:cooked_porkchop" },
+                { name: "minecraft:chicken" },
+                { name: "minecraft:cooked_chicken" },
+                { name: "minecraft:beef" },
+                { name: "minecraft:cooked_beef" },
+                { name: "minecraft:rotten_flesh" },
+                { name: "minecraft:muttonraw" },
+                { name: "minecraft:muttoncooked" },
+                { name: "minecraft:rabbit" },
+                { name: "minecraft:cooked_rabbit" }
             ]
         }),
         new BPEntityComponents.SetUsesLegacyFriction()
@@ -637,9 +460,7 @@ export const WolfTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             sequence: [
-                {
-                    trigger: "minecraft:spawn_wild_baby_or_adult"
-                },
+                { trigger: "minecraft:spawn_wild_baby_or_adult" },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.hasBiomeTag("taiga"),
@@ -652,7 +473,10 @@ export const WolfTemplate = createBPEntity({
                     }
                 },
                 {
-                    filters: EntityFilters.allOf(EntityFilters.hasBiomeTag("taiga"), EntityFilters.hasBiomeTag("cold")),
+                    filters: EntityFilters.allOf(
+                        EntityFilters.hasBiomeTag("taiga"),
+                        EntityFilters.hasBiomeTag("cold")
+                    ),
                     add: {
                         componentGroups: ["minecraft:wolf_ashen"]
                     }
@@ -721,14 +545,8 @@ export const WolfTemplate = createBPEntity({
         },
         "minecraft:entity_born": {
             sequence: [
-                {
-                    filters: EntityFilters.isTamed(),
-                    trigger: "minecraft:spawn_tame_baby"
-                },
-                {
-                    filters: EntityFilters.isTamed(false),
-                    trigger: "minecraft:spawn_wild_baby"
-                }
+                { filters: EntityFilters.isTamed(), trigger: "minecraft:spawn_tame_baby" },
+                { filters: EntityFilters.isTamed(false), trigger: "minecraft:spawn_wild_baby" }
             ]
         },
         "minecraft:spawn_wild_pale": {
@@ -789,52 +607,54 @@ export const WolfTemplate = createBPEntity({
             sequence: [
                 {
                     randomize: [
-                        {
-                            weight: 9,
-                            trigger: "minecraft:spawn_wild_adult"
-                        },
-                        {
-                            weight: 1,
-                            trigger: "minecraft:spawn_wild_baby"
-                        }
+                        { weight: 9, trigger: "minecraft:spawn_wild_adult" },
+                        { weight: 1, trigger: "minecraft:spawn_wild_baby" }
                     ]
                 }
             ]
         },
         "minecraft:spawn_wild_baby": {
             add: {
-                componentGroups: ["minecraft:wolf_baby", "minecraft:wolf_wild", "minecraft:wolf_leashable"]
+                componentGroups: [
+                    "minecraft:wolf_baby",
+                    "minecraft:wolf_wild",
+                    "minecraft:wolf_leashable"
+                ]
             },
-            setProperty: {
-                "minecraft:was_upgraded_to_1_21_100": true
-            },
+            setProperty: { "minecraft:was_upgraded_to_1_21_100": true },
             trigger: "minecraft:randomize_sound_variant"
         },
         "minecraft:spawn_wild_adult": {
             add: {
-                componentGroups: ["minecraft:wolf_adult", "minecraft:wolf_wild", "minecraft:wolf_leashable"]
+                componentGroups: [
+                    "minecraft:wolf_adult",
+                    "minecraft:wolf_wild",
+                    "minecraft:wolf_leashable"
+                ]
             },
-            setProperty: {
-                "minecraft:was_upgraded_to_1_21_100": true
-            },
+            setProperty: { "minecraft:was_upgraded_to_1_21_100": true },
             trigger: "minecraft:randomize_sound_variant"
         },
         "minecraft:spawn_tame_baby": {
             add: {
-                componentGroups: ["minecraft:wolf_baby", "minecraft:wolf_tame", "minecraft:wolf_leashable"]
+                componentGroups: [
+                    "minecraft:wolf_baby",
+                    "minecraft:wolf_tame",
+                    "minecraft:wolf_leashable"
+                ]
             },
-            setProperty: {
-                "minecraft:was_upgraded_to_1_21_100": true
-            },
+            setProperty: { "minecraft:was_upgraded_to_1_21_100": true },
             trigger: "minecraft:randomize_sound_variant"
         },
         "minecraft:spawn_tame_adult": {
             add: {
-                componentGroups: ["minecraft:wolf_adult", "minecraft:wolf_tame", "minecraft:wolf_leashable"]
+                componentGroups: [
+                    "minecraft:wolf_adult",
+                    "minecraft:wolf_tame",
+                    "minecraft:wolf_leashable"
+                ]
             },
-            setProperty: {
-                "minecraft:was_upgraded_to_1_21_100": true
-            },
+            setProperty: { "minecraft:was_upgraded_to_1_21_100": true },
             trigger: "minecraft:randomize_sound_variant"
         },
         "minecraft:ageable_grow_up": {
@@ -865,9 +685,7 @@ export const WolfTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:wolf_increased_max_health"]
             },
-            setProperty: {
-                "minecraft:has_increased_max_health": true
-            }
+            setProperty: { "minecraft:has_increased_max_health": true }
         },
         "minecraft:become_angry": {
             remove: {
@@ -889,9 +707,7 @@ export const WolfTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:wolf_armorable"]
             },
-            setProperty: {
-                "minecraft:is_armorable": true
-            }
+            setProperty: { "minecraft:is_armorable": true }
         },
         "minecraft:upgrade_to_1_21_100": {
             sequence: [
@@ -902,9 +718,7 @@ export const WolfTemplate = createBPEntity({
                     }
                 },
                 {
-                    setProperty: {
-                        "minecraft:was_upgraded_to_1_21_100": true
-                    }
+                    setProperty: { "minecraft:was_upgraded_to_1_21_100": true }
                 }
             ]
         },
@@ -912,47 +726,33 @@ export const WolfTemplate = createBPEntity({
             randomize: [
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "default"
-                    }
+                    setProperty: { "minecraft:sound_variant": "default" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "big"
-                    }
+                    setProperty: { "minecraft:sound_variant": "big" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "cute"
-                    }
+                    setProperty: { "minecraft:sound_variant": "cute" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "grumpy"
-                    }
+                    setProperty: { "minecraft:sound_variant": "grumpy" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "mad"
-                    }
+                    setProperty: { "minecraft:sound_variant": "mad" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "puglin"
-                    }
+                    setProperty: { "minecraft:sound_variant": "puglin" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "sad"
-                    }
+                    setProperty: { "minecraft:sound_variant": "sad" }
                 }
             ]
         }
-    }
+    },
 });

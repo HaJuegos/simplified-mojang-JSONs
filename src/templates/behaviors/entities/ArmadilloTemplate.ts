@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Armadillo para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 02-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ArmadilloTemplate = createBPEntity({
     id: MinecraftEntityTypes.Armadillo,
@@ -20,40 +20,36 @@ export const ArmadilloTemplate = createBPEntity({
     properties: {
         "minecraft:armadillo_state": {
             type: "enum",
-            default: "unrolled",
-            clientSync: true,
             values: [
                 "unrolled",
                 "rolled_up",
                 "rolled_up_peeking",
                 "rolled_up_relaxing",
                 "rolled_up_unrolling"
-            ]
+            ],
+            default: "unrolled",
+            clientSync: true
         }
     },
     componentsGroups: {
         "minecraft:baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.6
-            }),
+            new BPEntityComponents.SetScale({ value: 0.6 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
-                interactFilters: EntityFilters.enumProperty("minecraft:armadillo_state", "unrolled"),
+                interactFilters: {
+                    test: "enum_property",
+                    domain: "minecraft:armadillo_state",
+                    value: "unrolled"
+                },
                 feedItemsToGrow: "spider_eye",
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             })
         ],
         "minecraft:baby_unrolled": [
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 5,
-                speedMultiplier: 1.25
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 1.25 })
         ],
         "minecraft:adult": [
             new BPEntityComponents.SetExperienceReward({
@@ -62,17 +58,19 @@ export const ArmadilloTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetSpawnEntity({
-                entities: [
-                    {
-                        minWaitTime: 300,
-                        maxWaitTime: 600,
-                        spawnSound: "mob.armadillo.scute_drop",
-                        spawnItem: "armadillo_scute"
-                    }
-                ]
+                entities: {
+                    minWaitTime: 300,
+                    maxWaitTime: 600,
+                    spawnSound: "mob.armadillo.scute_drop",
+                    spawnItem: "armadillo_scute"
+                }
             }),
             new BPEntityComponents.SetBreedable({
-                loveFilters: EntityFilters.enumProperty("minecraft:armadillo_state", "unrolled"),
+                loveFilters: {
+                    test: "enum_property",
+                    domain: "minecraft:armadillo_state",
+                    value: "unrolled"
+                },
                 requireTame: false,
                 breedsWith: {
                     "minecraft:armadillo": {}
@@ -92,23 +90,16 @@ export const ArmadilloTemplate = createBPEntity({
                         interactText: "action.interact.brush",
                         hurtItem: 16,
                         swing: true,
-                        spawnItems: {
-                            table: "loot_tables/entities/armadillo_brush.json"
-                        }
+                        spawnItems: { table: "loot_tables/entities/armadillo_brush.json" }
                     }
                 ]
             })
         ],
         "minecraft:adult_unrolled": [
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 1 })
         ],
         "minecraft:unrolled": [
-            new BPEntityComponents.SetMovement({
-                value: 0.14
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.14 }),
             new BPEntityComponents.SetAmbientSoundInterval(),
             new BPEntityComponents.SetDamageSensor({
                 triggers: [
@@ -129,23 +120,16 @@ export const ArmadilloTemplate = createBPEntity({
                 canTemptVertically: true,
                 items: ["spider_eye"]
             }),
-            new BPEntityComponents.SetBehaviorRandomStroll({
-                priority: 6,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
             new BPEntityComponents.SetBehaviorLookAtPlayer({
                 priority: 7,
                 lookDistance: 6,
                 probability: 0.02
             }),
-            new BPEntityComponents.SetBehaviorRandomLookAround({
-                priority: 8
-            })
+            new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 })
         ],
         "minecraft:rolled_up": [
-            new BPEntityComponents.SetMovement({
-                value: 0
-            }),
+            new BPEntityComponents.SetMovement({ value: 0 }),
             new BPEntityComponents.SetBodyRotationBlocked(),
             new BPEntityComponents.SetDamageSensor({
                 triggers: [
@@ -160,10 +144,7 @@ export const ArmadilloTemplate = createBPEntity({
                         damageMultiplier: 0.5,
                         damageModifier: -1
                     },
-                    {
-                        damageMultiplier: 0.5,
-                        damageModifier: -1
-                    }
+                    { damageMultiplier: 0.5, damageModifier: -1 }
                 ]
             }),
             new BPEntityComponents.SetEnvironmentSensor({
@@ -184,51 +165,29 @@ export const ArmadilloTemplate = createBPEntity({
         "minecraft:rolled_up_with_threats": [
             new BPEntityComponents.SetBehaviorTimerFlagOne({
                 priority: 0,
-                cooldownRange: {
-                    min: 2.5,
-                    max: 2.5
-                },
-                durationRange: {
-                    min: 5,
-                    max: 20
-                },
-                onStart: {
-                    event: "minecraft:stop_peeking"
-                },
-                onEnd: {
-                    event: "minecraft:start_peeking"
-                }
+                cooldownRange: { min: 2.5, max: 2.5 },
+                durationRange: { min: 5, max: 20 },
+                onStart: { event: "minecraft:stop_peeking" },
+                onEnd: { event: "minecraft:start_peeking" }
             })
         ],
         "minecraft:rolled_up_without_threats": [
             new BPEntityComponents.SetTimer({
                 looping: true,
                 time: 4,
-                timeDownEvent: {
-                    event: "minecraft:unroll"
-                }
+                timeDownEvent: { event: "minecraft:unroll" }
             }),
             new BPEntityComponents.SetBehaviorTimerFlagOne({
                 priority: 0,
-                cooldownRange: {
-                    min: 2.5,
-                    max: 2.5
-                },
-                durationRange: {
-                    min: 1.5,
-                    max: 1.5
-                },
-                onStart: {
-                    event: "minecraft:start_unrolling"
-                }
+                cooldownRange: { min: 2.5, max: 2.5 },
+                durationRange: { min: 1.5, max: 1.5 },
+                onStart: { event: "minecraft:start_unrolling" }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:armadillo": "minecraft:armadillo"
-            }
+            offspringPairs: { "minecraft:armadillo": "minecraft:armadillo" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetTypeFamily({
@@ -253,17 +212,9 @@ export const ArmadilloTemplate = createBPEntity({
         new BPEntityComponents.SetLeashable(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.7,
-            height: 0.65
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 12
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.7, height: 0.65 }),
+        new BPEntityComponents.SetHealth({ value: 12 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -312,9 +263,7 @@ export const ArmadilloTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorPanic({
             priority: 1,
             ignoreMobDamage: true,
@@ -324,27 +273,31 @@ export const ArmadilloTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 95,
-                    trigger: "minecraft:spawn_adult"
-                },
-                {
-                    weight: 5,
-                    trigger: "minecraft:spawn_baby"
-                }
+                { weight: 95, trigger: "minecraft:spawn_adult" },
+                { weight: 5, trigger: "minecraft:spawn_baby" }
             ]
         },
-        "minecraft:entity_born": {
-            trigger: "minecraft:spawn_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:spawn_baby" },
         "minecraft:spawn_adult": {
             add: {
-                componentGroups: ["minecraft:adult", "minecraft:adult_unrolled", "minecraft:unrolled"]
+                componentGroups: [
+                    "minecraft:adult",
+                    "minecraft:adult_unrolled",
+                    "minecraft:unrolled",
+                    // @ts-ignore
+                    "minecraft:scanning"
+                ]
             }
         },
         "minecraft:spawn_baby": {
             add: {
-                componentGroups: ["minecraft:baby", "minecraft:baby_unrolled", "minecraft:unrolled"]
+                componentGroups: [
+                    "minecraft:baby",
+                    "minecraft:baby_unrolled",
+                    "minecraft:unrolled",
+                    // @ts-ignore
+                    "minecraft:scanning"
+                ]
             }
         },
         "minecraft:ageable_grow_up": {
@@ -385,9 +338,7 @@ export const ArmadilloTemplate = createBPEntity({
                     add: {
                         componentGroups: ["minecraft:rolled_up_without_threats"]
                     },
-                    setProperty: {
-                        "minecraft:armadillo_state": "rolled_up_relaxing"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "rolled_up_relaxing" }
                 }
             ]
         },
@@ -416,9 +367,7 @@ export const ArmadilloTemplate = createBPEntity({
                     add: {
                         componentGroups: ["minecraft:rolled_up_with_threats"]
                     },
-                    setProperty: {
-                        "minecraft:armadillo_state": "rolled_up"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "rolled_up" }
                 }
             ]
         },
@@ -439,12 +388,8 @@ export const ArmadilloTemplate = createBPEntity({
                     add: {
                         componentGroups: ["minecraft:unrolled"]
                     },
-                    setProperty: {
-                        "minecraft:armadillo_state": "unrolled"
-                    },
-                    emitVibration: {
-                        vibration: "entity_act"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "unrolled" },
+                    emitVibration: { vibration: "entity_act" }
                 },
                 {
                     filters: EntityFilters.allOf(
@@ -473,12 +418,7 @@ export const ArmadilloTemplate = createBPEntity({
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.enumProperty("minecraft:armadillo_state", "rolled_up", "self", "not"),
-                        EntityFilters.enumProperty(
-                            "minecraft:armadillo_state",
-                            "rolled_up_peeking",
-                            "self",
-                            "not"
-                        ),
+                        EntityFilters.enumProperty("minecraft:armadillo_state", "rolled_up_peeking", "self", "not"),
                         EntityFilters.actorHealth(0, "self", ">")
                     ),
                     remove: {
@@ -492,18 +432,14 @@ export const ArmadilloTemplate = createBPEntity({
                     add: {
                         componentGroups: ["minecraft:rolled_up", "minecraft:rolled_up_with_threats"]
                     },
-                    setProperty: {
-                        "minecraft:armadillo_state": "rolled_up"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "rolled_up" }
                 },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.enumProperty("minecraft:armadillo_state", "unrolled"),
                         EntityFilters.actorHealth(0, "self", ">")
                     ),
-                    emitVibration: {
-                        vibration: "entity_act"
-                    }
+                    emitVibration: { vibration: "entity_act" }
                 }
             ]
         },
@@ -511,9 +447,7 @@ export const ArmadilloTemplate = createBPEntity({
             sequence: [
                 {
                     filters: EntityFilters.enumProperty("minecraft:armadillo_state", "rolled_up"),
-                    setProperty: {
-                        "minecraft:armadillo_state": "rolled_up_peeking"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "rolled_up_peeking" }
                 }
             ]
         },
@@ -521,9 +455,7 @@ export const ArmadilloTemplate = createBPEntity({
             sequence: [
                 {
                     filters: EntityFilters.enumProperty("minecraft:armadillo_state", "rolled_up_peeking"),
-                    setProperty: {
-                        "minecraft:armadillo_state": "rolled_up"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "rolled_up" }
                 }
             ]
         },
@@ -531,11 +463,9 @@ export const ArmadilloTemplate = createBPEntity({
             sequence: [
                 {
                     filters: EntityFilters.enumProperty("minecraft:armadillo_state", "rolled_up_relaxing"),
-                    setProperty: {
-                        "minecraft:armadillo_state": "rolled_up_unrolling"
-                    }
+                    setProperty: { "minecraft:armadillo_state": "rolled_up_unrolling" }
                 }
             ]
         }
-    }
+    },
 });

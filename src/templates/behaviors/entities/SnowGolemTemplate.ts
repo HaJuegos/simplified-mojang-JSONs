@@ -1,85 +1,49 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del SnowGolem para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Snow Golem para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SnowGolemTemplate = createBPEntity({
     id: MinecraftEntityTypes.SnowGolem,
-    description: {
-        isSummonable: true,
-        isSpawneable: true
-    },
+    description: { isSpawneable: true, isSummonable: true },
     componentsGroups: {
         "minecraft:snowman_sheared": [
             new BPEntityComponents.SetIsSheared()
         ]
     },
     components: [
-        new BPEntityComponents.SetAttack({
-            damage: 2
-        }),
+        new BPEntityComponents.SetAttack({ damage: 2 }),
         new BPEntityComponents.SetBalloonable(),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 3
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 3 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("monster", "other"),
-                    maxDist: 6
-                }
+                { filters: EntityFilters.isFamily("monster", "other"), maxDist: 6 }
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 4
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 2,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 4 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 2, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorRangedAttack({
-            attackInterval: {
-                min: 1,
-                max: 1
-            },
-            attackRange: {
-                min: 0,
-                max: 10
-            },
+            attackInterval: { min: 1, max: 1 },
+            attackRange: { min: 0, max: 10 },
             priority: 1,
             speedMultiplier: 1.25
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.8,
-            width: 0.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.8, width: 0.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
-            ]
+            triggers: { cause: "fall", dealsDamage: "no" }
         }),
         new BPEntityComponents.SetFreezingImmune(),
-        new BPEntityComponents.SetHealth({
-            max: 4,
-            value: 4
-        }),
+        new BPEntityComponents.SetHealth({ max: 4, value: 4 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -108,9 +72,7 @@ export const SnowGolemTemplate = createBPEntity({
                     playSounds: ["shear"],
                     cooldown: 2.5,
                     hurtItem: 1,
-                    spawnItems: {
-                        table: "loot_tables/entities/snow_golem_shear.json"
-                    },
+                    spawnItems: { table: "loot_tables/entities/snow_golem_shear.json" },
                     onInteract: {
                         event: "minecraft:on_sheared",
                         filters: EntityFilters.allOf(
@@ -129,37 +91,28 @@ export const SnowGolemTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLeashable({
-            unleashOnRemoval: false
+        new BPEntityComponents.SetLeashable({ unleashOnRemoval: false }),
+        new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/snowman.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetLeashableTo({
-            unleashOnRemoval: false
-        }),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/snowman.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.2
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.2 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            avoidWater: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ avoidWater: true }),
         new BPEntityComponents.SetPersistent(),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
-        new BPEntityComponents.SetShooter({
-            projectiles: [
-                {
-                    def: MinecraftEntityTypes.Snowball
-                }
-            ]
-        }),
+        new BPEntityComponents.SetShooter({ def: "minecraft:snowball" }),
         new BPEntityComponents.SetTrail({
             blockType: "minecraft:snow_layer",
-            spawnFilter: EntityFilters.isTemperatureValue(0.81, "self", "<")
+            placementFilter: {
+                operator: "<",
+                test: "is_temperature_value",
+                value: 0.81
+            }
         }),
         new BPEntityComponents.SetTypeFamily({
             family: ["snowgolem", "mob"]
@@ -171,5 +124,5 @@ export const SnowGolemTemplate = createBPEntity({
                 componentGroups: ["minecraft:snowman_sheared"]
             }
         }
-    }
+    },
 });

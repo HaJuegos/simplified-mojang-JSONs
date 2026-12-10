@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Llama de un Wandering Trader para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Trader Llama para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const TraderLlamaTemplate = createBPEntity({
     id: MinecraftEntityTypes.TraderLlama,
@@ -20,46 +20,27 @@ export const TraderLlamaTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:llama_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
-                    {
-                        item: "wheat",
-                        growth: 0.1
-                    },
-                    {
-                        item: "hay_block",
-                        growth: 0.9
-                    }
+                    { item: "wheat", growth: 0.1 },
+                    { item: "hay_block", growth: 0.9 }
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 5,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 1 })
         ],
         "minecraft:llama_adult": [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/llama.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/llama.json" }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 4,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 4, speedMultiplier: 1 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: true,
                 breedsWith: {
@@ -86,49 +67,23 @@ export const TraderLlamaTemplate = createBPEntity({
                 feedText: "action.interact.feed",
                 rideText: "action.interact.mount",
                 feedItems: [
-                    {
-                        item: "wheat",
-                        temperMod: 3
-                    },
-                    {
-                        item: "hay_block",
-                        temperMod: 6
-                    }
+                    { item: "wheat", temperMod: 3 },
+                    { item: "hay_block", temperMod: 6 }
                 ],
                 autoRejectItems: [
-                    {
-                        item: "horsearmorleather"
-                    },
-                    {
-                        item: "horsearmoriron"
-                    },
-                    {
-                        item: "horsearmorgold"
-                    },
-                    {
-                        item: "horsearmordiamond"
-                    },
-                    {
-                        item: "minecraft:copper_horse_armor"
-                    },
-                    {
-                        item: "minecraft:netherite_horse_armor"
-                    },
-                    {
-                        item: "saddle"
-                    }
+                    { item: "horsearmorleather" },
+                    { item: "horsearmoriron" },
+                    { item: "horsearmorgold" },
+                    { item: "horsearmordiamond" },
+                    { item: "minecraft:copper_horse_armor" },
+                    { item: "minecraft:netherite_horse_armor" },
+                    { item: "saddle" }
                 ],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             })
         ],
         "minecraft:llama_wandering_trader": [
-            new BPEntityComponents.SetOnFriendlyAnger({
-                event: "minecraft:defend_wandering_trader",
-                target: "self"
-            }),
+            new BPEntityComponents.SetOnFriendlyAnger({ event: "minecraft:defend_wandering_trader", target: "self" }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
                     {
@@ -152,54 +107,31 @@ export const TraderLlamaTemplate = createBPEntity({
             new BPEntityComponents.SetPersistent()
         ],
         "minecraft:strength_1": [
-            new BPEntityComponents.SetStrength({
-                value: 1,
-                max: 5
-            })
+            new BPEntityComponents.SetStrength({ value: 1, max: 5 })
         ],
         "minecraft:strength_2": [
-            new BPEntityComponents.SetStrength({
-                value: 2,
-                max: 5
-            })
+            new BPEntityComponents.SetStrength({ value: 2, max: 5 })
         ],
         "minecraft:strength_3": [
-            new BPEntityComponents.SetStrength({
-                value: 3,
-                max: 5
-            })
+            new BPEntityComponents.SetStrength({ value: 3, max: 5 })
         ],
         "minecraft:strength_4": [
-            new BPEntityComponents.SetStrength({
-                value: 4,
-                max: 5
-            })
+            new BPEntityComponents.SetStrength({ value: 4, max: 5 })
         ],
         "minecraft:strength_5": [
-            new BPEntityComponents.SetStrength({
-                value: 5,
-                max: 5
-            })
+            new BPEntityComponents.SetStrength({ value: 5, max: 5 })
         ],
         "minecraft:llama_creamy": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:llama_white": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:llama_brown": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:llama_gray": [
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
         "minecraft:llama_tamed": [
             new BPEntityComponents.SetIsTamed(),
@@ -255,17 +187,11 @@ export const TraderLlamaTemplate = createBPEntity({
             new BPEntityComponents.SetAngry({
                 duration: 4,
                 broadcastAnger: false,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorRangedAttack({
                 priority: 2,
-                attackRange: {
-                    min: 0,
-                    max: 64
-                },
+                attackRange: { max: 64 },
                 chargeShootTrigger: 2,
                 chargeChargedTrigger: 1
             })
@@ -274,17 +200,11 @@ export const TraderLlamaTemplate = createBPEntity({
             new BPEntityComponents.SetAngry({
                 duration: -1,
                 broadcastAnger: false,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorRangedAttack({
                 priority: 2,
-                attackRange: {
-                    min: 0,
-                    max: 64
-                },
+                attackRange: { max: 64 },
                 chargeShootTrigger: 2,
                 chargeChargedTrigger: 1
             })
@@ -292,29 +212,18 @@ export const TraderLlamaTemplate = createBPEntity({
         "minecraft:llama_defend_trader": [
             new BPEntityComponents.SetAngry({
                 duration: 10,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorRangedAttack({
                 priority: 2,
-                attackRange: {
-                    min: 0,
-                    max: 64
-                },
+                attackRange: { max: 64 },
                 chargeShootTrigger: 2,
                 chargeChargedTrigger: 1
             })
         ],
         "minecraft:in_caravan": [
             new BPEntityComponents.SetDamageSensor({
-                triggers: [
-                    {
-                        cause: "all",
-                        dealsDamage: "yes"
-                    }
-                ]
+                triggers: { cause: "all", dealsDamage: "yes" }
             })
         ],
         "minecraft:llama_unleashed": [
@@ -322,9 +231,7 @@ export const TraderLlamaTemplate = createBPEntity({
                 priority: 3,
                 speedMultiplier: 2.1,
                 entityCount: 10,
-                entityTypes: {
-                    filters: EntityFilters.isFamily("llama", "other")
-                }
+                entityTypes: { filters: EntityFilters.isFamily("llama", "other") }
             })
         ]
     },
@@ -337,13 +244,8 @@ export const TraderLlamaTemplate = createBPEntity({
             }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({
-            priority: 1,
-            speedMultiplier: 1.2
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({ priority: 1, speedMultiplier: 1.2 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 1,
             speedMultiplier: 1.25,
@@ -353,16 +255,11 @@ export const TraderLlamaTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorHurtByTarget({
             priority: 1,
             hurtOwner: true,
-            entityTypes: {
-                filters: EntityFilters.isFamily("trader_llama", "other", "!=")
-            }
+            entityTypes: { filters: EntityFilters.isFamily("trader_llama", "other", "!=") }
         }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             priority: 2,
-            attackInterval: {
-                min: 0,
-                max: 16
-            },
+            attackInterval: { min: 0, max: 16 },
             entityTypes: [
                 {
                     filters: EntityFilters.allOf(
@@ -375,44 +272,28 @@ export const TraderLlamaTemplate = createBPEntity({
             mustSee: false,
             mustReach: true
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 4,
-            speedMultiplier: 1.2
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 4, speedMultiplier: 1.2 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 6,
             speedMultiplier: 1.2,
             items: ["hay_block"]
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 0.7
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 0.7 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 8,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetTypeFamily({
             family: ["trader_llama", "llama", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetMarkVariant({
-            value: 1
-        }),
+        new BPEntityComponents.SetMarkVariant({ value: 1 }),
         new BPEntityComponents.SetHealth({
-            value: {
-                rangeMin: 15,
-                rangeMax: 30
-            }
+            value: { rangeMin: 15, rangeMax: 30 }
         }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
@@ -423,67 +304,39 @@ export const TraderLlamaTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            avoidDamageBlocks: true
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, avoidDamageBlocks: true }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetFollowRange({
-            value: 40,
-            max: 40
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 40, max: 40 }),
         new BPEntityComponents.SetLeashable({
-            onLeash: {
-                event: "minecraft:on_leash",
-                target: "self"
-            },
-            onUnleash: {
-                event: "minecraft:on_unleash",
-                target: "self"
-            }
+            onLeash: { event: "minecraft:on_leash", target: "self" },
+            onUnleash: { event: "minecraft:on_unleash", target: "self" }
         }),
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "wheat",
-                    healAmount: 2
-                },
-                {
-                    item: "hay_block",
-                    healAmount: 10
-                }
+                { item: "wheat", healAmount: 2 },
+                { item: "hay_block", healAmount: 10 }
             ]
         }),
-        new BPEntityComponents.SetShooter({
-            projectiles: [
-                {
-                    def: "minecraft:llama_spit"
-                }
-            ]
-        }),
+        new BPEntityComponents.SetShooter({ def: "minecraft:llama_spit" }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "all",
-                    dealsDamage: "yes",
-                    onDamage: {
-                        filters: EntityFilters.allOf(
-                            EntityFilters.isFamily("trader_llama", "other", "!="),
-                            EntityFilters.inCaravan(false)
-                        ),
-                        event: "minecraft:become_angry"
-                    }
+            triggers: {
+                cause: "all",
+                dealsDamage: "yes",
+                onDamage: {
+                    filters: EntityFilters.allOf(
+                        EntityFilters.isFamily("trader_llama", "other", "!="),
+                        EntityFilters.inCaravan(false)
+                    ),
+                    event: "minecraft:become_angry"
                 }
-            ]
+            }
         }),
         new BPEntityComponents.SetOnTargetAcquired({
             filters: EntityFilters.allOf(
@@ -515,24 +368,15 @@ export const TraderLlamaTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetPushableByBlock(),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.9,
-            height: 1.87
-        })
+        new BPEntityComponents.SetCollisionBox({ width: 0.9, height: 1.87 })
     ],
     events: {
         "minecraft:entity_spawned": {
             sequence: [
                 {
                     randomize: [
-                        {
-                            weight: 90,
-                            trigger: "minecraft:spawn_adult"
-                        },
-                        {
-                            weight: 10,
-                            trigger: "minecraft:spawn_baby"
-                        }
+                        { weight: 90, trigger: "minecraft:spawn_adult" },
+                        { weight: 10, trigger: "minecraft:spawn_baby" }
                     ]
                 }
             ]
@@ -553,9 +397,7 @@ export const TraderLlamaTemplate = createBPEntity({
                         ]
                     }
                 },
-                {
-                    trigger: "minecraft:add_attributes"
-                }
+                { trigger: "minecraft:add_attributes" }
             ]
         },
         "minecraft:ageable_grow_up": {
@@ -705,9 +547,13 @@ export const TraderLlamaTemplate = createBPEntity({
         },
         "minecraft:spawn_adult": {
             add: {
-                componentGroups: ["minecraft:llama_adult", "minecraft:llama_wild", "minecraft:llama_unleashed"]
+                componentGroups: [
+                    "minecraft:llama_adult",
+                    "minecraft:llama_wild",
+                    "minecraft:llama_unleashed"
+                ]
             },
             trigger: "minecraft:add_attributes"
         }
-    }
+    },
 });

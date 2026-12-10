@@ -6,7 +6,7 @@ import { EntityFilter, EntityFilterTrigger, TargetItemsTypes } from "../../../ty
 interface TameableData extends BPComponent {
     probability?: number;
     tameEvent?: EntityFilterTrigger;
-    tameItems?: (string | MinecraftItemTypes | TameItemTypes)[];
+    tameItems?: string | MinecraftItemTypes | TameItemTypes | (string | MinecraftItemTypes | TameItemTypes)[];
 }
 
 interface TameItemTypes {

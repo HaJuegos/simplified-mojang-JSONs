@@ -1,27 +1,25 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Ahogado para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Drowned para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DrownedTemplate = createBPEntity({
     id: MinecraftEntityTypes.Drowned,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:drowned_rider": [
-            new BPEntityComponents.SetEquipment({
-                table: "loot_tables/entities/drowned_rider_equipment.json"
-            }),
+            new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/drowned_rider_equipment.json" }),
             new BPEntityComponents.SetNavigationGeneric({
                 avoidSun: false,
                 canBreakDoors: false,
@@ -49,42 +47,40 @@ export const DrownedTemplate = createBPEntity({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 12 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetMovement({
-                value: 0.35
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.96,
-                width: 0.98
-            }),
+            new BPEntityComponents.SetMovement({ value: 0.35 }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.96, width: 0.98 }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["drowned", "baby_undead", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "drowned",
+                    "baby_undead",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetUnderwaterMovement({
-                value: 0.08
-            })
+            new BPEntityComponents.SetUnderwaterMovement({ value: 0.08 })
         ],
         "minecraft:adult_drowned": [
             new BPEntityComponents.SetExperienceReward({
                 onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
             }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["drowned", "zombie", "undead", "monster", "mob"]
+                family: [
+                    "drowned",
+                    "zombie",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.9,
-                width: 0.6
-            })
+            new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 })
         ],
         "minecraft:melee_equipment": [
             new BPEntityComponents.SetEquipment({
                 slotDropChance: [
-                    {
-                        dropChance: 1,
-                        slot: "slot.weapon.offhand"
-                    }
+                    { dropChance: 1, slot: "slot.weapon.offhand" }
                 ],
                 table: "loot_tables/entities/drowned_equipment.json"
             })
@@ -108,9 +104,7 @@ export const DrownedTemplate = createBPEntity({
             })
         ],
         "minecraft:melee_mode": [
-            new BPEntityComponents.SetAttack({
-                damage: 3
-            }),
+            new BPEntityComponents.SetAttack({ damage: 3 }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 canSpreadOnFire: true,
                 requireCompletePath: true,
@@ -120,49 +114,27 @@ export const DrownedTemplate = createBPEntity({
         "minecraft:mode_switcher": [
             new BPEntityComponents.SetTargetNearbySensor({
                 insideRange: 3,
-                onInsideRange: {
-                    event: "minecraft:switch_to_melee",
-                    target: "self"
-                },
-                onOutsideRange: {
-                    event: "minecraft:switch_to_ranged",
-                    target: "self"
-                },
+                onInsideRange: { event: "minecraft:switch_to_melee", target: "self" },
+                onOutsideRange: { event: "minecraft:switch_to_ranged", target: "self" },
                 outsideRange: 5
             })
         ],
         "minecraft:ranged_equipment": [
             new BPEntityComponents.SetEquipment({
                 slotDropChance: [
-                    {
-                        dropChance: 1,
-                        slot: "slot.weapon.offhand"
-                    }
+                    { dropChance: 1, slot: "slot.weapon.offhand" }
                 ],
                 table: "loot_tables/entities/drowned_ranged_equipment.json"
             })
         ],
         "minecraft:ranged_mode": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 1,
-                    max: 3
-                },
-                attackRange: {
-                    min: 0,
-                    max: 10
-                },
+                attackInterval: { min: 1, max: 3 },
+                attackRange: { min: 0, max: 10 },
                 priority: 3,
                 swing: true
             }),
-            new BPEntityComponents.SetShooter({
-                sound: "item.trident.throw",
-                projectiles: [
-                    {
-                        def: "minecraft:thrown_trident"
-                    }
-                ]
-            })
+            new BPEntityComponents.SetShooter({ def: "minecraft:thrown_trident", sound: "item.trident.throw" })
         ],
         "minecraft:wander_mode": [
             new BPEntityComponents.SetNavigationGeneric({
@@ -173,33 +145,70 @@ export const DrownedTemplate = createBPEntity({
                 canSwim: false,
                 canWalk: true
             })
+        ],
+        "minecraft:look_to_start_transformations": [
+            new BPEntityComponents.SetEnvironmentSensor({
+                triggers: [
+                    {
+                        event: "minecraft:start_transforming_into_zombie",
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inBlock("minecraft:powder_snow"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor", "self", "not")
+                        )
+                    }
+                ]
+            })
+        ],
+        "minecraft:start_zombie_transformation": [
+            new BPEntityComponents.SetEnvironmentSensor({
+                triggers: [
+                    {
+                        event: "minecraft:stop_transforming",
+                        filters: EntityFilters.anyOf(
+                            EntityFilters.inBlock("minecraft:powder_snow", "self", "not"),
+                            EntityFilters.hasEquipmentTag("minecraft:leather_tier", "armor")
+                        )
+                    }
+                ]
+            }),
+            new BPEntityComponents.SetTimer({
+                looping: false,
+                time: { min: 7, max: 7 },
+                timeDownEvent: { event: "minecraft:convert_to_zombie" }
+            })
+        ],
+        "minecraft:convert_to_zombie": [
+            new BPEntityComponents.SetIsShaking(),
+            new BPEntityComponents.SetTransformation({
+                delay: { value: 15 },
+                preserveEquipment: true,
+                into: "minecraft:zombie<minecraft:as_adult>",
+                transformationSound: ["convert_to_zombie"]
+            })
+        ],
+        "minecraft:convert_to_baby_zombie": [
+            new BPEntityComponents.SetIsShaking(),
+            new BPEntityComponents.SetTransformation({
+                delay: { value: 15 },
+                preserveEquipment: true,
+                into: "minecraft:zombie<minecraft:as_baby>",
+                transformationSound: ["convert_to_zombie"]
+            })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.in.water",
-                    condition: `${MoLang.headIsInWater()}`
-                }
+                { condition: `${MoLang.headIsInWater()}`, soundID: "ambient.in.water" }
             ],
-            minRandomCooldownSound: 8,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 8
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorFleeSun({
-            priority: 2,
-            speedMultiplier: 1
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorFleeSun({ priority: 2, speedMultiplier: 1 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 8 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             reselectTargets: true,
             mustSee: true,
@@ -215,7 +224,10 @@ export const DrownedTemplate = createBPEntity({
                             EntityFilters.isFamily("irongolem", "other"),
                             EntityFilters.isFamily("axolotl", "other")
                         ),
-                        EntityFilters.anyOf(EntityFilters.inWater(true, "other"), EntityFilters.isDaytime(false))
+                        EntityFilters.anyOf(
+                            EntityFilters.inWater(true, "other"),
+                            EntityFilters.isDaytime(false)
+                        )
                     ),
                     maxDist: 20
                 },
@@ -225,7 +237,10 @@ export const DrownedTemplate = createBPEntity({
                             EntityFilters.isFamily("villager", "other"),
                             EntityFilters.isFamily("wandering_trader", "other")
                         ),
-                        EntityFilters.anyOf(EntityFilters.inWater(true, "other"), EntityFilters.isDaytime(false))
+                        EntityFilters.anyOf(
+                            EntityFilters.inWater(true, "other"),
+                            EntityFilters.isDaytime(false)
+                        )
                     ),
                     maxDist: 20,
                     mustSee: false
@@ -243,12 +258,8 @@ export const DrownedTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorPickupItems({
             canPickupAnyItem: true,
             excludedItems: [
-                {
-                    name: "minecraft:glow_ink_sac"
-                },
-                {
-                    tags: `${MoLang.allTags('minecraft:is_spear')}`
-                }
+                { name: "minecraft:glow_ink_sac" },
+                { tags: "q.all_tags('minecraft:is_spear')" }
             ],
             pickupBasedOnChance: true,
             goalRadius: 2,
@@ -256,13 +267,8 @@ export const DrownedTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorStompTurtleEgg({
             goalRadius: 1.14,
             priority: 4,
@@ -279,25 +285,20 @@ export const DrownedTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetHealth({
-            max: 20,
-            value: 20
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 20, value: 20 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -309,12 +310,11 @@ export const DrownedTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/drowned.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/drowned.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.23
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.23 }),
         new BPEntityComponents.SetMovementGeneric(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
@@ -327,18 +327,10 @@ export const DrownedTemplate = createBPEntity({
             usingDoorAnnotation: true
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:drowned": "minecraft:drowned"
-            }
+            offspringPairs: { "minecraft:drowned": "minecraft:drowned" }
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "minecraft:has_target",
-            target: "self"
-        }),
-        new BPEntityComponents.SetOnTargetEscape({
-            event: "minecraft:lost_target",
-            target: "self"
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:has_target", target: "self" }),
+        new BPEntityComponents.SetOnTargetEscape({ event: "minecraft:lost_target", target: "self" }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -595,9 +587,7 @@ export const DrownedTemplate = createBPEntity({
             singularPickup: true
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.06
-        }),
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.06 }),
         new BPEntityComponents.SetApplyKnockbackRules({
             presets: [
                 {
@@ -610,12 +600,15 @@ export const DrownedTemplate = createBPEntity({
         })
     ],
     events: {
-        "minecraft:entity_born": {
-            trigger: "minecraft:as_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:as_baby" },
         "minecraft:as_rider": {
             add: {
-                componentGroups: ["minecraft:adult_drowned", "minecraft:ranged_mode", "minecraft:drowned_rider"]
+                componentGroups: [
+                    "minecraft:adult_drowned",
+                    "minecraft:ranged_mode",
+                    "minecraft:drowned_rider",
+                    "minecraft:look_to_start_transformations"
+                ]
             },
             remove: {
                 componentGroups: [
@@ -634,7 +627,8 @@ export const DrownedTemplate = createBPEntity({
                     "minecraft:melee_equipment",
                     "minecraft:melee_mode",
                     "minecraft:adult_drowned",
-                    "minecraft:wander_mode"
+                    "minecraft:wander_mode",
+                    "minecraft:look_to_start_transformations"
                 ]
             }
         },
@@ -645,7 +639,8 @@ export const DrownedTemplate = createBPEntity({
                     "minecraft:melee_mode",
                     "minecraft:baby_drowned",
                     "minecraft:drowned_jockey",
-                    "minecraft:wander_mode"
+                    "minecraft:wander_mode",
+                    "minecraft:look_to_start_transformations"
                 ]
             }
         },
@@ -655,7 +650,8 @@ export const DrownedTemplate = createBPEntity({
                     "minecraft:melee_equipment",
                     "minecraft:melee_mode",
                     "minecraft:baby_drowned",
-                    "minecraft:wander_mode"
+                    "minecraft:wander_mode",
+                    "minecraft:look_to_start_transformations"
                 ]
             }
         },
@@ -666,7 +662,8 @@ export const DrownedTemplate = createBPEntity({
                     "minecraft:ranged_equipment",
                     "minecraft:ranged_mode",
                     "minecraft:adult_drowned",
-                    "minecraft:wander_mode"
+                    "minecraft:wander_mode",
+                    "minecraft:look_to_start_transformations"
                 ]
             }
         },
@@ -678,7 +675,8 @@ export const DrownedTemplate = createBPEntity({
                     "minecraft:ranged_mode",
                     "minecraft:baby_drowned",
                     "minecraft:drowned_jockey",
-                    "minecraft:wander_mode"
+                    "minecraft:wander_mode",
+                    "minecraft:look_to_start_transformations"
                 ]
             }
         },
@@ -689,7 +687,8 @@ export const DrownedTemplate = createBPEntity({
                     "minecraft:ranged_equipment",
                     "minecraft:ranged_mode",
                     "minecraft:baby_drowned",
-                    "minecraft:wander_mode"
+                    "minecraft:wander_mode",
+                    "minecraft:look_to_start_transformations"
                 ]
             }
         },
@@ -698,86 +697,58 @@ export const DrownedTemplate = createBPEntity({
                 {
                     randomize: [
                         {
-                            weight: 9500,
                             randomize: [
-                                {
-                                    weight: 25,
-                                    trigger: "minecraft:as_ranged_adult"
-                                },
-                                {
-                                    weight: 375,
-                                    trigger: "minecraft:as_adult"
-                                }
-                            ]
+                                { trigger: "minecraft:as_ranged_adult", weight: 25 },
+                                { trigger: "minecraft:as_adult", weight: 375 }
+                            ],
+                            weight: 9500
                         },
                         {
-                            weight: 425,
                             randomize: [
-                                {
-                                    weight: 25,
-                                    trigger: "minecraft:as_ranged_baby"
-                                },
-                                {
-                                    weight: 375,
-                                    trigger: "minecraft:as_baby"
-                                }
-                            ]
+                                { trigger: "minecraft:as_ranged_baby", weight: 25 },
+                                { trigger: "minecraft:as_baby", weight: 375 }
+                            ],
+                            weight: 425
                         },
                         {
-                            weight: 75,
                             randomize: [
-                                {
-                                    weight: 25,
-                                    trigger: "minecraft:as_ranged_baby_jockey"
-                                },
-                                {
-                                    weight: 375,
-                                    trigger: "minecraft:as_baby_jockey"
-                                }
-                            ]
+                                { trigger: "minecraft:as_ranged_baby_jockey", weight: 25 },
+                                { trigger: "minecraft:as_baby_jockey", weight: 375 }
+                            ],
+                            weight: 75
                         }
                     ]
                 },
                 {
                     randomize: [
                         {
-                            weight: 10,
                             add: {
                                 componentGroups: ["minecraft:can_break_doors"]
-                            }
+                            },
+                            weight: 10
                         },
-                        {
-                            weight: 90
-                        }
+                        { weight: 90 }
                     ]
                 }
             ]
         },
         "minecraft:has_target": {
-            sequence: [
-                {
-                    filters: EntityFilters.isRiding(false),
-                    add: {
-                        componentGroups: ["minecraft:hunter_mode"]
-                    },
-                    remove: {
-                        componentGroups: ["minecraft:wander_mode"]
-                    }
-                }
-            ]
+            filters: EntityFilters.isRiding(false),
+            add: {
+                componentGroups: ["minecraft:hunter_mode"]
+            },
+            remove: {
+                componentGroups: ["minecraft:wander_mode"]
+            }
         },
         "minecraft:lost_target": {
-            sequence: [
-                {
-                    filters: EntityFilters.isRiding(false),
-                    add: {
-                        componentGroups: ["minecraft:wander_mode"]
-                    },
-                    remove: {
-                        componentGroups: ["minecraft:hunter_mode"]
-                    }
-                }
-            ]
+            filters: EntityFilters.isRiding(false),
+            add: {
+                componentGroups: ["minecraft:wander_mode"]
+            },
+            remove: {
+                componentGroups: ["minecraft:hunter_mode"]
+            }
         },
         "minecraft:switch_to_melee": {
             add: {
@@ -794,6 +765,44 @@ export const DrownedTemplate = createBPEntity({
             remove: {
                 componentGroups: ["minecraft:melee_mode"]
             }
+        },
+        "minecraft:start_transforming_into_zombie": {
+            add: {
+                componentGroups: ["minecraft:start_zombie_transformation"]
+            },
+            remove: {
+                componentGroups: ["minecraft:look_to_start_transformations"]
+            }
+        },
+        "minecraft:stop_transforming": {
+            add: {
+                componentGroups: ["minecraft:look_to_start_transformations"]
+            },
+            remove: {
+                componentGroups: ["minecraft:start_zombie_transformation"]
+            }
+        },
+        "minecraft:convert_to_zombie": {
+            sequence: [
+                {
+                    filters: EntityFilters.hasComponent("minecraft:is_baby", "self", "not"),
+                    add: {
+                        componentGroups: ["minecraft:convert_to_zombie"]
+                    },
+                    remove: {
+                        componentGroups: ["minecraft:start_zombie_transformation"]
+                    }
+                },
+                {
+                    filters: EntityFilters.hasComponent("minecraft:is_baby"),
+                    add: {
+                        componentGroups: ["minecraft:convert_to_baby_zombie"]
+                    },
+                    remove: {
+                        componentGroups: ["minecraft:start_zombie_transformation"]
+                    }
+                }
+            ]
         }
-    }
+    },
 });

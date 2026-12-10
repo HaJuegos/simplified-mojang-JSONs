@@ -1,29 +1,27 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Rana para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Frog para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FrogTemplate = createBPEntity({
     id: MinecraftEntityTypes.Frog,
     description: {
         spawnCategory: SpawnCategoryEntities.Creature,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
-        "cold_frog": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+        cold_frog: [
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
-        "pregnant": [
+        pregnant: [
             new BPEntityComponents.SetBehaviorLayEgg({
                 allowLayingFromBelow: true,
                 laySeconds: 2,
@@ -32,15 +30,12 @@ export const FrogTemplate = createBPEntity({
                 priority: 2,
                 goalRadius: 1.7,
                 layEggSound: "lay_spawn",
-                onLay: {
-                    event: "laid_egg",
-                    target: "self"
-                },
+                onLay: { event: "laid_egg", target: "self" },
                 searchRange: 10,
                 useDefaultAnimation: false,
                 speedMultiplier: 1,
                 targetBlocks: ["minecraft:sand", "minecraft:water"],
-                targetMaterialsAboveBlock: ['Air']
+                targetMaterialsAboveBlock: ["air", "air"]
             }),
             new BPEntityComponents.SetBehaviorMoveToWater({
                 goalRadius: 1.5,
@@ -49,41 +44,30 @@ export const FrogTemplate = createBPEntity({
                 searchRange: 20
             })
         ],
-        "temperate_frog": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+        temperate_frog: [
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
-        "warm_frog": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+        warm_frog: [
+            new BPEntityComponents.SetVariant({ value: 2 })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.baby",
-                    condition: `${MoLang.isBaby()}`
-                }
+                { condition: `${MoLang.isBaby()}`, soundID: "ambient.baby" }
             ],
-            minRandomCooldownSound: 6,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 6
         }),
-        new BPEntityComponents.SetBehaviorBreed({
-            priority: 4
-        }),
+        new BPEntityComponents.SetBehaviorBreed({ priority: 4 }),
         new BPEntityComponents.SetBehaviorCroak({
-            duration: {
-                min: 4.5,
-                max: 4.5
-            },
-            filters: EntityFilters.allOf(EntityFilters.inWater(false), EntityFilters.inLava(false)),
-            interval: {
-                min: 10,
-                max: 20
-            },
+            duration: { min: 4.5, max: 4.5 },
+            filters: EntityFilters.allOf(
+                EntityFilters.inWater(false),
+                EntityFilters.inLava(false)
+            ),
+            interval: { min: 10, max: 20 },
             priority: 9
         }),
         new BPEntityComponents.SetBehaviorEatMob({
@@ -96,36 +80,24 @@ export const FrogTemplate = createBPEntity({
             priority: 7
         }),
         new BPEntityComponents.SetBehaviorJumpToBlock({
-            cooldownRange: {
-                min: 5,
-                max: 7
-            },
+            cooldownRange: { min: 5, max: 7 },
             priority: 10,
             maxVelocity: 1,
             forbiddenBlocks: [
-                {
-                    item: "minecraft:water"
-                }
+                { name: "minecraft:water" }
             ],
             minimumDistance: 1,
             minimumPathLength: 2,
             preferredBlocks: [
-                {
-                    item: "minecraft:waterlily"
-                },
-                {
-                    item: "minecraft:big_dripleaf"
-                }
+                { name: "minecraft:waterlily" },
+                { name: "minecraft:big_dripleaf" }
             ],
             preferredBlocksChance: 0.5,
             scaleFactor: 0.6,
             searchHeight: 4,
             searchWidth: 8
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 12
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 12 }),
         new BPEntityComponents.SetBehaviorMoveToLand({
             goalRadius: 2,
             priority: 6,
@@ -152,13 +124,8 @@ export const FrogTemplate = createBPEntity({
             ],
             priority: 8
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 2
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 11
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 2 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 11 }),
         new BPEntityComponents.SetBehaviorTempt({
             canTemptVertically: true,
             items: ["slime_ball"],
@@ -175,26 +142,18 @@ export const FrogTemplate = createBPEntity({
         new BPEntityComponents.SetBreedable({
             breedItems: ["slime_ball"],
             breedsWith: {
-                "minecraft:frog": {
-                    event: "become_pregnant",
-                    target: "self"
-                }
+                "minecraft:frog": { event: "become_pregnant", target: "self" }
             },
             causesPregnancy: true,
             requireTame: false
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.55,
-            width: 0.5
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.55, width: 0.5 }),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    damageModifier: -5,
-                    dealsDamage: "yes"
-                }
-            ]
+            triggers: {
+                cause: "fall",
+                damageModifier: -5,
+                dealsDamage: "yes"
+            }
         }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
@@ -203,9 +162,7 @@ export const FrogTemplate = createBPEntity({
             onBred: "Math.Random(1,7)",
             onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
         }),
-        new BPEntityComponents.SetHealth({
-            value: 10
-        }),
+        new BPEntityComponents.SetHealth({ value: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -217,15 +174,9 @@ export const FrogTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLeashable({
-            unleashOnRemoval: false
-        }),
-        new BPEntityComponents.SetLeashableTo({
-            unleashOnRemoval: false
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.1
-        }),
+        new BPEntityComponents.SetLeashable({ unleashOnRemoval: false }),
+        new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false }),
+        new BPEntityComponents.SetMovement({ value: 0.1 }),
         new BPEntityComponents.SetMovementAmphibious(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
@@ -238,9 +189,7 @@ export const FrogTemplate = createBPEntity({
             usingDoorAnnotation: true
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:frog": "minecraft:tadpole"
-            }
+            offspringPairs: { "minecraft:frog": "minecraft:tadpole" }
         }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -249,28 +198,26 @@ export const FrogTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["frog", "mob"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.15
-        }),
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.15 }),
         new BPEntityComponents.SetUsesLegacyFriction()
     ],
     events: {
-        "spawn_warm": {
+        spawn_warm: {
             add: {
                 componentGroups: ["warm_frog"]
             }
         },
-        "become_pregnant": {
+        become_pregnant: {
             add: {
                 componentGroups: ["pregnant"]
             }
         },
-        "laid_egg": {
+        laid_egg: {
             remove: {
                 componentGroups: ["pregnant"]
             }
         },
-        "spawn_temperate": {
+        spawn_temperate: {
             add: {
                 componentGroups: ["temperate_frog"]
             }
@@ -289,7 +236,10 @@ export const FrogTemplate = createBPEntity({
                         EntityFilters.hasBiomeTag("savanna"),
                         EntityFilters.hasBiomeTag("mesa"),
                         EntityFilters.hasBiomeTag("nether"),
-                        EntityFilters.allOf(EntityFilters.hasBiomeTag("warm"), EntityFilters.hasBiomeTag("ocean")),
+                        EntityFilters.allOf(
+                            EntityFilters.hasBiomeTag("warm"),
+                            EntityFilters.hasBiomeTag("ocean")
+                        ),
                         EntityFilters.allOf(
                             EntityFilters.hasBiomeTag("lukewarm"),
                             EntityFilters.hasBiomeTag("ocean")
@@ -301,27 +251,14 @@ export const FrogTemplate = createBPEntity({
                     }
                 },
                 {
-                    filters: EntityFilters.anyOf(
-                        EntityFilters.hasBiomeTag("mountain"),
-                        EntityFilters.allOf(
-                            EntityFilters.hasBiomeTag("mountains"),
-                            EntityFilters.hasBiomeTag("meadow", "self", "!="),
-                            EntityFilters.hasBiomeTag("cherry_grove", "self", "!="),
-                            EntityFilters.hasBiomeTag("stony_peaks", "self", "!=")
-                        ),
-                        EntityFilters.hasBiomeTag("ice"),
-                        EntityFilters.hasBiomeTag("cold"),
-                        EntityFilters.hasBiomeTag("frozen"),
-                        EntityFilters.hasBiomeTag("the_end"),
-                        EntityFilters.hasBiomeTag("deep_dark")
-                    ),
+                    filters: EntityFilters.hasBiomeTag("spawns_cold_variant_frogs"),
                     add: {
                         componentGroups: ["cold_frog"]
                     }
                 }
             ]
         },
-        "spawn_cold": {
+        spawn_cold: {
             add: {
                 componentGroups: ["cold_frog"]
             }
@@ -340,7 +277,10 @@ export const FrogTemplate = createBPEntity({
                         EntityFilters.hasBiomeTag("savanna"),
                         EntityFilters.hasBiomeTag("mesa"),
                         EntityFilters.hasBiomeTag("nether"),
-                        EntityFilters.allOf(EntityFilters.hasBiomeTag("warm"), EntityFilters.hasBiomeTag("ocean")),
+                        EntityFilters.allOf(
+                            EntityFilters.hasBiomeTag("warm"),
+                            EntityFilters.hasBiomeTag("ocean")
+                        ),
                         EntityFilters.allOf(
                             EntityFilters.hasBiomeTag("lukewarm"),
                             EntityFilters.hasBiomeTag("ocean")
@@ -352,25 +292,12 @@ export const FrogTemplate = createBPEntity({
                     }
                 },
                 {
-                    filters: EntityFilters.anyOf(
-                        EntityFilters.hasBiomeTag("mountain"),
-                        EntityFilters.allOf(
-                            EntityFilters.hasBiomeTag("mountains"),
-                            EntityFilters.hasBiomeTag("meadow", "self", "!="),
-                            EntityFilters.hasBiomeTag("cherry_grove", "self", "!="),
-                            EntityFilters.hasBiomeTag("stony_peaks", "self", "!=")
-                        ),
-                        EntityFilters.hasBiomeTag("ice"),
-                        EntityFilters.hasBiomeTag("cold"),
-                        EntityFilters.hasBiomeTag("frozen"),
-                        EntityFilters.hasBiomeTag("the_end"),
-                        EntityFilters.hasBiomeTag("deep_dark")
-                    ),
+                    filters: EntityFilters.hasBiomeTag("spawns_cold_variant_frogs"),
                     add: {
                         componentGroups: ["cold_frog"]
                     }
                 }
             ]
         }
-    }
+    },
 });

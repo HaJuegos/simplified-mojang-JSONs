@@ -1,21 +1,22 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Minecart con TNT para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Tnt Minecart para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const TntMinecartTemplate = createBPEntity({
     id: MinecraftEntityTypes.TntMinecart,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isExperimental: false,
+        isSpawneable: false,
         isSummonable: true,
-        isSpawneable: false
+        isExperimental: false
     },
     componentsGroups: {
         "minecraft:inactive": [
@@ -25,35 +26,14 @@ export const TntMinecartTemplate = createBPEntity({
                         interactText: "action.interact.creeper",
                         onInteract: {
                             event: "minecraft:on_prime",
-                            filters: {
-                                all_of: [
-                                    {
-                                        subject: "other",
-                                        test: "is_family",
-                                        value: "player"
-                                    },
-                                    {
-                                        domain: "tntexplodes",
-                                        operator: "==",
-                                        test: "is_game_rule",
-                                        value: true
-                                    }
-                                ],
-                                any_of: [
-                                    {
-                                        domain: "hand",
-                                        subject: "other",
-                                        test: "has_equipment",
-                                        value: "fireball:0"
-                                    },
-                                    {
-                                        domain: "hand",
-                                        subject: "other",
-                                        test: "has_equipment",
-                                        value: "flint_and_steel"
-                                    }
-                                ]
-                            },
+                            filters: EntityFilters.allOf(
+                                EntityFilters.isFamily('player', 'other'),
+                                EntityFilters.isGameRule('tntexplodes'),
+                                EntityFilters.anyOf(
+                                    EntityFilters.hasEquipment('fireball:0', 'head', 'other'),
+                                    EntityFilters.hasEquipment('flint_and_steel', 'head', 'other'),
+                                )
+                            ),
                             target: "self"
                         },
                         playSounds: ["ignite"],
@@ -63,23 +43,12 @@ export const TntMinecartTemplate = createBPEntity({
                         interactText: "action.interact.creeper",
                         onInteract: {
                             event: "minecraft:on_prime",
-                            filters: {
-                                all_of: [
-                                    {
-                                        domain: "tntexplodes",
-                                        operator: "==",
-                                        test: "is_game_rule",
-                                        value: true
-                                    }
-                                ],
-                                any_of: [
-                                    {
-                                        subject: "other",
-                                        test: "has_component",
-                                        value: "fire_aspect"
-                                    }
-                                ]
-                            },
+                            filters: EntityFilters.allOf(
+                                EntityFilters.isGameRule('tntexplodes'),
+                                EntityFilters.anyOf(
+                                    EntityFilters.hasComponent("fire_aspect", 'other')
+                                )
+                            ),
                             target: "self"
                         },
                         swing: true
@@ -89,7 +58,9 @@ export const TntMinecartTemplate = createBPEntity({
             new BPEntityComponents.SetRailSensor({
                 onActivate: {
                     event: "minecraft:on_prime",
-                    filters: EntityFilters.allOf(EntityFilters.isGameRule("tntexplodes", true, "self", "=="))
+                    filters: EntityFilters.allOf(
+                        EntityFilters.isGameRule("tntexplodes", true, "self", "==")
+                    )
                 }
             })
         ],
@@ -115,15 +86,17 @@ export const TntMinecartTemplate = createBPEntity({
         ]
     },
     components: [
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.7,
-            width: 0.98
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.7, width: 0.98 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             conditionalValues: [
                 {
                     conditionalValues: [
-                        EntityFilters.isMoving(true, "self", "==")
+                        {
+                            operator: "==",
+                            test: "is_moving",
+                            subject: "self",
+                            value: true
+                        }
                     ],
                     maxDroppedTicks: 0,
                     maxOptimizedDistance: 0
@@ -176,5 +149,5 @@ export const TntMinecartTemplate = createBPEntity({
                 componentGroups: ["minecraft:inactive"]
             }
         }
-    }
+    },
 });

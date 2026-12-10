@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Camello para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Camel para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CamelTemplate = createBPEntity({
     id: MinecraftEntityTypes.Camel,
@@ -30,28 +30,18 @@ export const CamelTemplate = createBPEntity({
         ],
         "minecraft:camel_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.45
-            }),
+            new BPEntityComponents.SetScale({ value: 0.45 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: "cactus",
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 5,
-                speedMultiplier: 2.5
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 2.5 })
         ],
         "minecraft:camel_adult": [
-            new BPEntityComponents.SetInventory({
-                containerType: "horse"
-            }),
+            new BPEntityComponents.SetInventory({ containerType: "horse" }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetEquippable({
                 slots: [
@@ -59,12 +49,8 @@ export const CamelTemplate = createBPEntity({
                         slot: 0,
                         item: "saddle",
                         acceptedItems: ["saddle"],
-                        onEquip: {
-                            event: "minecraft:camel_saddled"
-                        },
-                        onUnequip: {
-                            event: "minecraft:camel_unsaddled"
-                        }
+                        onEquip: { event: "minecraft:camel_saddled" },
+                        onUnequip: { event: "minecraft:camel_unsaddled" }
                     }
                 ]
             }),
@@ -117,10 +103,7 @@ export const CamelTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 1 }),
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
@@ -166,58 +149,42 @@ export const CamelTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetPushableByBlock(),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.7,
-                height: 2.375
-            })
+            new BPEntityComponents.SetCollisionBox({ width: 1.7, height: 2.375 })
         ],
         "minecraft:camel_baby_standing": [
             new BPEntityComponents.SetPushableByEntity(),
             new BPEntityComponents.SetPushableByBlock(),
-            new BPEntityComponents.SetCollisionBox({
-                width: 2.11,
-                height: 3.11
-            })
+            new BPEntityComponents.SetCollisionBox({ width: 2.11, height: 3.11 })
         ],
         "minecraft:camel_sitting": [
             new BPEntityComponents.SetPushableByBlock(),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.7,
-                height: 0.945
-            })
+            new BPEntityComponents.SetCollisionBox({ width: 1.7, height: 0.945 })
         ],
         "minecraft:camel_baby_sitting": [
             new BPEntityComponents.SetPushableByBlock(),
-            new BPEntityComponents.SetCollisionBox({
-                width: 2.11,
-                height: 0.944
-            })
+            new BPEntityComponents.SetCollisionBox({ width: 2.11, height: 0.944 })
         ]
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:camel": "minecraft:camel"
-            }
+            offspringPairs: { "minecraft:camel": "minecraft:camel" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetCollisionBox({
-            width: 1.7,
-            height: 2.375
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 1.7, height: 2.375 }),
         new BPEntityComponents.SetIsTamed(),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "cactus",
-                    healAmount: 2
-                }
+                { item: "cactus", healAmount: 2 }
             ]
         }),
         new BPEntityComponents.SetLeashable({
             presets: [
                 {
-                    filter: EntityFilters.isFamily("happy_ghast", "other"),
+                    filter: {
+                        test: "is_family",
+                        subject: "other",
+                        value: "happy_ghast"
+                    },
                     springType: "quad_dampened"
                 }
             ]
@@ -227,14 +194,9 @@ export const CamelTemplate = createBPEntity({
             family: ["camel", "mob"]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 32
-        }),
+        new BPEntityComponents.SetHealth({ value: 32 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -245,24 +207,17 @@ export const CamelTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "yes",
-                    damageModifier: -4
-                }
-            ]
+            triggers: {
+                cause: "fall",
+                dealsDamage: "yes",
+                damageModifier: -4
+            }
         }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            avoidDamageBlocks: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, avoidDamageBlocks: true }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetMovement({
-            value: 0.09
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.09 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
@@ -273,10 +228,7 @@ export const CamelTemplate = createBPEntity({
             chancePerTickToFloat: 1,
             timeUnderWaterToDismountPassengers: 2
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 4
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 4 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 3,
             speedMultiplier: 2.5,
@@ -296,18 +248,13 @@ export const CamelTemplate = createBPEntity({
             randomLookAroundCooldown: 5,
             probability: 0.001
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 2
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 2 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetVariableMaxAutoStep({
             baseValue: 1.5625,
             controlledValue: 1.5625,
@@ -317,14 +264,8 @@ export const CamelTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 95,
-                    trigger: "minecraft:spawn_adult"
-                },
-                {
-                    weight: 5,
-                    trigger: "minecraft:entity_born"
-                }
+                { weight: 95, trigger: "minecraft:spawn_adult" },
+                { weight: 5, trigger: "minecraft:entity_born" }
             ]
         },
         "minecraft:spawn_adult": {
@@ -349,9 +290,7 @@ export const CamelTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:camel_saddled"]
             },
-            playSound: {
-                sound: "saddle"
-            }
+            playSound: { sound: "saddle" }
         },
         "minecraft:camel_unsaddled": {
             remove: {
@@ -360,14 +299,8 @@ export const CamelTemplate = createBPEntity({
         },
         "minecraft:start_sitting": {
             sequence: [
-                {
-                    filters: EntityFilters.isBaby(),
-                    trigger: "minecraft:start_sitting_baby"
-                },
-                {
-                    filters: EntityFilters.isBaby(false),
-                    trigger: "minecraft:start_sitting_adult"
-                }
+                { filters: EntityFilters.isBaby(), trigger: "minecraft:start_sitting_baby" },
+                { filters: EntityFilters.isBaby(false), trigger: "minecraft:start_sitting_adult" }
             ]
         },
         "minecraft:start_sitting_adult": {
@@ -388,14 +321,8 @@ export const CamelTemplate = createBPEntity({
         },
         "minecraft:stop_sitting": {
             sequence: [
-                {
-                    filters: EntityFilters.isBaby(),
-                    trigger: "minecraft:stop_sitting_baby"
-                },
-                {
-                    filters: EntityFilters.isBaby(false),
-                    trigger: "minecraft:stop_sitting_adult"
-                }
+                { filters: EntityFilters.isBaby(), trigger: "minecraft:stop_sitting_baby" },
+                { filters: EntityFilters.isBaby(false), trigger: "minecraft:stop_sitting_adult" }
             ]
         },
         "minecraft:stop_sitting_adult": {
@@ -414,5 +341,5 @@ export const CamelTemplate = createBPEntity({
                 componentGroups: ["minecraft:camel_baby_sitting"]
             }
         }
-    }
+    },
 });

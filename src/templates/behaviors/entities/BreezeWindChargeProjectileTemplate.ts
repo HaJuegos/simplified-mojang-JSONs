@@ -1,19 +1,17 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Breeze WindCharge para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Breeze Wind Charge Projectile para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BreezeWindChargeProjectileTemplate = createBPEntity({
     id: MinecraftEntityTypes.BreezeWindChargeProjectile,
-    description: {
-        isSummonable: false,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: false },
     componentsGroups: {},
     components: [
         new BPEntityComponents.SetTypeFamily({
@@ -24,10 +22,7 @@ export const BreezeWindChargeProjectileTemplate = createBPEntity({
                 "breeze_wind_charge_projectile"
             ]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.3125,
-            width: 0.3125
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.3125, width: 0.3125 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -53,15 +48,16 @@ export const BreezeWindChargeProjectileTemplate = createBPEntity({
             gravity: 0,
             uncertaintyBase: 5,
             inertia: 1,
-            ignoredEntities: ["ender_crystal", "wind_charge_projectile", "breeze_wind_charge_projectile"],
+            ignoredEntities: [
+                "ender_crystal",
+                "wind_charge_projectile",
+                "breeze_wind_charge_projectile"
+            ],
             liquidInertia: 1,
             onHit: {
                 impactDamage: {
                     applyKnockbackToBlockingTargets: true,
-                    damage: {
-                        min: 1,
-                        max: 1
-                    },
+                    damage: { min: 1, max: 1 },
                     knockback: true
                 },
                 windBurstOnHit: {}
@@ -73,5 +69,5 @@ export const BreezeWindChargeProjectileTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetPushableByBlock()
     ],
-    events: {}
+    events: {},
 });

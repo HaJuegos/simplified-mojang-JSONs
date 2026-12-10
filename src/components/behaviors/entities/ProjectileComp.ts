@@ -106,6 +106,7 @@ interface ImpactDamageTypes {
     powerMultiplier?: number;
     setLastHurtRequiresDamage?: number;
     difficultyRandomization?: 'none' | 'additive' | 'multiplicative';
+    deathMessageOverride?: string;
 }
 
 interface MobEffectTypes {

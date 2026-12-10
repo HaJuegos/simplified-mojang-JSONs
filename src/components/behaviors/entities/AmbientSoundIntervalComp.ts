@@ -12,6 +12,12 @@ import { MoLang } from "../../../utils/MoLang";
 interface AmbientSoundIntervalData extends BPComponent {
     /**
      * Lista de IDs condicionales y ID de los sonidos ambientales de la entidad.
+     * @type {string}
+     */
+    soundEvent?: string;
+
+    /**
+     * Lista de IDs condicionales y ID de los sonidos ambientales de la entidad.
      * @type {(string | EventsNameAmbientSound[])}
      */
     soundEvents?: string | EventsNameAmbientSound[];

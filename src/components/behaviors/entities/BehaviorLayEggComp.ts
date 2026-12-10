@@ -16,7 +16,7 @@ interface BehaviorLayEggData extends BPComponent {
     searchHeight?: number;
     searchRange?: number;
     targetBlocks?: (string | MinecraftBlockTypes)[];
-    targetMaterialsAboveBlock?: ("Air" | "Any" | "Lava" | "Water")[];
+    targetMaterialsAboveBlock?: ("Air" | "air" | "Any" | "Lava" | "Water")[];
     useDefaultAnimation?: boolean;
 }
 

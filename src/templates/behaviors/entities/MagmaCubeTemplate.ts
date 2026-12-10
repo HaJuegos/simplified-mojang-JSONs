@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,25 +8,25 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Magma Cube para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const MagmaCubeTemplate = createBPEntity({
     id: MinecraftEntityTypes.MagmaCube,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {
         "minecraft:slime_aggressive": [
             new BPEntityComponents.SetMovementJump({
-                jump_delay: [0.667, 2]
+                jumpDelay: [0.667, 2]
             })
         ],
         "minecraft:slime_calm": [
             new BPEntityComponents.SetMovementJump({
-                jump_delay: [2, 6]
+                jumpDelay: [2, 6]
             })
         ],
         "minecraft:slime_large": [
@@ -40,26 +40,12 @@ export const MagmaCubeTemplate = createBPEntity({
                     EntityFilters.isFamily('irongolem', 'other')
                 )
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 6
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 2.08,
-                width: 2.08
-            }),
-            new BPEntityComponents.SetHealth({
-                max: 16,
-                value: 16
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/magma_cube.json"
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.75
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetAttack({ damage: 6 }),
+            new BPEntityComponents.SetCollisionBox({ height: 2.08, width: 2.08 }),
+            new BPEntityComponents.SetHealth({ max: 16, value: 16 }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/magma_cube.json" }),
+            new BPEntityComponents.SetMovement({ value: 0.75 }),
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
         "minecraft:slime_medium": [
             new BPEntityComponents.SetAreaAttack({
@@ -72,26 +58,12 @@ export const MagmaCubeTemplate = createBPEntity({
                     EntityFilters.isFamily('irongolem', 'other')
                 )
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 4
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.02,
-                width: 1.04
-            }),
-            new BPEntityComponents.SetHealth({
-                max: 4,
-                value: 4
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/magma_cube.json"
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.66
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetAttack({ damage: 4 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.02, width: 1.04 }),
+            new BPEntityComponents.SetHealth({ max: 4, value: 4 }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/magma_cube.json" }),
+            new BPEntityComponents.SetMovement({ value: 0.66 }),
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:slime_small": [
             new BPEntityComponents.SetAreaAttack({
@@ -104,23 +76,11 @@ export const MagmaCubeTemplate = createBPEntity({
                     EntityFilters.isFamily('irongolem', 'other')
                 )
             }),
-            new BPEntityComponents.SetAttack({
-                damage: 3
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 0.52,
-                width: 0.52
-            }),
-            new BPEntityComponents.SetHealth({
-                max: 1,
-                value: 1
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.6
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetAttack({ damage: 3 }),
+            new BPEntityComponents.SetCollisionBox({ height: 0.52, width: 0.52 }),
+            new BPEntityComponents.SetHealth({ max: 1, value: 1 }),
+            new BPEntityComponents.SetMovement({ value: 0.6 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ]
     },
     components: [
@@ -136,18 +96,10 @@ export const MagmaCubeTemplate = createBPEntity({
             ],
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorSlimeAttack({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorSlimeFloat({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorSlimeKeepOnJumping({
-            priority: 5
-        }),
-        new BPEntityComponents.SetBehaviorSlimeRandomDirection({
-            priority: 4
-        }),
+        new BPEntityComponents.SetBehaviorSlimeAttack({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorSlimeFloat({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorSlimeKeepOnJumping({ priority: 5 }),
+        new BPEntityComponents.SetBehaviorSlimeRandomDirection({ priority: 4 }),
         new BPEntityComponents.SetBreathable({
             breathesLava: true,
             suffocateTime: 0,
@@ -155,31 +107,21 @@ export const MagmaCubeTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetBurnsInDaylight(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 2.08,
-            width: 2.08
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 2.08, width: 2.08 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
-            ]
+            triggers: { cause: "fall", dealsDamage: "no" }
         }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? ${MoLang.variant()} : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? ${MoLang.variant()} : 0` }),
         new BPEntityComponents.SetFireImmune(),
         new BPEntityComponents.SetFreezingVulnerable(),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetMovementJump({
-            jump_delay: [2, 6]
+            jumpDelay: [2, 6]
         }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -187,14 +129,8 @@ export const MagmaCubeTemplate = createBPEntity({
             canPathOverWater: true,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "minecraft:become_aggressive",
-            target: "self"
-        }),
-        new BPEntityComponents.SetOnTargetEscape({
-            event: "minecraft:become_calm",
-            target: "self"
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_aggressive", target: "self" }),
+        new BPEntityComponents.SetOnTargetEscape({ event: "minecraft:become_calm", target: "self" }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -213,36 +149,27 @@ export const MagmaCubeTemplate = createBPEntity({
                 componentGroups: ["minecraft:slime_calm"]
             }
         },
-        "spawn_small": {
+        spawn_small: {
             add: {
                 componentGroups: ["minecraft:slime_small", "minecraft:slime_calm"]
             }
         },
-        "spawn_large": {
+        spawn_large: {
             add: {
                 componentGroups: ["minecraft:slime_large", "minecraft:slime_calm"]
             }
         },
         "minecraft:entity_spawned": {
             randomize: [
-                {
-                    weight: 1,
-                    trigger: "spawn_small"
-                },
-                {
-                    weight: 1,
-                    trigger: "spawn_medium"
-                },
-                {
-                    weight: 1,
-                    trigger: "spawn_large"
-                }
+                { trigger: "spawn_small", weight: 1 },
+                { trigger: "spawn_medium", weight: 1 },
+                { trigger: "spawn_large", weight: 1 }
             ]
         },
-        "spawn_medium": {
+        spawn_medium: {
             add: {
                 componentGroups: ["minecraft:slime_medium", "minecraft:slime_calm"]
             }
         }
-    }
+    },
 });

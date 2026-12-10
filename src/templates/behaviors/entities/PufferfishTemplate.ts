@@ -6,16 +6,16 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del PufferFish para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Pufferfish para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PufferfishTemplate = createBPEntity({
     id: MinecraftEntityTypes.Pufferfish,
     description: {
         spawnCategory: SpawnCategoryEntities.WaterAmbient,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:deflate_sensor": [
@@ -45,9 +45,7 @@ export const PufferfishTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 0.01,
-                timeDownEvent: {
-                    event: "minecraft:on_full_puff"
-                }
+                timeDownEvent: { event: "minecraft:on_full_puff" }
             })
         ],
         "minecraft:full_puff": [
@@ -91,21 +89,15 @@ export const PufferfishTemplate = createBPEntity({
                 ),
                 mobEffect: "poison"
             }),
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:half_puff_primary": [
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 2,
-                timeDownEvent: {
-                    event: "minecraft:on_half_puff"
-                }
+                timeDownEvent: { event: "minecraft:on_half_puff" }
             }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:half_puff_secondary": [
             new BPEntityComponents.SetEntitySensor({
@@ -131,21 +123,15 @@ export const PufferfishTemplate = createBPEntity({
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 2,
-                timeDownEvent: {
-                    event: "minecraft:on_normal_puff"
-                }
+                timeDownEvent: { event: "minecraft:on_normal_puff" }
             }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:start_deflate": [
             new BPEntityComponents.SetTimer({
                 looping: false,
                 time: 3,
-                timeDownEvent: {
-                    event: "minecraft:on_deflate"
-                }
+                timeDownEvent: { event: "minecraft:on_deflate" }
             })
         ],
         "minecraft:normal_puff": [
@@ -169,9 +155,7 @@ export const PufferfishTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ]
     },
     components: [
@@ -207,20 +191,12 @@ export const PufferfishTemplate = createBPEntity({
             suffocateTime: 0,
             totalSupply: 15
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.8,
-            width: 0.8
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.8, width: 0.8 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
-            despawnFromDistance: {
-                maxDistance: 40,
-                minDistance: 32
-            }
+            despawnFromDistance: { maxDistance: 40, minDistance: 32 }
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
         new BPEntityComponents.SetFlocking({
             breachInfluence: 7,
             blockDistance: 2,
@@ -241,10 +217,7 @@ export const PufferfishTemplate = createBPEntity({
             separationWeight: 1.75,
             useCenterOfMass: true
         }),
-        new BPEntityComponents.SetHealth({
-            max: 3,
-            value: 3
-        }),
+        new BPEntityComponents.SetHealth({ max: 3, value: 3 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -255,15 +228,9 @@ export const PufferfishTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/pufferfish.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.13
-        }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pufferfish.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.13 }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
             canBreach: false,
@@ -274,20 +241,14 @@ export const PufferfishTemplate = createBPEntity({
             isAmphibious: false,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetPhysics({
-            hasGravity: false
-        }),
+        new BPEntityComponents.SetPhysics({ hasGravity: false }),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
-        new BPEntityComponents.SetScale({
-            value: 1.2
-        }),
+        new BPEntityComponents.SetScale({ value: 1.2 }),
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "pufferfish", "fish"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.13
-        })
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.13 })
     ],
     events: {
         "minecraft:from_full_puff": {
@@ -359,5 +320,5 @@ export const PufferfishTemplate = createBPEntity({
                 componentGroups: ["minecraft:normal_puff"]
             }
         }
-    }
+    },
 });

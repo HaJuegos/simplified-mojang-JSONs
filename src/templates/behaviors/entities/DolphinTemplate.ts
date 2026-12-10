@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Delfin para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Dolphin para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DolphinTemplate = createBPEntity({
     id: MinecraftEntityTypes.Dolphin,
@@ -18,68 +18,41 @@ export const DolphinTemplate = createBPEntity({
         isSummonable: true
     },
     componentsGroups: {
-        "dolphin_adult": [
-            new BPEntityComponents.SetExperienceReward({
-                onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/dolphin.json"
-            }),
+        dolphin_adult: [
+            new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/dolphin.json" }),
             new BPEntityComponents.SetBribeable({
                 bribeItems: ["fish", "salmon"]
             }),
-            new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-                priority: 2,
-                trackTarget: true
-            })
+            new BPEntityComponents.SetBehaviorMeleeBoxAttack({ priority: 2, trackTarget: true })
         ],
-        "dolphin_baby": [
+        dolphin_baby: [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.65
-            }),
+            new BPEntityComponents.SetScale({ value: 0.65 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: ["fish", "salmon"],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 4,
-                speedMultiplier: 1.1
-            }),
-            new BPEntityComponents.SetBehaviorPanic({
-                priority: 1,
-                speedMultiplier: 1.25
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 4, speedMultiplier: 1.1 }),
+            new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 })
         ],
-        "dolphin_angry": [
+        dolphin_angry: [
             new BPEntityComponents.SetAngry({
                 duration: 25,
                 broadcastAnger: true,
                 broadcastRange: 16,
-                calmEvent: {
-                    event: "on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "on_calm", target: "self" }
             }),
             new BPEntityComponents.SetOnTargetAcquired()
         ],
-        "dolphin_dried": [
-            new BPEntityComponents.SetDamageOverTime({
-                damagePerHurt: 1,
-                timeBetweenHurt: 0
-            })
+        dolphin_dried: [
+            new BPEntityComponents.SetDamageOverTime({ damagePerHurt: 1, timeBetweenHurt: 0 })
         ],
-        "dolphin_swimming_navigation": [
-            new BPEntityComponents.SetBehaviorLookAtPlayer({
-                priority: 8,
-                lookDistance: 6
-            }),
+        dolphin_swimming_navigation: [
+            new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 8, lookDistance: 6 }),
             new BPEntityComponents.SetNavigationGeneric({
                 isAmphibious: true,
                 canPathOverWater: false,
@@ -100,7 +73,7 @@ export const DolphinTemplate = createBPEntity({
                 ]
             })
         ],
-        "dolphin_on_land": [
+        dolphin_on_land: [
             new BPEntityComponents.SetNavigationGeneric({
                 isAmphibious: true,
                 canPathOverWater: true,
@@ -112,18 +85,12 @@ export const DolphinTemplate = createBPEntity({
             new BPEntityComponents.SetDryingOutTimer({
                 totalTime: 120,
                 waterBottleRefillTime: 0,
-                driedOutEvent: {
-                    event: "dried_out"
-                },
-                stoppedDryingOutEvent: {
-                    event: "stop_dryingout"
-                },
-                recoverAfterDriedOutEvent: {
-                    event: "recover_after_dried_out"
-                }
+                driedOutEvent: { event: "dried_out" },
+                stoppedDryingOutEvent: { event: "stop_dryingout" },
+                recoverAfterDriedOutEvent: { event: "recover_after_dried_out" }
             })
         ],
-        "dolphin_on_land_in_rain": [
+        dolphin_on_land_in_rain: [
             new BPEntityComponents.SetNavigationGeneric({
                 isAmphibious: true,
                 canPathOverWater: true,
@@ -134,10 +101,7 @@ export const DolphinTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        filters: EntityFilters.inWater(true, "self", "=="),
-                        event: "navigation_off_land"
-                    },
+                    { filters: EntityFilters.inWater(true, "self", "=="), event: "navigation_off_land" },
                     {
                         filters: EntityFilters.inWaterOrRain(true, "self", "!="),
                         event: "start_dryingout"
@@ -148,34 +112,24 @@ export const DolphinTemplate = createBPEntity({
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.in.water",
-                    condition: `${MoLang.headIsInWater()}`
-                }
+                { condition: `${MoLang.headIsInWater()}`, soundID: "ambient.in.water" }
             ],
-            minRandomCooldownSound: 6,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 6
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:dolphin": "minecraft:dolphin"
-            }
+            offspringPairs: { "minecraft:dolphin": "minecraft:dolphin" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "dolphin", "mob"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.9,
-            height: 0.6
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 10,
-            max: 10
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.9, height: 0.6 }),
+        new BPEntityComponents.SetHealth({ value: 10, max: 10 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -185,10 +139,7 @@ export const DolphinTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 48,
-            max: 48
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 48, max: 48 }),
         new BPEntityComponents.SetBreathable({
             totalSupply: 240,
             suffocateTime: 0,
@@ -196,12 +147,8 @@ export const DolphinTemplate = createBPEntity({
             breathesWater: false,
             generatesBubbles: false
         }),
-        new BPEntityComponents.SetAttack({
-            damage: 3
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.1
-        }),
+        new BPEntityComponents.SetAttack({ damage: 3 }),
+        new BPEntityComponents.SetMovement({ value: 0.1 }),
         new BPEntityComponents.SetNavigationGeneric({
             isAmphibious: true,
             canPathOverWater: true,
@@ -211,16 +158,10 @@ export const DolphinTemplate = createBPEntity({
             canSink: false,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.15
-        }),
-        new BPEntityComponents.SetJumpStatic({
-            jumpPower: 0.6
-        }),
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.15 }),
+        new BPEntityComponents.SetJumpStatic({ jumpPower: 0.6 }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetBehaviorSwimUpForBreath({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorSwimUpForBreath({ priority: 1 }),
         new BPEntityComponents.SetBehaviorSwimWithEntity({
             priority: 4,
             successRate: 0.1,
@@ -233,9 +174,7 @@ export const DolphinTemplate = createBPEntity({
             searchRange: 20,
             stopDistance: 5,
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("player", "other")
-                }
+                { filters: EntityFilters.isFamily("player", "other") }
             ]
         }),
         new BPEntityComponents.SetDespawn({
@@ -252,9 +191,7 @@ export const DolphinTemplate = createBPEntity({
             xzDist: 6,
             cooldownTime: 2
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 7
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 7 }),
         new BPEntityComponents.SetBehaviorAvoidMobType({
             priority: 2,
             entityTypes: [
@@ -281,9 +218,7 @@ export const DolphinTemplate = createBPEntity({
             searchRange: 15,
             searchHeight: 5
         }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetFlocking({
             inWater: false,
             matchVariants: false,
@@ -304,13 +239,8 @@ export const DolphinTemplate = createBPEntity({
             blockDistance: 1,
             blockWeight: 0
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "become_angry",
-            target: "self"
-        }),
-        new BPEntityComponents.SetOnTargetEscape({
-            target: "self"
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "become_angry", target: "self" }),
+        new BPEntityComponents.SetOnTargetEscape({ target: "self" }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -324,9 +254,7 @@ export const DolphinTemplate = createBPEntity({
             ],
             unleashOnRemoval: false
         }),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.4
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetUsesLegacyFriction()
     ],
@@ -339,10 +267,7 @@ export const DolphinTemplate = createBPEntity({
                         componentGroups: ["dolphin_adult", "dolphin_swimming_navigation"]
                     }
                 },
-                {
-                    weight: 10,
-                    trigger: "minecraft:entity_born"
-                }
+                { weight: 10, trigger: "minecraft:entity_born" }
             ]
         },
         "minecraft:entity_born": {
@@ -350,7 +275,7 @@ export const DolphinTemplate = createBPEntity({
                 componentGroups: ["dolphin_baby", "dolphin_swimming_navigation"]
             }
         },
-        "ageable_grow_up": {
+        ageable_grow_up: {
             remove: {
                 componentGroups: ["dolphin_baby"]
             },
@@ -358,17 +283,17 @@ export const DolphinTemplate = createBPEntity({
                 componentGroups: ["dolphin_adult"]
             }
         },
-        "become_angry": {
+        become_angry: {
             add: {
                 componentGroups: ["dolphin_angry"]
             }
         },
-        "on_calm": {
+        on_calm: {
             remove: {
                 componentGroups: ["dolphin_angry"]
             }
         },
-        "stop_dryingout": {
+        stop_dryingout: {
             remove: {
                 componentGroups: ["dolphin_on_land", "dolphin_dried"]
             },
@@ -376,7 +301,7 @@ export const DolphinTemplate = createBPEntity({
                 componentGroups: ["dolphin_on_land_in_rain"]
             }
         },
-        "start_dryingout": {
+        start_dryingout: {
             remove: {
                 componentGroups: ["dolphin_on_land_in_rain"]
             },
@@ -384,17 +309,17 @@ export const DolphinTemplate = createBPEntity({
                 componentGroups: ["dolphin_on_land"]
             }
         },
-        "dried_out": {
+        dried_out: {
             add: {
                 componentGroups: ["dolphin_dried"]
             }
         },
-        "recover_after_dried_out": {
+        recover_after_dried_out: {
             remove: {
                 componentGroups: ["dolphin_dried"]
             }
         },
-        "navigation_on_land": {
+        navigation_on_land: {
             add: {
                 componentGroups: ["dolphin_on_land"]
             },
@@ -402,7 +327,7 @@ export const DolphinTemplate = createBPEntity({
                 componentGroups: ["dolphin_swimming_navigation"]
             }
         },
-        "navigation_off_land": {
+        navigation_off_land: {
             add: {
                 componentGroups: ["dolphin_swimming_navigation"]
             },
@@ -410,5 +335,5 @@ export const DolphinTemplate = createBPEntity({
                 componentGroups: ["dolphin_on_land_in_rain", "dolphin_on_land", "dolphin_dried"]
             }
         }
-    }
+    },
 });

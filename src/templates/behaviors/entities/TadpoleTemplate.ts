@@ -1,13 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Tadpole para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const TadpoleTemplate = createBPEntity({
     id: MinecraftEntityTypes.Tadpole,
@@ -17,11 +18,8 @@ export const TadpoleTemplate = createBPEntity({
         isSummonable: true
     },
     componentsGroups: {
-        "grow_up": [
-            new BPEntityComponents.SetTransformation({
-                into: "minecraft:frog",
-                transformationSound: "convert_to_frog"
-            })
+        grow_up: [
+            new BPEntityComponents.SetTransformation({ into: "minecraft:frog", transformationSound: ["convert_to_frog"] })
         ]
     },
     components: [
@@ -29,10 +27,7 @@ export const TadpoleTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "tadpole", "mob"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.8,
-            height: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.8, height: 0.6 }),
         new BPEntityComponents.SetBreathable({
             totalSupply: 8,
             suffocateTime: 0,
@@ -41,9 +36,7 @@ export const TadpoleTemplate = createBPEntity({
             generatesBubbles: false
         }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 6
-        }),
+        new BPEntityComponents.SetHealth({ value: 6 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -60,15 +53,9 @@ export const TadpoleTemplate = createBPEntity({
             canSink: false,
             avoidDamageBlocks: true
         }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.1
-        }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.1
-        }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
+        new BPEntityComponents.SetMovement({ value: 0.1 }),
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.1 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -81,25 +68,16 @@ export const TadpoleTemplate = createBPEntity({
             feedItemsToGrow: ["slime_ball"],
             pauseGrowItems: ["golden_dandelion"],
             resetGlowItems: ["golden_dandelion"],
-            onGrowUp: {
-                event: "ageable_grow_up",
-                target: "self"
-            }
+            onGrowUp: { event: "ageable_grow_up", target: "self" }
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 2
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 2 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 5,
             speedMultiplier: 1.25,
             canTemptVertically: true,
             items: ["slime_ball"]
         }),
-        new BPEntityComponents.SetBehaviorRandomSwim({
-            priority: 2,
-            interval: 100
-        }),
+        new BPEntityComponents.SetBehaviorRandomSwim({ priority: 2, interval: 100 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 3,
             lookDistance: 6,
@@ -107,10 +85,14 @@ export const TadpoleTemplate = createBPEntity({
         })
     ],
     events: {
-        "ageable_grow_up": {
-            add: {
-                componentGroups: ["grow_up"]
-            }
+        ageable_grow_up: {
+            sequence: [
+                {
+                    add: {
+                        componentGroups: ["grow_up"]
+                    }
+                }
+            ]
         }
-    }
+    },
 });

@@ -54,6 +54,7 @@ export const ColdTaigaBiomeTemplate = createBPBiome({
                 "taiga",
                 "has_structure_trail_ruins",
                 "spawns_cold_variant_farm_animals",
+                "spawns_cold_variant_frogs",
                 "has_structure_abandoned_camp"
             ]
         })

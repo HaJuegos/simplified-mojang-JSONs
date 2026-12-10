@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,114 +8,75 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Shulker para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ShulkerTemplate = createBPEntity({
     id: MinecraftEntityTypes.Shulker,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:shulker_black": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:shulker_red": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:shulker_green": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:shulker_silver": [
-            new BPEntityComponents.SetVariant({
-                value: 7
-            })
+            new BPEntityComponents.SetVariant({ value: 7 })
         ],
         "minecraft:shulker_lime": [
-            new BPEntityComponents.SetVariant({
-                value: 10
-            })
+            new BPEntityComponents.SetVariant({ value: 10 })
         ],
         "minecraft:shulker_blue": [
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
         "minecraft:shulker_brown": [
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
         "minecraft:shulker_gray": [
-            new BPEntityComponents.SetVariant({
-                value: 8
-            })
+            new BPEntityComponents.SetVariant({ value: 8 })
         ],
         "minecraft:shulker_cyan": [
-            new BPEntityComponents.SetVariant({
-                value: 6
-            })
+            new BPEntityComponents.SetVariant({ value: 6 })
         ],
         "minecraft:shulker_light_blue": [
-            new BPEntityComponents.SetVariant({
-                value: 12
-            })
+            new BPEntityComponents.SetVariant({ value: 12 })
         ],
         "minecraft:shulker_magenta": [
-            new BPEntityComponents.SetVariant({
-                value: 13
-            })
+            new BPEntityComponents.SetVariant({ value: 13 })
         ],
         "minecraft:shulker_undyed": [
-            new BPEntityComponents.SetVariant({
-                value: 16
-            })
+            new BPEntityComponents.SetVariant({ value: 16 })
         ],
         "minecraft:shulker_orange": [
-            new BPEntityComponents.SetVariant({
-                value: 14
-            })
+            new BPEntityComponents.SetVariant({ value: 14 })
         ],
         "minecraft:shulker_pink": [
-            new BPEntityComponents.SetVariant({
-                value: 9
-            })
+            new BPEntityComponents.SetVariant({ value: 9 })
         ],
         "minecraft:shulker_purple": [
-            new BPEntityComponents.SetVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetVariant({ value: 5 })
         ],
         "minecraft:shulker_white": [
-            new BPEntityComponents.SetVariant({
-                value: 15
-            })
+            new BPEntityComponents.SetVariant({ value: 15 })
         ],
         "minecraft:shulker_yellow": [
-            new BPEntityComponents.SetVariant({
-                value: 11
-            })
+            new BPEntityComponents.SetVariant({ value: 11 })
         ]
     },
     components: [
         new BPEntityComponents.SetBehaviorHurtByTarget({
-            entityTypes: {
-                filters: EntityFilters.isFamily("shulker", "other", "!=")
-            },
+            entityTypes: { filters: EntityFilters.isFamily("shulker", "other", "!=") },
             priority: 2
         }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 6,
             priority: 1
         }),
@@ -128,18 +89,10 @@ export const ShulkerTemplate = createBPEntity({
             ],
             priority: 3
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetBehaviorRangedAttack({
-            attackInterval: {
-                min: 1,
-                max: 3
-            },
-            attackRange: {
-                min: 0,
-                max: 15
-            },
+            attackInterval: { min: 1, max: 3 },
+            attackRange: { min: 0, max: 15 },
             setPersistent: true
         }),
         new BPEntityComponents.SetBreathable({
@@ -155,14 +108,9 @@ export const ShulkerTemplate = createBPEntity({
                 useMotionPredictionHints: true
             }
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5: 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 5: 0` }),
         new BPEntityComponents.SetFireImmune(),
-        new BPEntityComponents.SetHealth({
-            max: 30,
-            value: 30
-        }),
+        new BPEntityComponents.SetHealth({ max: 30, value: 30 }),
         new BPEntityComponents.SetInteract({
             interactions: [
                 {
@@ -373,39 +321,20 @@ export const ShulkerTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsCollidable(),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/shulker.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            max: 0,
-            value: 0
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/shulker.json" }),
+        new BPEntityComponents.SetMovement({ max: 0, value: 0 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            usingDoorAnnotation: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ usingDoorAnnotation: true }),
         new BPEntityComponents.SetPeek({
-            onClose: {
-                event: "minecraft:on_close"
-            },
-            onOpen: {
-                event: "minecraft:on_open"
-            },
-            onTargetOpen: {
-                event: "minecraft:on_open"
-            }
+            onClose: { event: "minecraft:on_close" },
+            onOpen: { event: "minecraft:on_open" },
+            onTargetOpen: { event: "minecraft:on_open" }
         }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetRendersWhenInvisible(),
-        new BPEntityComponents.SetShooter({
-            projectiles: [
-                {
-                    def: MinecraftEntityTypes.ShulkerBullet
-                }
-            ]
-        }),
+        new BPEntityComponents.SetShooter({ def: "minecraft:shulker_bullet" }),
         new BPEntityComponents.SetTypeFamily({
             family: ["shulker", "monster", "mob"]
         })
@@ -496,5 +425,5 @@ export const ShulkerTemplate = createBPEntity({
                 componentGroups: ["minecraft:shulker_yellow"]
             }
         }
-    }
+    },
 });

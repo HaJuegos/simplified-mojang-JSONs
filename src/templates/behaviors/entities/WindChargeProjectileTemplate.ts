@@ -1,28 +1,23 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Wind Charge para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Wind Charge Projectile para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WindChargeProjectileTemplate = createBPEntity({
     id: MinecraftEntityTypes.WindChargeProjectile,
-    description: {
-        isSummonable: true,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: true },
     componentsGroups: {},
     components: [
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "wind_charge", "wind_charge_projectile"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.3125,
-            width: 0.3125
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.3125, width: 0.3125 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -48,16 +43,17 @@ export const WindChargeProjectileTemplate = createBPEntity({
             reflectImmunity: 0.5,
             gravity: 0,
             inertia: 1,
-            ignoredEntities: ["ender_crystal", "wind_charge_projectile", "breeze_wind_charge_projectile"],
+            ignoredEntities: [
+                "ender_crystal",
+                "wind_charge_projectile",
+                "breeze_wind_charge_projectile"
+            ],
             multipleTargets: false,
             liquidInertia: 1,
             onHit: {
                 impactDamage: {
                     applyKnockbackToBlockingTargets: true,
-                    damage: {
-                        min: 1,
-                        max: 1
-                    },
+                    damage: { min: 1, max: 1 },
                     knockback: true,
                     maxCriticalDamage: 1
                 },
@@ -71,5 +67,5 @@ export const WindChargeProjectileTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetPushableByBlock()
     ],
-    events: {}
+    events: {},
 });

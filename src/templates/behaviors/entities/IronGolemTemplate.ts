@@ -1,20 +1,17 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Golem de Hierro para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Iron Golem para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const IronGolemTemplate = createBPEntity({
     id: MinecraftEntityTypes.IronGolem,
-    description: {
-        isSummonable: true,
-        isSpawneable: true
-    },
+    description: { isSpawneable: true, isSummonable: true },
     componentsGroups: {
         "minecraft:player_created": [
             new BPEntityComponents.SetBehaviorHurtByTarget({
@@ -53,40 +50,25 @@ export const IronGolemTemplate = createBPEntity({
     },
     components: [
         new BPEntityComponents.SetAttack({
-            damage: {
-                rangeMax: 21,
-                rangeMin: 7
-            }
+            damage: { max: 21, min: 7 }
         }),
-        new BPEntityComponents.SetBalloonable({
-            mass: 2
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 2 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
-            entityTypes: {
-                filters: EntityFilters.isFamily("creeper", "other", "not")
-            },
+            entityTypes: { filters: EntityFilters.isFamily("creeper", "other", "not") },
             priority: 2
         }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 6,
             priority: 7
         }),
-        new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-            trackTarget: true,
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorMeleeBoxAttack({ trackTarget: true, priority: 1 }),
         new BPEntityComponents.SetBehaviorMoveThroughVillage({
             onlyAtNight: true,
             priority: 3,
             speedMultiplier: 0.6
         }),
-        new BPEntityComponents.SetBehaviorMoveTowardsDwellingRestriction({
-            priority: 4
-        }),
+        new BPEntityComponents.SetBehaviorMoveTowardsDwellingRestriction({ priority: 4 }),
         new BPEntityComponents.SetBehaviorMoveTowardsTarget({
             priority: 2,
             speedMultiplier: 0.9,
@@ -117,13 +99,8 @@ export const IronGolemTemplate = createBPEntity({
             ],
             priority: 3
         }),
-        new BPEntityComponents.SetBehaviorOfferFlower({
-            filters: EntityFilters.isDaytime(),
-            priority: 5
-        }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorOfferFlower({ filters: EntityFilters.isDaytime(), priority: 5 }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetBehaviorRandomStroll({
             priority: 6,
             speedMultiplier: 0.6,
@@ -142,26 +119,13 @@ export const IronGolemTemplate = createBPEntity({
             priority: 1
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 2.9,
-            width: 1.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 2.9, width: 1.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
-            ]
+            triggers: { cause: "fall", dealsDamage: "no" }
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 100,
-            value: 100
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
+        new BPEntityComponents.SetHealth({ max: 100, value: 100 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -191,17 +155,11 @@ export const IronGolemTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 1
-        }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 1 }),
         new BPEntityComponents.SetLeashable(),
         new BPEntityComponents.SetLeashableTo(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/iron_golem.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/iron_golem.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -412,5 +370,5 @@ export const IronGolemTemplate = createBPEntity({
                 componentGroups: ["minecraft:village_created"]
             }
         }
-    }
+    },
 });

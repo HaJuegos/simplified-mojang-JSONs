@@ -37,6 +37,7 @@ export { FrozenPeaksBiomeTemplate } from "./FrozenPeaksBiomeTemplate";
 export { FrozenRiverBiomeTemplate } from "./FrozenRiverBiomeTemplate";
 export { GroveBiomeTemplate } from "./GroveBiomeTemplate";
 export { HellBiomeTemplate } from "./HellBiomeTemplate";
+export { IceCavesBiomeTemplate } from "./IceCavesBiomeTemplate";
 export { IceMountainsBiomeTemplate } from "./IceMountainsBiomeTemplate";
 export { IcePlainsBiomeTemplate } from "./IcePlainsBiomeTemplate";
 export { IcePlainsSpikesBiomeTemplate } from "./IcePlainsSpikesBiomeTemplate";

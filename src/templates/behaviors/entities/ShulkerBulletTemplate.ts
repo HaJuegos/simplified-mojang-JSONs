@@ -1,29 +1,28 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la bala de Shulker para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Shulker Bullet para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ShulkerBulletTemplate = createBPEntity({
     id: MinecraftEntityTypes.ShulkerBullet,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isSummonable: false,
-        isSpawneable: false
+        isSpawneable: false,
+        isSummonable: false
     },
     componentsGroups: {},
     components: [
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "shulker_bullet"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.625,
-            width: 0.625
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.625, width: 0.625 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -31,9 +30,7 @@ export const ShulkerBulletTemplate = createBPEntity({
                 useMotionPredictionHints: true
             }
         }),
-        new BPEntityComponents.SetPhysics({
-            hasCollision: false
-        }),
+        new BPEntityComponents.SetPhysics({ hasCollision: false }),
         new BPEntityComponents.SetProjectile({
             anchor: "eye_height",
             critParticleOnHurt: true,
@@ -44,10 +41,7 @@ export const ShulkerBulletTemplate = createBPEntity({
             onHit: {
                 impactDamage: {
                     applyKnockbackToBlockingTargets: true,
-                    damage: {
-                        min: 4,
-                        max: 4
-                    },
+                    damage: { min: 4, max: 4 },
                     knockback: true
                 },
                 mobEffect: {
@@ -61,10 +55,7 @@ export const ShulkerBulletTemplate = createBPEntity({
                         }
                     ]
                 },
-                particleOnHit: {
-                    onOtherHit: true,
-                    particleType: "largeexplode"
-                },
+                particleOnHit: { onOtherHit: true, particleType: "largeexplode" },
                 removeOnHit: {}
             },
             offset: [0, -0.1, 0],
@@ -75,5 +66,5 @@ export const ShulkerBulletTemplate = createBPEntity({
             isolatedPhysics: false
         })
     ],
-    events: {}
+    events: {},
 });

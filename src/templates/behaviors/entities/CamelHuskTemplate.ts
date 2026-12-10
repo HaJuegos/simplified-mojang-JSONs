@@ -1,34 +1,32 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Camello Zombie para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Camel Husk para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CamelHuskTemplate = createBPEntity({
     id: MinecraftEntityTypes.CamelHusk,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     properties: {
         "minecraft:has_rider_mounted": {
             clientSync: false,
-            type: "bool",
-            default: false
+            default: false,
+            type: "bool"
         }
     },
     componentsGroups: {
         "minecraft:camel_husk_saddled": [
-            new BPEntityComponents.SetBehaviorPlayerRideTamed({
-                priority: 1
-            }),
+            new BPEntityComponents.SetBehaviorPlayerRideTamed({ priority: 1 }),
             new BPEntityComponents.SetDashAction({
                 cooldownTime: 2.75,
                 horizontalMomentum: 20,
@@ -38,17 +36,11 @@ export const CamelHuskTemplate = createBPEntity({
             new BPEntityComponents.SetIsSaddled()
         ],
         "minecraft:camel_husk_sitting": [
-            new BPEntityComponents.SetCollisionBox({
-                height: 0.945,
-                width: 1.7
-            }),
+            new BPEntityComponents.SetCollisionBox({ height: 0.945, width: 1.7 }),
             new BPEntityComponents.SetPushableByBlock()
         ],
         "minecraft:camel_husk_standing": [
-            new BPEntityComponents.SetCollisionBox({
-                height: 2.375,
-                width: 1.7
-            }),
+            new BPEntityComponents.SetCollisionBox({ height: 2.375, width: 1.7 }),
             new BPEntityComponents.SetPushableByEntity({
                 presets: [
                     {
@@ -75,12 +67,8 @@ export const CamelHuskTemplate = createBPEntity({
                     {
                         acceptedItems: ["saddle"],
                         item: "saddle",
-                        onEquip: {
-                            event: "minecraft:camel_husk_saddled"
-                        },
-                        onUnequip: {
-                            event: "minecraft:camel_husk_unsaddled"
-                        },
+                        onEquip: { event: "minecraft:camel_husk_saddled" },
+                        onUnequip: { event: "minecraft:camel_husk_unsaddled" },
                         slot: 0
                     }
                 ]
@@ -138,7 +126,11 @@ export const CamelHuskTemplate = createBPEntity({
             new BPEntityComponents.SetLeashable({
                 presets: [
                     {
-                        filter: EntityFilters.isFamily("happy_ghast", "other"),
+                        filter: {
+                            subject: "other",
+                            test: "is_family",
+                            value: "happy_ghast"
+                        },
                         springType: "quad_dampened"
                     }
                 ]
@@ -148,14 +140,8 @@ export const CamelHuskTemplate = createBPEntity({
         "minecraft:camel_husk_with_hostile_rider": [
             new BPEntityComponents.SetAddRider({
                 riders: [
-                    {
-                        entityType: "minecraft:husk",
-                        spawnEvent: "minecraft:spawn_as_rider"
-                    },
-                    {
-                        entityType: "minecraft:parched",
-                        spawnEvent: "minecraft:ranged_mode"
-                    }
+                    { entityType: "minecraft:husk", spawnEvent: "minecraft:spawn_as_rider" },
+                    { entityType: "minecraft:parched", spawnEvent: "minecraft:ranged_mode" }
                 ]
             })
         ]
@@ -167,19 +153,14 @@ export const CamelHuskTemplate = createBPEntity({
             priority: 0,
             timeUnderWaterToDismountPassengers: 2
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 8 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 3,
             targetDist: 0,
             speedMultiplier: 4,
             trackTarget: true
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetBehaviorRandomLookAroundAndSit({
             minLookTime: 80,
             continueIfLeashed: true,
@@ -193,10 +174,7 @@ export const CamelHuskTemplate = createBPEntity({
             probability: 0.001,
             randomLookAroundCooldown: 5
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 2
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 2 }),
         new BPEntityComponents.SetBreathable({
             breathesAir: true,
             breathesWater: true,
@@ -204,19 +182,14 @@ export const CamelHuskTemplate = createBPEntity({
             totalSupply: 15
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 2.375,
-            width: 1.7
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 2.375, width: 1.7 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    damageModifier: -4,
-                    dealsDamage: "yes"
-                }
-            ]
+            triggers: {
+                cause: "fall",
+                damageModifier: -4,
+                dealsDamage: "yes"
+            }
         }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
@@ -243,17 +216,13 @@ export const CamelHuskTemplate = createBPEntity({
             onBred: "Math.Random(1,7)",
             onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
         }),
+        new BPEntityComponents.SetFreezingImmune(),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    healAmount: 2,
-                    item: "rabbit_foot"
-                }
+                { healAmount: 2, item: "rabbit_foot" }
             ]
         }),
-        new BPEntityComponents.SetHealth({
-            value: 32
-        }),
+        new BPEntityComponents.SetHealth({ value: 32 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -263,24 +232,18 @@ export const CamelHuskTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetInventory({
-            containerType: "horse"
-        }),
+        new BPEntityComponents.SetInventory({ containerType: "horse" }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetIsTamed(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/camel_husk.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/camel_husk.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.09
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.09 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            avoidDamageBlocks: true,
-            canPathOverWater: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ avoidDamageBlocks: true, canPathOverWater: true }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetRideable({
             crouchingSkipInteract: true,
@@ -312,16 +275,17 @@ export const CamelHuskTemplate = createBPEntity({
     events: {
         "minecraft:entity_spawned": {
             add: {
-                componentGroups: ["minecraft:camel_husk_standing", "minecraft:camel_husk_with_no_hostile_rider"]
+                componentGroups: [
+                    "minecraft:camel_husk_standing",
+                    "minecraft:camel_husk_with_no_hostile_rider"
+                ]
             }
         },
         "minecraft:all_riders_dismounted": {
             add: {
                 componentGroups: ["minecraft:camel_husk_with_no_hostile_rider"]
             },
-            setProperty: {
-                "minecraft:has_rider_mounted": false
-            },
+            setProperty: { "minecraft:has_rider_mounted": false },
             remove: {
                 componentGroups: ["minecraft:camel_husk_with_hostile_rider"]
             }
@@ -337,9 +301,7 @@ export const CamelHuskTemplate = createBPEntity({
             }
         },
         "minecraft:rider_mounted": {
-            setProperty: {
-                "minecraft:has_rider_mounted": true
-            }
+            setProperty: { "minecraft:has_rider_mounted": true }
         },
         "minecraft:stop_sitting": {
             add: {
@@ -359,14 +321,15 @@ export const CamelHuskTemplate = createBPEntity({
         },
         "minecraft:spawn_with_rider": {
             add: {
-                componentGroups: ["minecraft:camel_husk_standing", "minecraft:camel_husk_with_hostile_rider"]
+                componentGroups: [
+                    "minecraft:camel_husk_standing",
+                    "minecraft:camel_husk_with_hostile_rider"
+                ]
             },
-            setProperty: {
-                "minecraft:has_rider_mounted": true
-            },
+            setProperty: { "minecraft:has_rider_mounted": true },
             remove: {
                 componentGroups: ["minecraft:camel_husk_with_no_hostile_rider"]
             }
         }
-    }
+    },
 });

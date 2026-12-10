@@ -8,7 +8,7 @@ interface RideableData extends BPComponent {
     crouchingSkipInteract?: boolean;
     familyTypes?: string[];
     interactText?: string;
-    dismountMode?: "default" | "on_top_center";
+    dismountMode?: "default" | "on_top_center" | "look_direction";
     onRiderEnterEvent?: string | EntityFiltersTarget;
     onRiderExitEvent?: string | EntityFiltersTarget;
     passengerMaxWidth?: number;

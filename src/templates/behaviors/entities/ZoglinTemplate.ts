@@ -1,48 +1,37 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Araña de cueva para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Zoglin para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ZoglinTemplate = createBPEntity({
     id: MinecraftEntityTypes.Zoglin,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
-        "angry_zoglin": [
+        angry_zoglin: [
             new BPEntityComponents.SetAngry({
                 angrySoundId: "angry",
-                calmEvent: {
-                    event: "become_calm_event",
-                    target: "self"
-                },
+                calmEvent: { event: "become_calm_event", target: "self" },
                 duration: 10,
-                soundInterval: {
-                    range_max: 5,
-                    range_min: 2
-                }
+                soundInterval: { rangeMax: 5, rangeMin: 2 }
             })
         ],
-        "zoglin_adult": [
+        zoglin_adult: [
             new BPEntityComponents.SetAttack({
-                damage: [3, 8]
+                damage: { min: 3, max: 8 }
             }),
-            new BPEntityComponents.SetBehaviorHurtByTarget({
-                priority: 1
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.4,
-                width: 1.4
-            }),
+            new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.4, width: 1.4 }),
             new BPEntityComponents.SetCustomHitTest({
                 hitboxes: [
                     {
@@ -54,17 +43,18 @@ export const ZoglinTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetTypeFamily({
-                family: ["zoglin", "zoglin_adult", "undead", "monster", "mob"]
+                family: [
+                    "zoglin",
+                    "zoglin_adult",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             })
         ],
-        "zoglin_baby": [
-            new BPEntityComponents.SetAttack({
-                damage: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                height: 1.7,
-                width: 1.5
-            }),
+        zoglin_baby: [
+            new BPEntityComponents.SetAttack({ damage: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ height: 1.7, width: 1.5 }),
             new BPEntityComponents.SetCustomHitTest({
                 hitboxes: [
                     {
@@ -75,20 +65,21 @@ export const ZoglinTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetTypeFamily({
-                family: ["zoglin", "zoglin_baby", "undead", "monster", "mob"]
+                family: [
+                    "zoglin",
+                    "zoglin_baby",
+                    "undead",
+                    "monster",
+                    "mob"
+                ]
             })
         ]
     },
     components: [
         new BPEntityComponents.SetBalloonable(),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookDistance: 6,
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 8 }),
         new BPEntityComponents.SetBehaviorMeleeBoxAttack({
             speedMultiplier: 1.15,
             trackTarget: true,
@@ -107,13 +98,8 @@ export const ZoglinTemplate = createBPEntity({
             ],
             priority: 3
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 1 }),
         new BPEntityComponents.SetBreathable({
             breathesWater: true,
             suffocateTime: 0,
@@ -135,26 +121,19 @@ export const ZoglinTemplate = createBPEntity({
                 )
             )
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0` }),
         new BPEntityComponents.SetFireImmune(),
-        new BPEntityComponents.SetHealth({
-            max: 40,
-            value: 40
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 40, value: 40 }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetKnockbackResistance({
-            value: 0.6
-        }),
+        new BPEntityComponents.SetKnockbackResistance({ value: 0.6 }),
         new BPEntityComponents.SetLeashable(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/zoglin.json"
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/zoglin.json" }),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -164,33 +143,26 @@ export const ZoglinTemplate = createBPEntity({
             isAmphibious: true
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:zoglin": "minecraft:zoglin"
-            }
+            offspringPairs: { "minecraft:zoglin": "minecraft:zoglin" }
         }),
-        new BPEntityComponents.SetOnTargetAcquired({
-            event: "become_angry_event",
-            target: "self"
-        }),
+        new BPEntityComponents.SetOnTargetAcquired({ event: "become_angry_event", target: "self" }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetSpawnEggInteraction()
     ],
     events: {
-        "become_calm_event": {
+        become_calm_event: {
             remove: {
                 componentGroups: ["angry_zoglin"]
             }
         },
-        "become_angry_event": {
+        become_angry_event: {
             add: {
                 componentGroups: ["angry_zoglin"]
             }
         },
-        "minecraft:entity_born": {
-            trigger: "minecraft:as_baby"
-        },
+        "minecraft:entity_born": { trigger: "minecraft:as_baby" },
         "minecraft:as_adult": {
             add: {
                 componentGroups: ["zoglin_adult"]
@@ -204,16 +176,16 @@ export const ZoglinTemplate = createBPEntity({
         "minecraft:entity_spawned": {
             randomize: [
                 {
-                    weight: 95,
                     add: {
                         componentGroups: ["zoglin_adult"]
-                    }
+                    },
+                    weight: 95
                 },
                 {
-                    weight: 5,
                     add: {
                         componentGroups: ["zoglin_baby"]
-                    }
+                    },
+                    weight: 5
                 }
             ]
         },
@@ -233,5 +205,5 @@ export const ZoglinTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

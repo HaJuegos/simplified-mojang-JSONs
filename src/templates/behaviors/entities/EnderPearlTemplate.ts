@@ -1,20 +1,21 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Ender Pearl para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const EnderPearlTemplate = createBPEntity({
     id: MinecraftEntityTypes.EnderPearl,
     description: {
         spawnCategory: SpawnCategoryEntities.Misc,
-        isSummonable: false,
-        isSpawneable: false
+        isSpawneable: false,
+        isSummonable: false
     },
     componentsGroups: {
         "minecraft:no_spawn": [
@@ -36,10 +37,7 @@ export const EnderPearlTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "ender_pearl"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.25,
-            width: 0.25
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.25, width: 0.25 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -79,5 +77,5 @@ export const EnderPearlTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

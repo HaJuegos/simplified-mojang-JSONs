@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Caballo esqueleto para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Skeleton Horse para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SkeletonHorseTemplate = createBPEntity({
     id: MinecraftEntityTypes.SkeletonHorse,
@@ -23,29 +23,14 @@ export const SkeletonHorseTemplate = createBPEntity({
         ],
         "minecraft:skeleton_horse_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 4,
-                speedMultiplier: 1
-            }),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.96,
-                height: 2.24
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 4, speedMultiplier: 1 }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.96, height: 2.24 })
         ],
         "minecraft:skeleton_horse_adult": [
-            new BPEntityComponents.SetExperienceReward({
-                onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/skeleton_horse.json"
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.4,
-                height: 1.6
-            }),
+            new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/skeleton_horse.json" }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.6 }),
             new BPEntityComponents.SetLeashableTo(),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
@@ -67,14 +52,10 @@ export const SkeletonHorseTemplate = createBPEntity({
         ],
         "minecraft:lightning_immune": [
             new BPEntityComponents.SetDamageSensor({
-                triggers: [
-                    {
-                        onDamage: {
-                            filters: EntityFilters.isFamily("lightning", "other")
-                        },
-                        dealsDamage: "no"
-                    }
-                ]
+                triggers: {
+                    onDamage: { filters: EntityFilters.isFamily("lightning", "other") },
+                    dealsDamage: "no"
+                }
             })
         ]
     },
@@ -89,10 +70,8 @@ export const SkeletonHorseTemplate = createBPEntity({
             suffocateTime: 0,
             breathesWater: true
         }),
-        new BPEntityComponents.SetHealth({
-            value: 15,
-            max: 15
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ value: 15, max: 15 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -102,12 +81,11 @@ export const SkeletonHorseTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.2
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.08
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.2 }),
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.08 }),
         new BPEntityComponents.SetNavigationWalk({
             isAmphibious: true,
             avoidWater: true,
@@ -117,21 +95,20 @@ export const SkeletonHorseTemplate = createBPEntity({
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:skeleton_horse": "minecraft:skeleton_horse"
-            }
+            offspringPairs: { "minecraft:skeleton_horse": "minecraft:skeleton_horse" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetHorseJumpStrength({
-            value: {
-                rangeMin: 0.4,
-                rangeMax: 1
-            }
+            value: { rangeMin: 0.4, rangeMax: 1 }
         }),
         new BPEntityComponents.SetLeashable({
             presets: [
                 {
-                    filter: EntityFilters.isFamily("happy_ghast", "other"),
+                    filter: {
+                        test: "is_family",
+                        subject: "other",
+                        value: "happy_ghast"
+                    },
                     springType: "quad_dampened"
                 }
             ]
@@ -159,18 +136,13 @@ export const SkeletonHorseTemplate = createBPEntity({
         new BPEntityComponents.SetInputGroundControlled(),
         new BPEntityComponents.SetCanPowerJump(),
         new BPEntityComponents.SetBalloonable(),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.7
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.7 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetIsTamed(),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity({
@@ -226,5 +198,5 @@ export const SkeletonHorseTemplate = createBPEntity({
                 componentGroups: ["minecraft:skeleton_horse_adult", "minecraft:lightning_immune"]
             }
         }
-    }
+    },
 });

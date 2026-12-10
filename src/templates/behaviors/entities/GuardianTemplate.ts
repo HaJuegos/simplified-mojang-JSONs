@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,25 +8,21 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Guardian para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const GuardianTemplate = createBPEntity({
     id: MinecraftEntityTypes.Guardian,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {
         "minecraft:guardian_aggressive": [
-            new BPEntityComponents.SetBehaviorGuardianAttack({
-                priority: 4
-            }),
+            new BPEntityComponents.SetBehaviorGuardianAttack({ priority: 4 }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
-                attackInterval: {
-                    max: 1
-                },
+                attackInterval: { max: 1 },
                 mustSee: true,
                 entityTypes: [
                     {
@@ -41,10 +37,7 @@ export const GuardianTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTargetNearbySensor({
                 insideRange: 3,
-                onInsideRange: {
-                    event: "minecraft:target_too_close",
-                    target: "self"
-                },
+                onInsideRange: { event: "minecraft:target_too_close", target: "self" },
                 outsideRange: 4
             })
         ],
@@ -60,47 +53,31 @@ export const GuardianTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: [1, 3],
-                timeDownEvent: {
-                    event: "minecraft:target_far_enough",
-                    target: "self"
-                }
+                time: { min: 1, max: 3 },
+                timeDownEvent: { event: "minecraft:target_far_enough", target: "self" }
             })
         ]
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.in.water",
-                    condition: `${MoLang.headIsInWater()}`
-                }
+                { condition: `${MoLang.headIsInWater()}`, soundID: "ambient.in.water" }
             ],
-            minRandomCooldownSound: 8,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 8
         }),
-        new BPEntityComponents.SetAttack({
-            damage: 5
-        }),
-        new BPEntityComponents.SetBehaviorGuardianAttack({
-            priority: 4
-        }),
+        new BPEntityComponents.SetAttack({ damage: 6 }),
+        new BPEntityComponents.SetBehaviorGuardianAttack({ priority: 4 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 12,
             probability: 0.01,
             priority: 8
         }),
-        new BPEntityComponents.SetBehaviorMoveTowardsHomeRestriction({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorMoveTowardsHomeRestriction({ priority: 5 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
-            attackInterval: {
-                max: 1
-            },
+            attackInterval: { max: 1 },
             mustSee: true,
             entityTypes: [
                 {
@@ -113,41 +90,23 @@ export const GuardianTemplate = createBPEntity({
             ],
             priority: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetBehaviorRandomSwim({
             avoidSurface: false,
             speedMultiplier: 1,
             interval: 80,
             priority: 7
         }),
-        new BPEntityComponents.SetBreathable({
-            breathesWater: true
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.85,
-            width: 0.85
-        }),
+        new BPEntityComponents.SetBreathable({ breathesWater: true }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.85, width: 0.85 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 10 : 0`
-        }),
-        new BPEntityComponents.SetFollowRange({
-            max: 16,
-            value: 16
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 30,
-            value: 30
-        }),
-        new BPEntityComponents.SetHome({
-            restrictionRadius: 16,
-            restrictionType: 'random_movement'
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 10 : 0` }),
+        new BPEntityComponents.SetFollowRange({ max: 16, value: 16 }),
+        new BPEntityComponents.SetHealth({ max: 30, value: 30 }),
+        new BPEntityComponents.SetHome({ restrictionRadius: 16, restrictionType: "random_movement" }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -159,12 +118,8 @@ export const GuardianTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/guardian.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.12
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/guardian.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.12 }),
         new BPEntityComponents.SetMovementSway(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
@@ -180,18 +135,13 @@ export const GuardianTemplate = createBPEntity({
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetTargetNearbySensor({
             insideRange: 3,
-            onInsideRange: {
-                event: "minecraft:target_too_close",
-                target: "self"
-            },
+            onInsideRange: { event: "minecraft:target_too_close", target: "self" },
             outsideRange: 4
         }),
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "guardian", "monster", "mob"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.12
-        }),
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.12 }),
         new BPEntityComponents.SetUsesLegacyFriction()
     ],
     events: {
@@ -211,5 +161,5 @@ export const GuardianTemplate = createBPEntity({
                 componentGroups: ["minecraft:guardian_aggressive"]
             }
         }
-    }
+    },
 });

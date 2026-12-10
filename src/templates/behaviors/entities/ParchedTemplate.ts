@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,20 +8,18 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Parched para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ParchedTemplate = createBPEntity({
     id: MinecraftEntityTypes.Parched,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:melee_attack": [
-            new BPEntityComponents.SetAttack({
-                damage: 2
-            }),
+            new BPEntityComponents.SetAttack({ damage: 2 }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                 speedMultiplier: 1.25,
                 trackTarget: true,
@@ -31,33 +29,24 @@ export const ParchedTemplate = createBPEntity({
                 triggers: [
                     {
                         event: "minecraft:ranged_mode",
-                        filters: EntityFilters.allOf(EntityFilters.inWater(false), EntityFilters.hasRangedWeapon())
+                        filters: EntityFilters.allOf(
+                            EntityFilters.inWater(false),
+                            EntityFilters.hasRangedWeapon()
+                        )
                     }
                 ]
             })
         ],
         "minecraft:ranged_attack": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 3.5,
-                    max: 3.5
-                },
-                attackRange: {
-                    min: 0,
-                    max: 15
-                },
+                attackInterval: { min: 3.5, max: 3.5 },
+                attackRange: { min: 0, max: 15 },
                 priority: 1
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.isUnderwater()
-                    },
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.hasRangedWeapon(false)
-                    },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) },
                     {
                         event: "minecraft:switch_to_hard_ranged",
                         filters: EntityFilters.isDifficulty("hard")
@@ -65,37 +54,21 @@ export const ParchedTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetShooter({
-                sound: "bow",
-                projectiles: [
-                    {
-                        def: 'minecraft:arrow',
-                        auxVal: 35
-                    }
-                ]
+                auxVal: 35,
+                def: "minecraft:arrow",
+                sound: "bow"
             })
         ],
         "minecraft:ranged_attack_hard": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackInterval: {
-                    min: 2.5,
-                    max: 2.5
-                },
-                attackRange: {
-                    min: 0,
-                    max: 15
-                },
+                attackInterval: { min: 2.5, max: 2.5 },
+                attackRange: { min: 0, max: 15 },
                 priority: 1
             }),
             new BPEntityComponents.SetEnvironmentSensor({
                 triggers: [
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.isUnderwater()
-                    },
-                    {
-                        event: "minecraft:melee_mode",
-                        filters: EntityFilters.hasRangedWeapon(false)
-                    },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                    { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) },
                     {
                         event: "minecraft:switch_to_normal_ranged",
                         filters: EntityFilters.isDifficulty("hard", "self", "!=")
@@ -103,13 +76,9 @@ export const ParchedTemplate = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetShooter({
-                sound: "bow",
-                projectiles: [
-                    {
-                        def: 'minecraft:arrow',
-                        auxVal: 35
-                    }
-                ]
+                auxVal: 35,
+                def: "minecraft:arrow",
+                sound: "bow"
             })
         ]
     },
@@ -125,34 +94,21 @@ export const ParchedTemplate = createBPEntity({
             ],
             priority: 5
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 4
-        }),
-        new BPEntityComponents.SetBehaviorFleeSun({
-            priority: 3,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 4 }),
+        new BPEntityComponents.SetBehaviorFleeSun({ priority: 3, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("breeze", "other", "!=")
-                }
+                { filters: EntityFilters.isFamily("breeze", "other", "!=") }
             ],
             priority: 2
         }),
-        new BPEntityComponents.SetBehaviorLookAtPlayer({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorLookAtPlayer({ priority: 8 }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             reselectTargets: true,
             mustSee: true,
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("player", "other")
-                },
-                {
-                    filters: EntityFilters.isFamily("irongolem", "other")
-                },
+                { filters: EntityFilters.isFamily("player", "other") },
+                { filters: EntityFilters.isFamily("irongolem", "other") },
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.isFamily("baby_turtle", "other"),
@@ -165,9 +121,7 @@ export const ParchedTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorPickupItems({
             canPickupAnyItem: true,
             excludedItems: [
-                {
-                    tags: `${MoLang.allTags('minecraft:is_spear')}`
-                }
+                { tags: "q.all_tags('minecraft:is_spear')" }
             ],
             pickupBasedOnChance: true,
             goalRadius: 2,
@@ -175,56 +129,38 @@ export const ParchedTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 1 }),
         new BPEntityComponents.SetBreathable({
             breathesWater: true,
             suffocateTime: 0,
             totalSupply: 15
         }),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
         new BPEntityComponents.SetEnvironmentSensor({
             triggers: [
-                {
-                    event: "minecraft:melee_mode",
-                    filters: EntityFilters.isUnderwater()
-                },
-                {
-                    event: "minecraft:melee_mode",
-                    filters: EntityFilters.hasRangedWeapon(false)
-                }
+                { event: "minecraft:melee_mode", filters: EntityFilters.isUnderwater() },
+                { event: "minecraft:melee_mode", filters: EntityFilters.hasRangedWeapon(false) }
             ]
         }),
         new BPEntityComponents.SetEquipItem({
             excludedItems: [
-                {
-                    item: "minecraft:banner:15"
-                }
+                { item: "minecraft:banner:15" },
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
             ]
         }),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/skeleton_gear.json"
-        }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/skeleton_gear.json" }),
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? 5 + (${MoLang.equipmentCount()} * Math.Random(1,3)) : 0`
         }),
-        new BPEntityComponents.SetHealth({
-            max: 16,
-            value: 16
-        }),
+        new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetHealth({ max: 16, value: 16 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -236,15 +172,11 @@ export const ParchedTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/parched.json"
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/parched.json" }),
         new BPEntityComponents.SetMobEffectImmunity({
-            mobEffects: ["weakness"]
+            mobEffects: ["freezing", "weakness"]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -501,7 +433,13 @@ export const ParchedTemplate = createBPEntity({
             singularPickup: true
         }),
         new BPEntityComponents.SetTypeFamily({
-            family: ["parched", "skeleton", "monster", "mob", "undead"]
+            family: [
+                "parched",
+                "skeleton",
+                "monster",
+                "mob",
+                "undead"
+            ]
         })
     ],
     events: {
@@ -567,5 +505,5 @@ export const ParchedTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

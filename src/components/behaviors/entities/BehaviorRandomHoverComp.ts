@@ -4,7 +4,7 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 interface BehaviorRandomHoverData extends BPComponent {
     priority: number;
     speedMultiplier?: number;
-    hoverHeight?: {
+    hoverHeight?: [number, number] | {
         min: number;
         max: number;
     };

@@ -1,39 +1,31 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Evoker para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Evocation Illager para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const EvocationIllagerTemplate = createBPEntity({
     id: MinecraftEntityTypes.EvocationIllager,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:celebrate": [
             new BPEntityComponents.SetBehaviorCelebrate({
                 celebrationSound: "celebrate",
                 duration: 30,
-                jumpInterval: {
-                    max: 3.5,
-                    min: 1
-                },
-                onCelebrationEndEvent: {
-                    event: "minecraft:stop_celebrating",
-                    target: "self"
-                },
+                jumpInterval: { max: 3.5, min: 1 },
+                onCelebrationEndEvent: { event: "minecraft:stop_celebrating", target: "self" },
                 priority: 5,
-                soundInterval: {
-                    max: 7,
-                    min: 2
-                }
+                soundInterval: { max: 7, min: 2 }
             })
         ],
         "minecraft:raid_despawn": [
@@ -43,14 +35,11 @@ export const EvocationIllagerTemplate = createBPEntity({
         ],
         "minecraft:raid_configuration": [
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient.in.raid",
-                minRandomCooldownSound: 2,
-                maxRandomCooldownSound: 4
+                soundEvent: "ambient.in.raid",
+                minRandomCooldownSound: 4,
+                maxRandomCooldownSound: 2
             }),
-            new BPEntityComponents.SetBehaviorMoveToVillage({
-                priority: 6,
-                speedMultiplier: 0.7
-            }),
+            new BPEntityComponents.SetBehaviorMoveToVillage({ priority: 6, speedMultiplier: 0.7 }),
             new BPEntityComponents.SetDweller({
                 canFindPoi: false,
                 dwellingType: "village",
@@ -81,31 +70,18 @@ export const EvocationIllagerTemplate = createBPEntity({
             ],
             priority: 5
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
-            entityTypes: {
-                filters: EntityFilters.isFamily("illager", "other", "!="),
-                maxDist: 64
-            },
+            entityTypes: { filters: EntityFilters.isFamily("illager", "other", "!="), maxDist: 64 },
             priority: 1
         }),
         new BPEntityComponents.SetBehaviorLookAtEntity({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 10
         }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 3,
             probability: 1,
             priority: 9
@@ -138,10 +114,7 @@ export const EvocationIllagerTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 8,
-            speedMultiplier: 0.6
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 0.6 }),
         new BPEntityComponents.SetBehaviorSendEvent({
             eventChoices: [
                 {
@@ -244,28 +217,20 @@ export const EvocationIllagerTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
         new BPEntityComponents.SetCanJoinRaid(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetEquipItem(),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: 10
+        new BPEntityComponents.SetEquipItem({
+            excludedItems: [
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
+            ]
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 24,
-            value: 24
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: 10 }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
+        new BPEntityComponents.SetHealth({ max: 24, value: 24 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -277,12 +242,8 @@ export const EvocationIllagerTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/evocation_illager.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.5
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/evocation_illager.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.5 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -294,8 +255,8 @@ export const EvocationIllagerTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetPersistent(),
         new BPEntityComponents.SetPhysics(),
-        new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
+        new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetShareables({
             items: [
                 {
@@ -350,5 +311,5 @@ export const EvocationIllagerTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

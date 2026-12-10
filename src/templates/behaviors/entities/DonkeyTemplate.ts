@@ -6,9 +6,9 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Burro para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Donkey para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DonkeyTemplate = createBPEntity({
     id: MinecraftEntityTypes.Donkey,
@@ -20,85 +20,43 @@ export const DonkeyTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:donkey_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
-                    {
-                        item: "wheat",
-                        growth: 0.016667
-                    },
-                    {
-                        item: "sugar",
-                        growth: 0.025
-                    },
-                    {
-                        item: "hay_block",
-                        growth: 0.15
-                    },
-                    {
-                        item: "apple",
-                        growth: 0.05
-                    },
-                    {
-                        item: "carrot",
-                        growth: 0.05
-                    },
-                    {
-                        item: "golden_carrot",
-                        growth: 0.05
-                    },
-                    {
-                        item: "golden_apple",
-                        growth: 0.2
-                    },
-                    {
-                        item: "appleEnchanted",
-                        growth: 0.2
-                    }
+                    { item: "wheat", growth: 0.016667 },
+                    { item: "sugar", growth: 0.025 },
+                    { item: "hay_block", growth: 0.15 },
+                    { item: "apple", growth: 0.05 },
+                    { item: "carrot", growth: 0.05 },
+                    { item: "golden_carrot", growth: 0.05 },
+                    { item: "golden_apple", growth: 0.2 },
+                    { item: "appleEnchanted", growth: 0.2 }
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 4,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 4, speedMultiplier: 1 })
         ],
         "minecraft:donkey_adult": [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/horse.json"
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/horse.json" }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({
-                priority: 1,
-                speedMultiplier: 1.2
-            }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({ priority: 1, speedMultiplier: 1.2 }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 1 })
         ],
         "minecraft:donkey_wild": [
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["player", "baby_undead"],
                 interactText: "action.interact.mount",
-                seats: [
-                    {
-                        position: [0, 0.925, -0.2]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.925, -0.2]
+                }]
             }),
             new BPEntityComponents.SetBehaviorMountPathing({
                 priority: 2,
@@ -112,62 +70,24 @@ export const DonkeyTemplate = createBPEntity({
                 feedText: "action.interact.feed",
                 rideText: "action.interact.mount",
                 feedItems: [
-                    {
-                        item: "wheat",
-                        temperMod: 3
-                    },
-                    {
-                        item: "sugar",
-                        temperMod: 3
-                    },
-                    {
-                        item: "apple",
-                        temperMod: 3
-                    },
-                    {
-                        item: "carrot",
-                        temperMod: 3
-                    },
-                    {
-                        item: "golden_carrot",
-                        temperMod: 5
-                    },
-                    {
-                        item: "golden_apple",
-                        temperMod: 10
-                    },
-                    {
-                        item: "appleEnchanted",
-                        temperMod: 10
-                    }
+                    { item: "wheat", temperMod: 3 },
+                    { item: "sugar", temperMod: 3 },
+                    { item: "apple", temperMod: 3 },
+                    { item: "carrot", temperMod: 3 },
+                    { item: "golden_carrot", temperMod: 5 },
+                    { item: "golden_apple", temperMod: 10 },
+                    { item: "appleEnchanted", temperMod: 10 }
                 ],
                 autoRejectItems: [
-                    {
-                        item: "horsearmorleather"
-                    },
-                    {
-                        item: "horsearmoriron"
-                    },
-                    {
-                        item: "horsearmorgold"
-                    },
-                    {
-                        item: "horsearmordiamond"
-                    },
-                    {
-                        item: "minecraft:copper_horse_armor"
-                    },
-                    {
-                        item: "minecraft:netherite_horse_armor"
-                    },
-                    {
-                        item: "saddle"
-                    }
+                    { item: "horsearmorleather" },
+                    { item: "horsearmoriron" },
+                    { item: "horsearmorgold" },
+                    { item: "horsearmordiamond" },
+                    { item: "minecraft:copper_horse_armor" },
+                    { item: "minecraft:netherite_horse_armor" },
+                    { item: "saddle" }
                 ],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             })
         ],
         "minecraft:donkey_tamed": [
@@ -178,12 +98,8 @@ export const DonkeyTemplate = createBPEntity({
                         slot: 0,
                         item: "saddle",
                         acceptedItems: ["saddle"],
-                        onEquip: {
-                            event: "minecraft:donkey_saddled"
-                        },
-                        onUnequip: {
-                            event: "minecraft:donkey_unsaddled"
-                        }
+                        onEquip: { event: "minecraft:donkey_saddled" },
+                        onUnequip: { event: "minecraft:donkey_unsaddled" }
                     }
                 ]
             }),
@@ -224,17 +140,12 @@ export const DonkeyTemplate = createBPEntity({
                 crouchingSkipInteract: true,
                 familyTypes: ["player"],
                 interactText: "action.interact.ride.horse",
-                seats: [
-                    {
-                        position: [0, 0.925, -0.2]
-                    }
-                ]
+                seats: [{
+                    position: [0, 0.925, -0.2]
+                }]
             }),
             new BPEntityComponents.SetBehaviorPlayerRideTamed(),
-            new BPEntityComponents.SetInventory({
-                inventorySize: 16,
-                containerType: "horse"
-            }),
+            new BPEntityComponents.SetInventory({ inventorySize: 16, containerType: "horse" }),
             new BPEntityComponents.SetBreedable({
                 requireTame: true,
                 breedsWith: {
@@ -339,19 +250,10 @@ export const DonkeyTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["donkey", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 1.4,
-            height: 1.6
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.6 }),
         new BPEntityComponents.SetHealth({
-            value: {
-                rangeMin: 15,
-                rangeMax: 30
-            }
+            value: { rangeMin: 15, rangeMax: 30 }
         }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
@@ -362,9 +264,7 @@ export const DonkeyTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.175
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.175 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidWater: true,
@@ -376,19 +276,18 @@ export const DonkeyTemplate = createBPEntity({
         new BPEntityComponents.SetOffspring({
             parentCentricAttributeBlending: ["minecraft:health"],
             inheritTamed: false,
-            offspringPairs: {
-                "minecraft:donkey": "minecraft:donkey",
-                "minecraft:horse": "minecraft:mule"
-            }
+            offspringPairs: { "minecraft:donkey": "minecraft:donkey", "minecraft:horse": "minecraft:mule" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetHorseJumpStrength({
-            value: 0.5
-        }),
+        new BPEntityComponents.SetHorseJumpStrength({ value: 0.5 }),
         new BPEntityComponents.SetLeashable({
             presets: [
                 {
-                    filter: EntityFilters.isFamily("happy_ghast", "other"),
+                    filter: {
+                        test: "is_family",
+                        subject: "other",
+                        value: "happy_ghast"
+                    },
                     springType: "quad_dampened"
                 }
             ]
@@ -396,38 +295,14 @@ export const DonkeyTemplate = createBPEntity({
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "wheat",
-                    healAmount: 2
-                },
-                {
-                    item: "sugar",
-                    healAmount: 1
-                },
-                {
-                    item: "hay_block",
-                    healAmount: 20
-                },
-                {
-                    item: "apple",
-                    healAmount: 3
-                },
-                {
-                    item: "carrot",
-                    healAmount: 3
-                },
-                {
-                    item: "golden_carrot",
-                    healAmount: 4
-                },
-                {
-                    item: "golden_apple",
-                    healAmount: 10
-                },
-                {
-                    item: "appleEnchanted",
-                    healAmount: 10
-                }
+                { item: "wheat", healAmount: 2 },
+                { item: "sugar", healAmount: 1 },
+                { item: "hay_block", healAmount: 20 },
+                { item: "apple", healAmount: 3 },
+                { item: "carrot", healAmount: 3 },
+                { item: "golden_carrot", healAmount: 4 },
+                { item: "golden_apple", healAmount: 10 },
+                { item: "appleEnchanted", healAmount: 10 }
             ]
         }),
         new BPEntityComponents.SetDespawn({
@@ -450,27 +325,19 @@ export const DonkeyTemplate = createBPEntity({
                 "minecraft:flowing_lava"
             ]
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.2
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.2 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 5,
             speedMultiplier: 1.2,
             items: ["golden_apple", "appleEnchanted", "golden_carrot"]
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.7
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.7 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity({
             presets: [
@@ -551,14 +418,12 @@ export const DonkeyTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:donkey_saddled"]
             },
-            playSound: {
-                sound: "saddle"
-            }
+            playSound: { sound: "saddle" }
         },
         "minecraft:donkey_unsaddled": {
             remove: {
                 componentGroups: ["minecraft:donkey_saddled"]
             }
         }
-    }
+    },
 });

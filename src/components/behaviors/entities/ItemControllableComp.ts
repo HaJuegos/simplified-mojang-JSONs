@@ -3,7 +3,7 @@ import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/enti
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface ItemControllableData extends BPComponent {
-    controlItems?: (string | MinecraftItemTypes)[];
+    controlItems?: string | MinecraftItemTypes | (string | MinecraftItemTypes)[];
 }
 
 export class SetItemControllable extends BehaviorEntityComponentBuilder<ItemControllableData, "minecraft:item_controllable"> {

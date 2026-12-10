@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Oso Polar para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Polar Bear para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PolarBearTemplate = createBPEntity({
     id: MinecraftEntityTypes.PolarBear,
@@ -20,35 +20,21 @@ export const PolarBearTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 4,
-                speedMultiplier: 1.25
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 4, speedMultiplier: 1.25 })
         ],
         "minecraft:baby_wild": [
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:on_scared",
-                target: "self"
-            }),
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:on_scared", target: "self" }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 4,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("player", "other"),
-                        maxDist: 16
-                    }
+                    { filters: EntityFilters.isFamily("player", "other"), maxDist: 16 }
                 ]
             })
         ],
@@ -57,55 +43,32 @@ export const PolarBearTemplate = createBPEntity({
                 duration: 1,
                 broadcastAnger: true,
                 broadcastRange: 41,
-                calmEvent: {
-                    event: "minecraft:baby_on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:baby_on_calm", target: "self" }
             })
         ],
         "minecraft:adult": [
-            new BPEntityComponents.SetExperienceReward({
-                onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-            }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/polar_bear.json"
-            }),
-            new BPEntityComponents.SetLeashableTo({
-                unleashOnRemoval: false
-            })
+            new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/polar_bear.json" }),
+            new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false })
         ],
         "minecraft:adult_wild": [
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:on_anger",
-                target: "self"
-            }),
-            new BPEntityComponents.SetOnFriendlyAnger({
-                event: "minecraft:on_anger",
-                target: "self"
-            }),
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:on_anger", target: "self" }),
+            new BPEntityComponents.SetOnFriendlyAnger({ event: "minecraft:on_anger", target: "self" }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 4,
                 entityTypes: [
-                    {
-                        filters: EntityFilters.isFamily("fox", "other"),
-                        maxDist: 16
-                    }
+                    { filters: EntityFilters.isFamily("fox", "other"), maxDist: 16 }
                 ],
                 mustSee: false
             })
         ],
         "minecraft:adult_hostile": [
-            new BPEntityComponents.SetAttack({
-                damage: 6
-            }),
+            new BPEntityComponents.SetAttack({ damage: 6 }),
             new BPEntityComponents.SetAngry({
                 duration: 500,
                 broadcastAnger: false,
                 broadcastRange: 20,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorStompAttack({
                 priority: 1,
@@ -118,34 +81,28 @@ export const PolarBearTemplate = createBPEntity({
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.baby",
-                    condition: `${MoLang.isBaby()}`
-                }
+                { condition: `${MoLang.isBaby()}`, soundID: "ambient.baby" }
             ],
-            minRandomCooldownSound: 6,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 6
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetTypeFamily({
             family: ["polarbear", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetFreezingImmune(),
+        new BPEntityComponents.SetMobEffectImmunity({
+            mobEffects: ["freezing"]
+        }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:polar_bear": "minecraft:polar_bear"
-            }
+            offspringPairs: { "minecraft:polar_bear": "minecraft:polar_bear" }
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
-        new BPEntityComponents.SetHealth({
-            value: 30
-        }),
+        new BPEntityComponents.SetHealth({ value: 30 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -155,16 +112,9 @@ export const PolarBearTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 1.4,
-            height: 1.4
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
-        new BPEntityComponents.SetWaterMovement({
-            dragFactor: 0.98
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.4 }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
+        new BPEntityComponents.SetWaterMovement({ dragFactor: 0.98 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidDamageBlocks: true,
@@ -173,15 +123,11 @@ export const PolarBearTemplate = createBPEntity({
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
-        new BPEntityComponents.SetFollowRange({
-            value: 48
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 48 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorPanic({
             priority: 1,
             speedMultiplier: 1.25,
@@ -198,26 +144,18 @@ export const PolarBearTemplate = createBPEntity({
             ],
             ignoreMobDamage: true
         }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 2
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 2 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 5 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 6,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 7
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 7 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
-        new BPEntityComponents.SetLeashable({
-            unleashOnRemoval: false
-        }),
+        new BPEntityComponents.SetLeashable({ unleashOnRemoval: false }),
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetUsesLegacyFriction()
@@ -284,5 +222,5 @@ export const PolarBearTemplate = createBPEntity({
                 componentGroups: ["minecraft:baby_scared"]
             }
         }
-    }
+    },
 });

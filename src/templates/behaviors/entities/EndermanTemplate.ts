@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,7 +8,7 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Enderman para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const EndermanTemplate = createBPEntity({
     id: MinecraftEntityTypes.Enderman,
@@ -19,28 +19,16 @@ export const EndermanTemplate = createBPEntity({
     },
     componentsGroups: {
         "minecraft:enderman_calm": [
-            new BPEntityComponents.SetOnTargetAcquired({
-                event: "minecraft:become_angry",
-                target: "self"
-            }),
-            new BPEntityComponents.SetMovement({
-                value: 0.3
-            })
+            new BPEntityComponents.SetOnTargetAcquired({ event: "minecraft:become_angry", target: "self" }),
+            new BPEntityComponents.SetMovement({ value: 0.3 })
         ],
         "minecraft:enderman_angry": [
             new BPEntityComponents.SetAngry({
                 duration: 25,
-                calmEvent: {
-                    event: "minecraft:on_calm",
-                    target: "self"
-                }
+                calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
-            new BPEntityComponents.SetMovement({
-                value: 0.45
-            }),
-            new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-                priority: 2
-            })
+            new BPEntityComponents.SetMovement({ value: 0.45 }),
+            new BPEntityComponents.SetBehaviorMeleeBoxAttack({ priority: 2 })
         ],
         "minecraft:riding": [
             new BPEntityComponents.SetEnvironmentSensor({
@@ -71,24 +59,14 @@ export const EndermanTemplate = createBPEntity({
     components: [
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetRendersWhenInvisible(),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? 5 : 0` }),
         new BPEntityComponents.SetTypeFamily({
             family: ["enderman", "monster", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/enderman.json"
-        }),
-        new BPEntityComponents.SetHealth({
-            value: 40,
-            max: 40
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/enderman.json" }),
+        new BPEntityComponents.SetHealth({ value: 40, max: 40 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -103,17 +81,9 @@ export const EndermanTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetAttack({
-            damage: 7
-        }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64,
-            max: 64
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.6,
-            height: 2.9
-        }),
+        new BPEntityComponents.SetAttack({ damage: 7 }),
+        new BPEntityComponents.SetFollowRange({ value: 64, max: 64 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 2.9 }),
         new BPEntityComponents.SetTeleport({
             randomTeleports: true,
             maxRandomTeleportTime: 30,
@@ -136,21 +106,12 @@ export const EndermanTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
             priority: 5,
             mustSee: true,
-            attackInterval: {
-                min: 0,
-                max: 10
-            },
+            attackInterval: { min: 0, max: 10 },
             entityTypes: [
-                {
-                    filters: EntityFilters.isFamily("endermite", "other"),
-                    maxDist: 64
-                }
+                { filters: EntityFilters.isFamily("endermite", "other"), maxDist: 64 }
             ]
         }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: false,
-            avoidWater: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: false, avoidWater: true }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
@@ -164,50 +125,26 @@ export const EndermanTemplate = createBPEntity({
                 useMotionPredictionHints: true
             }
         }),
-        new BPEntityComponents.SetVariableMaxAutoStep({
-            baseValue: 1.0625,
-            jumpPreventedValue: 0.5625
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetVariableMaxAutoStep({ baseValue: 1.0625, jumpPreventedValue: 0.5625 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 8,
             lookDistance: 8,
             probability: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 3
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 3 }),
         new BPEntityComponents.SetBehaviorPlaceBlock({
             priority: 10,
-            xzRange: {
-                min: -1,
-                max: 1
-            },
-            yRange: {
-                min: 0,
-                max: 2
-            },
+            xzRange: { min: -1, max: 1 },
+            yRange: { min: 0, max: 2 },
             chance: 0.0005
         }),
         new BPEntityComponents.SetBehaviorTakeBlock({
             priority: 11,
-            xzRange: {
-                min: -2,
-                max: 2
-            },
-            yRange: {
-                min: 0,
-                max: 3
-            },
+            xzRange: { min: -2, max: 2 },
+            yRange: { min: 0, max: 3 },
             chance: 0.05,
             blocks: [
                 "dirt",
@@ -296,5 +233,5 @@ export const EndermanTemplate = createBPEntity({
                 componentGroups: ["minecraft:not_riding"]
             }
         }
-    }
+    },
 });

@@ -27,6 +27,7 @@ export const LegacyFrozenOceanBiomeTemplate = createBPBiome({
                 "ocean",
                 "overworld",
                 "spawns_cold_variant_farm_animals",
+                "spawns_cold_variant_frogs",
                 "spawns_polar_bears_on_alternate_blocks",
                 "fast_fishing",
                 "high_seas"

@@ -1,20 +1,17 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Arrow para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 03-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ArrowTemplate = createBPEntity({
     id: MinecraftEntityTypes.Arrow,
-    description: {
-        isSummonable: true,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: true },
     componentsGroups: {
         "minecraft:player_arrow": [
             new BPEntityComponents.SetProjectile({
@@ -23,23 +20,16 @@ export const ArrowTemplate = createBPEntity({
                 power: 3,
                 hitSound: "bow.hit",
                 onHit: {
-                    arrowEffect: {
-                        applyEffectToBlockingTargets: false
-                    },
+                    arrowEffect: { applyEffectToBlockingTargets: false },
                     impactDamage: {
                         applyKnockbackToBlockingTargets: true,
-                        damage: {
-                            min: 0,
-                            max: 0
-                        },
+                        damage: { min: 0, max: 0 },
                         knockback: true,
                         powerMultiplier: 2,
                         ceilPreCriticalDamage: true,
                         destroyOnHit: true
                     },
-                    stickInGround: {
-                        shakeTime: 0.35
-                    }
+                    stickInGround: { shakeTime: 0.35 }
                 },
                 offset: [0, -0.1, 0],
                 shouldBounce: "if_no_damage_dealt",
@@ -55,23 +45,16 @@ export const ArrowTemplate = createBPEntity({
                 power: 3.15,
                 hitSound: "bow.hit",
                 onHit: {
-                    arrowEffect: {
-                        applyEffectToBlockingTargets: false
-                    },
+                    arrowEffect: { applyEffectToBlockingTargets: false },
                     impactDamage: {
                         applyKnockbackToBlockingTargets: true,
-                        damage: {
-                            min: 0,
-                            max: 0
-                        },
+                        damage: { min: 0, max: 0 },
                         knockback: true,
                         powerMultiplier: 2,
                         ceilPreCriticalDamage: true,
                         destroyOnHit: true
                     },
-                    stickInGround: {
-                        shakeTime: 0.35
-                    }
+                    stickInGround: { shakeTime: 0.35 }
                 },
                 offset: [0, -0.1, 0],
                 shouldBounce: "if_no_damage_dealt",
@@ -87,24 +70,17 @@ export const ArrowTemplate = createBPEntity({
                 power: 1.6,
                 hitSound: "bow.hit",
                 onHit: {
-                    arrowEffect: {
-                        applyEffectToBlockingTargets: false
-                    },
+                    arrowEffect: { applyEffectToBlockingTargets: false },
                     impactDamage: {
                         applyKnockbackToBlockingTargets: true,
-                        damage: {
-                            min: 0,
-                            max: 0
-                        },
+                        damage: { min: 0, max: 0 },
                         powerMultiplier: 2,
                         ceilPreCriticalDamage: true,
                         knockback: true,
                         destroyOnHit: true,
                         difficultyRandomization: "multiplicative"
                     },
-                    stickInGround: {
-                        shakeTime: 0.35
-                    }
+                    stickInGround: { shakeTime: 0.35 }
                 },
                 offset: [0, -0.1, 0],
                 shouldBounce: "if_no_damage_dealt",
@@ -120,23 +96,16 @@ export const ArrowTemplate = createBPEntity({
                 power: 1.6,
                 hitSound: "bow.hit",
                 onHit: {
-                    arrowEffect: {
-                        applyEffectToBlockingTargets: false
-                    },
+                    arrowEffect: { applyEffectToBlockingTargets: false },
                     impactDamage: {
                         applyKnockbackToBlockingTargets: true,
-                        damage: {
-                            min: 0,
-                            max: 0
-                        },
+                        damage: { min: 0, max: 0 },
                         powerMultiplier: 2,
                         ceilPreCriticalDamage: true,
                         knockback: true,
                         destroyOnHit: true
                     },
-                    stickInGround: {
-                        shakeTime: 0.35
-                    }
+                    stickInGround: { shakeTime: 0.35 }
                 },
                 offset: [0, -0.1, 0],
                 shouldBounce: "if_no_damage_dealt",
@@ -150,10 +119,7 @@ export const ArrowTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "arrow"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.25,
-            width: 0.25
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.25, width: 0.25 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -178,23 +144,16 @@ export const ArrowTemplate = createBPEntity({
             power: 1.1,
             hitSound: "bow.hit",
             onHit: {
-                arrowEffect: {
-                    applyEffectToBlockingTargets: false
-                },
+                arrowEffect: { applyEffectToBlockingTargets: false },
                 impactDamage: {
                     applyKnockbackToBlockingTargets: true,
-                    damage: {
-                        min: 0,
-                        max: 0
-                    },
+                    damage: { min: 0, max: 0 },
                     powerMultiplier: 2,
                     ceilPreCriticalDamage: true,
                     knockback: true,
                     destroyOnHit: true
                 },
-                stickInGround: {
-                    shakeTime: 0.35
-                }
+                stickInGround: { shakeTime: 0.35 }
             },
             offset: [0, -0.1, 0],
             shouldBounce: "if_no_damage_dealt",
@@ -239,5 +198,5 @@ export const ArrowTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

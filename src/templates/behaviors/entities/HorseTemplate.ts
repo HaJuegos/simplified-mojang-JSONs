@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Caballo para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Horse para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const HorseTemplate = createBPEntity({
     id: MinecraftEntityTypes.Horse,
@@ -20,84 +20,36 @@ export const HorseTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:horse_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
-                    {
-                        item: "wheat",
-                        growth: 0.016667
-                    },
-                    {
-                        item: "sugar",
-                        growth: 0.025
-                    },
-                    {
-                        item: "hay_block",
-                        growth: 0.15
-                    },
-                    {
-                        item: "apple",
-                        growth: 0.05
-                    },
-                    {
-                        item: "carrot",
-                        growth: 0.05
-                    },
-                    {
-                        item: "golden_carrot",
-                        growth: 0.05
-                    },
-                    {
-                        item: "golden_apple",
-                        growth: 0.2
-                    },
-                    {
-                        item: "enchanted_golden_apple",
-                        growth: 0.2
-                    }
+                    { item: "wheat", growth: 0.016667 },
+                    { item: "sugar", growth: 0.025 },
+                    { item: "hay_block", growth: 0.15 },
+                    { item: "apple", growth: 0.05 },
+                    { item: "carrot", growth: 0.05 },
+                    { item: "golden_carrot", growth: 0.05 },
+                    { item: "golden_apple", growth: 0.2 },
+                    { item: "appleEnchanted", growth: 0.2 }
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 4,
-                speedMultiplier: 1
-            }),
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.96,
-                height: 2.24
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 4, speedMultiplier: 1 }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.96, height: 2.24 })
         ],
         "minecraft:horse_adult": [
-            new BPEntityComponents.SetCollisionBox({
-                width: 1.4,
-                height: 1.6
-            }),
+            new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.6 }),
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/horse.json"
-            }),
-            new BPEntityComponents.SetLeashableTo({
-                unleashOnRemoval: false
-            }),
-            new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({
-                priority: 1,
-                speedMultiplier: 1.2
-            }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 2,
-                speedMultiplier: 1
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/horse.json" }),
+            new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false }),
+            new BPEntityComponents.SetBehaviorRunAroundLikeCrazy({ priority: 1, speedMultiplier: 1.2 }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 2, speedMultiplier: 1 })
         ],
         "minecraft:horse_wild": [
             new BPEntityComponents.SetRideable({
@@ -122,62 +74,24 @@ export const HorseTemplate = createBPEntity({
                 feedText: "action.interact.feed",
                 rideText: "action.interact.mount",
                 feedItems: [
-                    {
-                        item: "wheat",
-                        temperMod: 3
-                    },
-                    {
-                        item: "sugar",
-                        temperMod: 3
-                    },
-                    {
-                        item: "apple",
-                        temperMod: 3
-                    },
-                    {
-                        item: "carrot",
-                        temperMod: 3
-                    },
-                    {
-                        item: "golden_carrot",
-                        temperMod: 5
-                    },
-                    {
-                        item: "golden_apple",
-                        temperMod: 10
-                    },
-                    {
-                        item: "appleenchanted",
-                        temperMod: 10
-                    }
+                    { item: "wheat", temperMod: 3 },
+                    { item: "sugar", temperMod: 3 },
+                    { item: "apple", temperMod: 3 },
+                    { item: "carrot", temperMod: 3 },
+                    { item: "golden_carrot", temperMod: 5 },
+                    { item: "golden_apple", temperMod: 10 },
+                    { item: "appleenchanted", temperMod: 10 }
                 ],
                 autoRejectItems: [
-                    {
-                        item: "horsearmorleather"
-                    },
-                    {
-                        item: "horsearmoriron"
-                    },
-                    {
-                        item: "horsearmorgold"
-                    },
-                    {
-                        item: "horsearmordiamond"
-                    },
-                    {
-                        item: "minecraft:copper_horse_armor"
-                    },
-                    {
-                        item: "minecraft:netherite_horse_armor"
-                    },
-                    {
-                        item: "saddle"
-                    }
+                    { item: "horsearmorleather" },
+                    { item: "horsearmoriron" },
+                    { item: "horsearmorgold" },
+                    { item: "horsearmordiamond" },
+                    { item: "minecraft:copper_horse_armor" },
+                    { item: "minecraft:netherite_horse_armor" },
+                    { item: "saddle" }
                 ],
-                tameEvent: {
-                    event: "minecraft:on_tame",
-                    target: "self"
-                }
+                tameEvent: { event: "minecraft:on_tame", target: "self" }
             })
         ],
         "minecraft:horse_tamed": [
@@ -254,17 +168,14 @@ export const HorseTemplate = createBPEntity({
                     }
                 ]
             }),
-            new BPEntityComponents.SetInventory({
-                inventorySize: 2,
-                containerType: "horse"
-            }),
+            new BPEntityComponents.SetInventory({ inventorySize: 2, containerType: "horse" }),
             new BPEntityComponents.SetBreedable({
                 requireTame: true,
                 breedsWith: {
                     "minecraft:horse": {},
                     "minecraft:donkey": {}
                 },
-                breedItems: ["golden_carrot", "golden_apple", "enchanted_golden_apple"]
+                breedItems: ["golden_carrot", "golden_apple", "appleEnchanted"]
             })
         ],
         "minecraft:horse_saddled": [
@@ -274,77 +185,51 @@ export const HorseTemplate = createBPEntity({
             new BPEntityComponents.SetBehaviorPlayerRideTamed()
         ],
         "minecraft:base_white": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:base_creamy": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:base_chestnut": [
-            new BPEntityComponents.SetVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetVariant({ value: 2 })
         ],
         "minecraft:base_brown": [
-            new BPEntityComponents.SetVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetVariant({ value: 3 })
         ],
         "minecraft:base_black": [
-            new BPEntityComponents.SetVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetVariant({ value: 4 })
         ],
         "minecraft:base_gray": [
-            new BPEntityComponents.SetVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetVariant({ value: 5 })
         ],
         "minecraft:base_darkbrown": [
-            new BPEntityComponents.SetVariant({
-                value: 6
-            })
+            new BPEntityComponents.SetVariant({ value: 6 })
         ],
         "minecraft:markings_none": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 0 })
         ],
         "minecraft:markings_white_details": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 1 })
         ],
         "minecraft:markings_white_fields": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 2 })
         ],
         "minecraft:markings_white_dots": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 3 })
         ],
         "minecraft:markings_black_dots": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 4 })
         ]
     },
     components: [
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.baby",
-                    condition: `${MoLang.isBaby()}`
-                }
+                { condition: `${MoLang.isBaby()}`, soundID: "ambient.baby" }
             ],
-            minRandomCooldownSound: 12,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 12
         }),
         new BPEntityComponents.SetEquippable({
             slots: [
@@ -352,12 +237,8 @@ export const HorseTemplate = createBPEntity({
                     slot: 0,
                     item: "saddle",
                     acceptedItems: ["saddle"],
-                    onEquip: {
-                        event: "minecraft:horse_saddled"
-                    },
-                    onUnequip: {
-                        event: "minecraft:horse_unsaddled"
-                    }
+                    onEquip: { event: "minecraft:horse_saddled" },
+                    onUnequip: { event: "minecraft:horse_unsaddled" }
                 },
                 {
                     slot: 1,
@@ -376,19 +257,10 @@ export const HorseTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["horse", "mob"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 1.4,
-            height: 1.6
-        }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
+        new BPEntityComponents.SetCollisionBox({ width: 1.4, height: 1.6 }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
         new BPEntityComponents.SetHealth({
-            value: {
-                rangeMin: 15,
-                rangeMax: 30
-            }
+            value: { rangeMin: 15, rangeMax: 30 }
         }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
@@ -400,10 +272,7 @@ export const HorseTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetMovement({
-            value: {
-                rangeMin: 0.1125,
-                rangeMax: 0.3375
-            }
+            value: { rangeMin: 0.1125, rangeMax: 0.3375 }
         }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
@@ -416,30 +285,29 @@ export const HorseTemplate = createBPEntity({
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetOffspring({
             inheritTamed: false,
-            parentCentricAttributeBlending: ["minecraft:health", "minecraft:movement", "minecraft:horse.jump_strength"],
-            offspringPairs: {
-                "minecraft:horse": "minecraft:horse",
-                "minecraft:donkey": "minecraft:mule"
-            },
-            mutationFactor: {
-                extraVariant: 0.2,
-                variant: 0.111
-            },
+            parentCentricAttributeBlending: [
+                "minecraft:health",
+                "minecraft:movement",
+                "minecraft:horse.jump_strength"
+            ],
+            offspringPairs: { "minecraft:horse": "minecraft:horse", "minecraft:donkey": "minecraft:mule" },
+            mutationFactor: { extraVariant: 0.2, variant: 0.111 },
             mutationStrategy: "random",
             randomVariantMutationInterval: [0, 7],
             randomExtraVariantMutationInterval: [0, 5]
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
         new BPEntityComponents.SetHorseJumpStrength({
-            value: {
-                rangeMin: 0.4,
-                rangeMax: 1
-            }
+            value: { rangeMin: 0.4, rangeMax: 1 }
         }),
         new BPEntityComponents.SetLeashable({
             presets: [
                 {
-                    filter: EntityFilters.isFamily("happy_ghast", "other"),
+                    filter: {
+                        test: "is_family",
+                        subject: "other",
+                        value: "happy_ghast"
+                    },
                     springType: "quad_dampened"
                 }
             ],
@@ -448,38 +316,14 @@ export const HorseTemplate = createBPEntity({
         new BPEntityComponents.SetBalloonable(),
         new BPEntityComponents.SetHealable({
             items: [
-                {
-                    item: "wheat",
-                    healAmount: 2
-                },
-                {
-                    item: "sugar",
-                    healAmount: 1
-                },
-                {
-                    item: "hay_block",
-                    healAmount: 20
-                },
-                {
-                    item: "apple",
-                    healAmount: 3
-                },
-                {
-                    item: "carrot",
-                    healAmount: 3
-                },
-                {
-                    item: "golden_carrot",
-                    healAmount: 4
-                },
-                {
-                    item: "golden_apple",
-                    healAmount: 10
-                },
-                {
-                    item: "enchanted_golden_apple",
-                    healAmount: 10
-                }
+                { item: "wheat", healAmount: 2 },
+                { item: "sugar", healAmount: 1 },
+                { item: "hay_block", healAmount: 20 },
+                { item: "apple", healAmount: 3 },
+                { item: "carrot", healAmount: 3 },
+                { item: "golden_carrot", healAmount: 4 },
+                { item: "golden_apple", healAmount: 10 },
+                { item: "enchanted_golden_apple", healAmount: 10 }
             ]
         }),
         new BPEntityComponents.SetDespawn({
@@ -502,27 +346,19 @@ export const HorseTemplate = createBPEntity({
                 "minecraft:flowing_lava"
             ]
         }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 3,
-            speedMultiplier: 1.2
-        }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 3, speedMultiplier: 1.2 }),
         new BPEntityComponents.SetBehaviorTempt({
             priority: 5,
             speedMultiplier: 1.2,
-            items: ["golden_apple", "enchanted_golden_apple", "golden_carrot"]
+            items: ["golden_apple", "appleEnchanted", "golden_carrot"]
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 0.7
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 0.7 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity({
             presets: [
@@ -675,9 +511,7 @@ export const HorseTemplate = createBPEntity({
             add: {
                 componentGroups: ["minecraft:horse_saddled"]
             },
-            playSound: {
-                sound: "saddle"
-            }
+            playSound: { sound: "saddle" }
         },
         "minecraft:horse_unsaddled": {
             remove: {
@@ -719,5 +553,5 @@ export const HorseTemplate = createBPEntity({
                 componentGroups: ["minecraft:base_darkbrown"]
             }
         }
-    }
+    },
 });

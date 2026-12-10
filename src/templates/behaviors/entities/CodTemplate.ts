@@ -1,6 +1,6 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
@@ -8,15 +8,15 @@ import { MoLang } from "../../../utils/MoLang";
 /**
  * Plantilla vanilla del Cod para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CodTemplate = createBPEntity({
     id: MinecraftEntityTypes.Cod,
     description: {
         spawnCategory: SpawnCategoryEntities.WaterAmbient,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {},
     components: [
@@ -41,9 +41,7 @@ export const CodTemplate = createBPEntity({
             speedMultiplier: 1,
             yDist: 4
         }),
-        new BPEntityComponents.SetBehaviorSwimIdle({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorSwimIdle({ priority: 5 }),
         new BPEntityComponents.SetBehaviorSwimWander({
             interval: 0.1,
             lookAhead: 2,
@@ -55,20 +53,12 @@ export const CodTemplate = createBPEntity({
             suffocateTime: 0,
             totalSupply: 15
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.3,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.3, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
-            despawnFromDistance: {
-                maxDistance: 40,
-                minDistance: 32
-            }
+            despawnFromDistance: { maxDistance: 40, minDistance: 32 }
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
         new BPEntityComponents.SetFlocking({
             breachInfluence: 7,
             blockDistance: 2,
@@ -89,10 +79,7 @@ export const CodTemplate = createBPEntity({
             separationWeight: 1.75,
             useCenterOfMass: true
         }),
-        new BPEntityComponents.SetHealth({
-            max: 3,
-            value: 3
-        }),
+        new BPEntityComponents.SetHealth({ max: 3, value: 3 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -103,15 +90,9 @@ export const CodTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/fish.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.1
-        }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/fish.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.1 }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
             canBreach: false,
@@ -122,20 +103,14 @@ export const CodTemplate = createBPEntity({
             isAmphibious: false,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetPhysics({
-            hasGravity: false
-        }),
-        new BPEntityComponents.SetPushableByEntity(),
+        new BPEntityComponents.SetPhysics({ hasGravity: false }),
         new BPEntityComponents.SetPushableByBlock(),
-        new BPEntityComponents.SetScale({
-            value: 1
-        }),
+        new BPEntityComponents.SetPushableByEntity(),
+        new BPEntityComponents.SetScale({ value: 1 }),
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "cod", "fish"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.1
-        })
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.1 })
     ],
-    events: {}
+    events: {},
 });

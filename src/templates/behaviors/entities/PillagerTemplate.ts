@@ -1,113 +1,81 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
-import { EntityFireImmuneComponent } from "@minecraft/server";
 
 /**
  * Plantilla vanilla del Pillager para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PillagerTemplate = createBPEntity({
     id: MinecraftEntityTypes.Pillager,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isSummonable: true,
-        isSpawneable: true
+        isSpawneable: true,
+        isSummonable: true
     },
     componentsGroups: {
         "minecraft:celebrate": [
             new BPEntityComponents.SetBehaviorCelebrate({
                 celebrationSound: "celebrate",
                 duration: 30,
-                jumpInterval: {
-                    max: 3.5,
-                    min: 1
-                },
-                onCelebrationEndEvent: {
-                    event: "minecraft:stop_celebrating",
-                    target: "self"
-                },
+                jumpInterval: { max: 3.5, min: 1 },
+                onCelebrationEndEvent: { event: "minecraft:stop_celebrating", target: "self" },
                 priority: 5,
-                soundInterval: {
-                    max: 7,
-                    min: 2
-                }
+                soundInterval: { max: 7, min: 2 }
             })
         ],
         "minecraft:melee_attack": [
-            new BPEntityComponents.SetAttack({
-                damage: 3
-            }),
-            new BPEntityComponents.SetBehaviorMeleeBoxAttack({
-                trackTarget: true,
-                priority: 4
-            }),
+            new BPEntityComponents.SetAttack({ damage: 3 }),
+            new BPEntityComponents.SetBehaviorMeleeBoxAttack({ trackTarget: true, priority: 4 }),
             new BPEntityComponents.SetEnvironmentSensor({
-                triggers: {
-                    event: "minecraft:ranged_mode",
-                    filters: EntityFilters.inWater(false, "self", "==")
-                }
+                triggers: [
+                    {
+                        event: "minecraft:ranged_mode",
+                        filters: EntityFilters.inWater(false, "self", "==")
+                    }
+                ]
             })
         ],
         "minecraft:patrol_follower": [
             new BPEntityComponents.SetBehaviorFollowTargetLeader({
+                followDistance: 5,
+                leaderFilters: {
+                    test: "has_component",
+                    subject: "other",
+                    value: "minecraft:is_illager_captain"
+                },
                 priority: 5,
+                searchCooldown: 1,
                 speedMultiplier: 0.8,
-                withinRadius: 64,
-                followDistance: 5
+                withinRadius: 64
             }),
             new BPEntityComponents.SetBehaviorHoldGround({
                 broadcast: true,
                 broadcastRange: 8,
                 minRadius: 10,
                 priority: 6,
-                withinRadiusEvent: {
-                    event: "minecraft:ranged_mode",
-                    target: "self"
-                }
+                withinRadiusEvent: { event: "minecraft:ranged_mode", target: "self" }
             }),
-            new BPEntityComponents.SetOnHurt({
-                event: "minecraft:ranged_mode",
-                target: "self"
-            }),
-            new BPEntityComponents.SetOnHurtByPlayer({
-                event: "minecraft:ranged_mode",
-                target: "self"
-            }),
-            new BPEntityComponents.SetOnTargetEscape({
-                event: "minecraft:calm",
-                target: "self"
-            })
+            new BPEntityComponents.SetOnHurt({ event: "minecraft:ranged_mode", target: "self" }),
+            new BPEntityComponents.SetOnHurtByPlayer({ event: "minecraft:ranged_mode", target: "self" }),
+            new BPEntityComponents.SetOnTargetEscape({ event: "minecraft:calm", target: "self" })
         ],
         "minecraft:illager_squad_captain": [
             new BPEntityComponents.SetEquipment({
                 slotDropChance: [
-                    {
-                        dropChance: 1,
-                        slot: "slot.armor.chest"
-                    }
+                    { dropChance: 1, slot: "slot.armor.chest" }
                 ],
                 table: "loot_tables/entities/pillager_captain_equipment.json"
             }),
             new BPEntityComponents.SetIsIllagerCaptain(),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/pillager_captain.json"
-            }),
-            new BPEntityComponents.SetOnHurt({
-                event: "minecraft:ranged_mode",
-                target: "self"
-            }),
-            new BPEntityComponents.SetOnHurtByPlayer({
-                event: "minecraft:ranged_mode",
-                target: "self"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pillager_captain.json" }),
+            new BPEntityComponents.SetOnHurt({ event: "minecraft:ranged_mode", target: "self" }),
+            new BPEntityComponents.SetOnHurtByPlayer({ event: "minecraft:ranged_mode", target: "self" }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:patrol_captain": [
             new BPEntityComponents.SetBehaviorHoldGround({
@@ -115,10 +83,7 @@ export const PillagerTemplate = createBPEntity({
                 broadcastRange: 8,
                 minRadius: 10,
                 priority: 5,
-                withinRadiusEvent: {
-                    event: "minecraft:ranged_mode",
-                    target: "self"
-                }
+                withinRadiusEvent: { event: "minecraft:ranged_mode", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorMoveToRandomBlock({
                 blockDistance: 512,
@@ -128,38 +93,22 @@ export const PillagerTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetEquipment({
                 slotDropChance: [
-                    {
-                        dropChance: 1,
-                        slot: "slot.armor.chest"
-                    }
+                    { dropChance: 1, slot: "slot.armor.chest" }
                 ],
                 table: "loot_tables/entities/pillager_captain_equipment.json"
             }),
             new BPEntityComponents.SetIsIllagerCaptain(),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/pillager_captain.json"
-            }),
-            new BPEntityComponents.SetOnHurt({
-                event: "minecraft:ranged_mode",
-                target: "self"
-            }),
-            new BPEntityComponents.SetOnHurtByPlayer({
-                event: "minecraft:ranged_mode",
-                target: "self"
-            }),
-            new BPEntityComponents.SetOnTargetEscape({
-                event: "minecraft:calm",
-                target: "self"
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pillager_captain.json" }),
+            new BPEntityComponents.SetOnHurt({ event: "minecraft:ranged_mode", target: "self" }),
+            new BPEntityComponents.SetOnHurtByPlayer({ event: "minecraft:ranged_mode", target: "self" }),
+            new BPEntityComponents.SetOnTargetEscape({ event: "minecraft:calm", target: "self" }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:raid_configuration": [
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient.in.raid",
-                minRandomCooldownSound: 2,
-                maxRandomCooldownSound: 4
+                soundEvent: "ambient.in.raid",
+                minRandomCooldownSound: 4,
+                maxRandomCooldownSound: 2
             }),
             new BPEntityComponents.SetBehaviorMoveToVillage({
                 goalRadius: 2,
@@ -175,38 +124,26 @@ export const PillagerTemplate = createBPEntity({
                 updateIntervalBase: 60,
                 updateIntervalVariant: 40
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/pillager_raid.json"
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pillager_raid.json" })
         ],
         "minecraft:raid_persistence": [
             new BPEntityComponents.SetPersistent()
         ],
         "minecraft:ranged_attack": [
             new BPEntityComponents.SetBehaviorRangedAttack({
-                attackRange: {
-                    min: 0,
-                    max: 8
-                },
-                attackInterval: {
-                    min: 1,
-                    max: 1
-                },
+                attackInterval: { min: 1, max: 1 },
+                attackRange: { min: 0, max: 8 },
                 priority: 4
             }),
             new BPEntityComponents.SetEnvironmentSensor({
-                triggers: {
-                    event: "minecraft:melee_mode",
-                    filters: EntityFilters.isUnderwater(true, "self", "==")
-                }
-            }),
-            new BPEntityComponents.SetShooter({
-                projectiles: [
+                triggers: [
                     {
-                        def: "minecraft:arrow"
+                        event: "minecraft:melee_mode",
+                        filters: EntityFilters.isUnderwater(true, "self", "==")
                     }
                 ]
-            })
+            }),
+            new BPEntityComponents.SetShooter({ def: "minecraft:arrow" })
         ]
     },
     components: [
@@ -224,24 +161,14 @@ export const PillagerTemplate = createBPEntity({
             items: ["minecraft:arrow"],
             priority: 3
         }),
-        new BPEntityComponents.SetBehaviorEquipItem({
-            priority: 3
-        }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
+        new BPEntityComponents.SetBehaviorEquipItem({ priority: 3 }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorHurtByTarget({
-            entityTypes: {
-                filters: EntityFilters.isFamily("illager", "other", "!="),
-                maxDist: 64
-            },
+            entityTypes: { filters: EntityFilters.isFamily("illager", "other", "!="), maxDist: 64 },
             priority: 1
         }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             priority: 9
         }),
         new BPEntityComponents.SetBehaviorNearestAttackableTarget({
@@ -271,40 +198,27 @@ export const PillagerTemplate = createBPEntity({
             maxDist: 3,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 10
-        }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 8,
-            speedMultiplier: 1
-        }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 10 }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 8, speedMultiplier: 1 }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanJoinRaid(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetEquipItem(),
-        new BPEntityComponents.SetEquipment({
-            table: "loot_tables/entities/pillager_gear.json"
+        new BPEntityComponents.SetEquipItem({
+            excludedItems: [
+                { item: "minecraft:wolf_armor" },
+                { tags: "q.any_tag('minecraft:horse_armor', 'minecraft:nautilus_armor')" }
+            ]
         }),
+        new BPEntityComponents.SetEquipment({ table: "loot_tables/entities/pillager_gear.json" }),
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? (${MoLang.isBaby()} ? 12 : 5) + (Math.die_roll(${MoLang.equipmentCount()},1,3)) : 0`
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 24,
-            value: 24
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
+        new BPEntityComponents.SetHealth({ max: 24, value: 24 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -316,18 +230,11 @@ export const PillagerTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/pillager.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.35
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/pillager.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.35 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            usingDoorAnnotation: true
-        }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, usingDoorAnnotation: true }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
@@ -344,9 +251,7 @@ export const PillagerTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["pillager", "monster", "illager", "mob"]
         }),
-        new BPEntityComponents.SetVariant({
-            value: 0
-        })
+        new BPEntityComponents.SetVariant({ value: 0 })
     ],
     events: {
         "minecraft:ranged_mode": {
@@ -440,5 +345,5 @@ export const PillagerTemplate = createBPEntity({
                 componentGroups: ["minecraft:celebrate"]
             }
         }
-    }
+    },
 });

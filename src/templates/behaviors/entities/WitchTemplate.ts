@@ -1,48 +1,39 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Bruja para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Witch para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WitchTemplate = createBPEntity({
     id: MinecraftEntityTypes.Witch,
     description: {
         spawnCategory: SpawnCategoryEntities.Monster,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {
         "minecraft:celebrate": [
             new BPEntityComponents.SetBehaviorCelebrate({
                 celebrationSound: "celebrate",
                 duration: 30,
-                jumpInterval: {
-                    max: 3.5,
-                    min: 1
-                },
-                onCelebrationEndEvent: {
-                    event: "minecraft:stop_celebrating",
-                    target: "self"
-                },
+                jumpInterval: { max: 3.5, min: 1 },
+                onCelebrationEndEvent: { event: "minecraft:stop_celebrating", target: "self" },
                 priority: 5,
-                soundInterval: {
-                    max: 7,
-                    min: 2
-                }
+                soundInterval: { max: 7, min: 2 }
             })
         ],
         "minecraft:raid_configuration": [
             new BPEntityComponents.SetAmbientSoundInterval({
-                soundEvents: "ambient.in.raid",
-                minRandomCooldownSound: 2,
-                maxRandomCooldownSound: 4
+                soundEvent: "ambient.in.raid",
+                minRandomCooldownSound: 4,
+                maxRandomCooldownSound: 2
             }),
             new BPEntityComponents.SetBehaviorMoveToVillage({
                 goalRadius: 2,
@@ -70,7 +61,9 @@ export const WitchTemplate = createBPEntity({
                     chance: 0.15,
                     filters: EntityFilters.allOf(
                         EntityFilters.isUnderwater(),
-                        EntityFilters.noneOf(EntityFilters.hasMobEffect("water_breathing"))
+                        EntityFilters.noneOf(
+                            EntityFilters.hasMobEffect("water_breathing")
+                        )
                     ),
                     id: 19
                 },
@@ -82,20 +75,26 @@ export const WitchTemplate = createBPEntity({
                             EntityFilters.onHotBlock(),
                             EntityFilters.takingFireDamage()
                         ),
-                        EntityFilters.noneOf(EntityFilters.hasMobEffect("fire_resistance"))
+                        EntityFilters.noneOf(
+                            EntityFilters.hasMobEffect("fire_resistance")
+                        )
                     ),
                     id: 12
                 },
                 {
                     chance: 0.05,
-                    filters: EntityFilters.allOf(EntityFilters.isMissingHealth()),
+                    filters: EntityFilters.allOf(
+                        EntityFilters.isMissingHealth()
+                    ),
                     id: 21
                 },
                 {
                     chance: 0.25,
                     filters: EntityFilters.allOf(
                         EntityFilters.hasTarget(),
-                        EntityFilters.noneOf(EntityFilters.hasMobEffect("speed")),
+                        EntityFilters.noneOf(
+                            EntityFilters.hasMobEffect("speed")
+                        ),
                         EntityFilters.targetDistance(11, "self", ">=")
                     ),
                     id: 14
@@ -104,17 +103,10 @@ export const WitchTemplate = createBPEntity({
             priority: 1,
             speedModifier: -0.25
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 1
-        }),
-        new BPEntityComponents.SetBehaviorHurtByTarget({
-            priority: 1
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 1 }),
+        new BPEntityComponents.SetBehaviorHurtByTarget({ priority: 1 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
-            lookTime: {
-                min: 1,
-                max: 2
-            },
+            lookTime: { min: 1, max: 2 },
             lookDistance: 16,
             priority: 5
         }),
@@ -134,7 +126,9 @@ export const WitchTemplate = createBPEntity({
                     filters: EntityFilters.allOf(
                         EntityFilters.isRaider(true, "other"),
                         EntityFilters.isRaider(),
-                        EntityFilters.noneOf(EntityFilters.isFamily("witch", "other"))
+                        EntityFilters.noneOf(
+                            EntityFilters.isFamily("witch", "other")
+                        )
                     ),
                     maxDist: 10,
                     priority: 2
@@ -146,10 +140,7 @@ export const WitchTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorRandomLookAround({
             priority: 5
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 4,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 4, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorRangedAttack({
             attackInterval: {
                 min: 3,
@@ -162,16 +153,10 @@ export const WitchTemplate = createBPEntity({
             priority: 2,
             speedMultiplier: 1
         }),
-        new BPEntityComponents.SetBreathable({
-            suffocateTime: 0,
-            totalSupply: 15
-        }),
+        new BPEntityComponents.SetBreathable({ suffocateTime: 0, totalSupply: 15 }),
         new BPEntityComponents.SetCanClimb(),
         new BPEntityComponents.SetCanJoinRaid(),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1.9,
-            width: 0.6
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1.9, width: 0.6 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDamageSensor(),
         new BPEntityComponents.SetDespawn({
@@ -180,13 +165,8 @@ export const WitchTemplate = createBPEntity({
         new BPEntityComponents.SetExperienceReward({
             onDeath: `${MoLang.lastHitByPlayer()} ? (${MoLang.isBaby()} ? 12 : 5) + (Math.die_roll(${MoLang.equipmentCount()},1,3)) : 0`
         }),
-        new BPEntityComponents.SetFollowRange({
-            value: 64
-        }),
-        new BPEntityComponents.SetHealth({
-            max: 26,
-            value: 26
-        }),
+        new BPEntityComponents.SetFollowRange({ value: 64 }),
+        new BPEntityComponents.SetHealth({ max: 26, value: 26 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -198,12 +178,8 @@ export const WitchTemplate = createBPEntity({
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/witch.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/witch.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({
@@ -215,6 +191,8 @@ export const WitchTemplate = createBPEntity({
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetShooter({
+            auxVal: 23,
+            def: "minecraft:splash_potion",
             magic: true,
             sound: "throw",
             power: 0.75,
@@ -231,7 +209,9 @@ export const WitchTemplate = createBPEntity({
                 {
                     auxVal: 28,
                     def: "minecraft:splash_potion",
-                    filters: EntityFilters.allOf(EntityFilters.isRaider(true, "other")),
+                    filters: EntityFilters.allOf(
+                        EntityFilters.isRaider(true, "other")
+                    ),
                     loseTarget: true
                 },
                 {
@@ -239,7 +219,9 @@ export const WitchTemplate = createBPEntity({
                     def: "minecraft:splash_potion",
                     filters: EntityFilters.allOf(
                         EntityFilters.targetDistance(8, "self", ">="),
-                        EntityFilters.noneOf(EntityFilters.hasMobEffect("slowness", "other"))
+                        EntityFilters.noneOf(
+                            EntityFilters.hasMobEffect("slowness", "other")
+                        )
                     )
                 },
                 {
@@ -247,7 +229,9 @@ export const WitchTemplate = createBPEntity({
                     def: "minecraft:splash_potion",
                     filters: EntityFilters.allOf(
                         EntityFilters.actorHealth(8, "other", ">="),
-                        EntityFilters.noneOf(EntityFilters.hasMobEffect("poison", "other"))
+                        EntityFilters.noneOf(
+                            EntityFilters.hasMobEffect("poison", "other")
+                        )
                     )
                 },
                 {
@@ -256,12 +240,10 @@ export const WitchTemplate = createBPEntity({
                     def: "minecraft:splash_potion",
                     filters: EntityFilters.allOf(
                         EntityFilters.targetDistance(3, "self", "<="),
-                        EntityFilters.noneOf(EntityFilters.hasMobEffect("weakness", "other"))
+                        EntityFilters.noneOf(
+                            EntityFilters.hasMobEffect("weakness", "other")
+                        )
                     )
-                },
-                {
-                    def: 'minecraft:splash_potion',
-                    auxVal: 23
                 }
             ]
         }),
@@ -305,5 +287,5 @@ export const WitchTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

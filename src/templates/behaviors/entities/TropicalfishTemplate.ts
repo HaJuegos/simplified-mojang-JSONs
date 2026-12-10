@@ -1,521 +1,269 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Pez Tropical para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Tropicalfish para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const TropicalfishTemplate = createBPEntity({
     id: MinecraftEntityTypes.Tropicalfish,
     description: {
         spawnCategory: SpawnCategoryEntities.WaterAmbient,
-        isExperimental: false,
+        isSpawneable: true,
         isSummonable: true,
-        isSpawneable: true
+        isExperimental: false
     },
     componentsGroups: {
         "minecraft:tropicalfish_base_pink": [
-            new BPEntityComponents.SetColor({
-                value: 6
-            })
+            new BPEntityComponents.SetColor({ value: 6 })
         ],
         "minecraft:anenonme": [
-            new BPEntityComponents.SetColor({
-                value: 1
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 7
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 1 }),
+            new BPEntityComponents.SetColorTwo({ value: 7 }),
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:clownfish": [
-            new BPEntityComponents.SetColor({
-                value: 1
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 0
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 0
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 1 }),
+            new BPEntityComponents.SetColorTwo({ value: 0 }),
+            new BPEntityComponents.SetMarkVariant({ value: 0 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_variant_pattern_2": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 1 })
         ],
         "minecraft:black_tang": [
-            new BPEntityComponents.SetColor({
-                value: 7
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 7
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 0
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 7 }),
+            new BPEntityComponents.SetColorTwo({ value: 7 }),
+            new BPEntityComponents.SetMarkVariant({ value: 0 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tropicalfish_variant_pattern_5": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 4 })
         ],
         "minecraft:cc_betta": [
-            new BPEntityComponents.SetColor({
-                value: 6
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 3
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 6 }),
+            new BPEntityComponents.SetColorTwo({ value: 3 }),
+            new BPEntityComponents.SetMarkVariant({ value: 5 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:dog_fish": [
-            new BPEntityComponents.SetColor({
-                value: 10
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 4
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 10 }),
+            new BPEntityComponents.SetColorTwo({ value: 4 }),
+            new BPEntityComponents.SetMarkVariant({ value: 3 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tropicalfish_base_lightblue": [
-            new BPEntityComponents.SetColor({
-                value: 3
-            })
+            new BPEntityComponents.SetColor({ value: 3 })
         ],
         "minecraft:blue_dory": [
-            new BPEntityComponents.SetColor({
-                value: 7
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 3
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 7 }),
+            new BPEntityComponents.SetColorTwo({ value: 3 }),
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:butterfly_fish": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 7
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 0 }),
+            new BPEntityComponents.SetColorTwo({ value: 7 }),
+            new BPEntityComponents.SetMarkVariant({ value: 4 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_base_magenta": [
-            new BPEntityComponents.SetColor({
-                value: 2
-            })
+            new BPEntityComponents.SetColor({ value: 2 })
         ],
         "minecraft:cichlid": [
-            new BPEntityComponents.SetColor({
-                value: 11
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 7
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 11 }),
+            new BPEntityComponents.SetColorTwo({ value: 7 }),
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_pattern_lightblue": [
-            new BPEntityComponents.SetColorTwo({
-                value: 3
-            })
+            new BPEntityComponents.SetColorTwo({ value: 3 })
         ],
         "minecraft:e_red_snapper": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 14
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 0 }),
+            new BPEntityComponents.SetColorTwo({ value: 14 }),
+            new BPEntityComponents.SetMarkVariant({ value: 5 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tropicalfish_pattern_lightgreen": [
-            new BPEntityComponents.SetColorTwo({
-                value: 5
-            })
+            new BPEntityComponents.SetColorTwo({ value: 5 })
         ],
         "minecraft:tropicalfish_pattern_red": [
-            new BPEntityComponents.SetColorTwo({
-                value: 14
-            })
+            new BPEntityComponents.SetColorTwo({ value: 14 })
         ],
         "minecraft:goat_fish": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 4
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 0 }),
+            new BPEntityComponents.SetColorTwo({ value: 4 }),
+            new BPEntityComponents.SetMarkVariant({ value: 5 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:moorish_idol": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 7
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 2
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 0 }),
+            new BPEntityComponents.SetColorTwo({ value: 7 }),
+            new BPEntityComponents.SetMarkVariant({ value: 2 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:ornate_butterfly": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 1
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 0 }),
+            new BPEntityComponents.SetColorTwo({ value: 1 }),
+            new BPEntityComponents.SetMarkVariant({ value: 5 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:red_snapper": [
-            new BPEntityComponents.SetColor({
-                value: 14
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 0
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 14 }),
+            new BPEntityComponents.SetColorTwo({ value: 0 }),
+            new BPEntityComponents.SetMarkVariant({ value: 3 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:parrot_fish": [
-            new BPEntityComponents.SetColor({
-                value: 9
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 6
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 9 }),
+            new BPEntityComponents.SetColorTwo({ value: 6 }),
+            new BPEntityComponents.SetMarkVariant({ value: 3 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:queen_angel_fish": [
-            new BPEntityComponents.SetColor({
-                value: 5
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 3
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 5 }),
+            new BPEntityComponents.SetColorTwo({ value: 3 }),
+            new BPEntityComponents.SetMarkVariant({ value: 4 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:red_cichlid": [
-            new BPEntityComponents.SetColor({
-                value: 14
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 0
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 4
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 14 }),
+            new BPEntityComponents.SetColorTwo({ value: 0 }),
+            new BPEntityComponents.SetMarkVariant({ value: 4 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tropicalfish_variant_pattern_6": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 5
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 5 })
         ],
         "minecraft:red_lipped_benny": [
-            new BPEntityComponents.SetColor({
-                value: 7
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 14
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 2
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 7 }),
+            new BPEntityComponents.SetColorTwo({ value: 14 }),
+            new BPEntityComponents.SetMarkVariant({ value: 2 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_variant_pattern_1": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 0 })
         ],
         "minecraft:threadfin": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 4
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 0
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 0 }),
+            new BPEntityComponents.SetColorTwo({ value: 4 }),
+            new BPEntityComponents.SetMarkVariant({ value: 0 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tropicalfish_pattern_silver": [
-            new BPEntityComponents.SetColorTwo({
-                value: 8
-            })
+            new BPEntityComponents.SetColorTwo({ value: 8 })
         ],
         "minecraft:yellow_tang": [
-            new BPEntityComponents.SetColor({
-                value: 4
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 4
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 4 }),
+            new BPEntityComponents.SetColorTwo({ value: 4 }),
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tomato_clown": [
-            new BPEntityComponents.SetColor({
-                value: 14
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 0
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 14 }),
+            new BPEntityComponents.SetColorTwo({ value: 0 }),
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_pattern_brown": [
-            new BPEntityComponents.SetColorTwo({
-                value: 12
-            })
+            new BPEntityComponents.SetColorTwo({ value: 12 })
         ],
         "minecraft:tropicalfish_pattern_pink": [
-            new BPEntityComponents.SetColorTwo({
-                value: 6
-            })
+            new BPEntityComponents.SetColorTwo({ value: 6 })
         ],
         "minecraft:tropicalfish_variant_a": [
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:triggerfish": [
-            new BPEntityComponents.SetColor({
-                value: 7
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 0
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 1
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 7 }),
+            new BPEntityComponents.SetColorTwo({ value: 0 }),
+            new BPEntityComponents.SetMarkVariant({ value: 1 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_base_green": [
-            new BPEntityComponents.SetColor({
-                value: 13
-            })
+            new BPEntityComponents.SetColor({ value: 13 })
         ],
         "minecraft:tropicalfish_base_blue": [
-            new BPEntityComponents.SetColor({
-                value: 11
-            })
+            new BPEntityComponents.SetColor({ value: 11 })
         ],
         "minecraft:tropicalfish_base_brown": [
-            new BPEntityComponents.SetColor({
-                value: 12
-            })
+            new BPEntityComponents.SetColor({ value: 12 })
         ],
         "minecraft:tropicalfish_base_cyan": [
-            new BPEntityComponents.SetColor({
-                value: 9
-            })
+            new BPEntityComponents.SetColor({ value: 9 })
         ],
         "minecraft:tropicalfish_base_gray": [
-            new BPEntityComponents.SetColor({
-                value: 7
-            })
+            new BPEntityComponents.SetColor({ value: 7 })
         ],
         "minecraft:tropicalfish_base_lightgreen": [
-            new BPEntityComponents.SetColor({
-                value: 5
-            })
+            new BPEntityComponents.SetColor({ value: 5 })
         ],
         "minecraft:tropicalfish_base_orange": [
-            new BPEntityComponents.SetColor({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 1 })
         ],
         "minecraft:tropicalfish_base_purple": [
-            new BPEntityComponents.SetColor({
-                value: 10
-            })
+            new BPEntityComponents.SetColor({ value: 10 })
         ],
         "minecraft:tropicalfish_base_red": [
-            new BPEntityComponents.SetColor({
-                value: 14
-            })
+            new BPEntityComponents.SetColor({ value: 14 })
         ],
         "minecraft:tropicalfish_base_silver": [
-            new BPEntityComponents.SetColor({
-                value: 8
-            })
+            new BPEntityComponents.SetColor({ value: 8 })
         ],
         "minecraft:tropicalfish_base_white": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 0 })
         ],
         "minecraft:tropicalfish_base_yellow": [
-            new BPEntityComponents.SetColor({
-                value: 4
-            })
+            new BPEntityComponents.SetColor({ value: 4 })
         ],
         "minecraft:tropicalfish_pattern_cyan": [
-            new BPEntityComponents.SetColorTwo({
-                value: 9
-            })
+            new BPEntityComponents.SetColorTwo({ value: 9 })
         ],
         "minecraft:tropicalfish_pattern_blue": [
-            new BPEntityComponents.SetColorTwo({
-                value: 11
-            })
+            new BPEntityComponents.SetColorTwo({ value: 11 })
         ],
         "minecraft:tropicalfish_pattern_gray": [
-            new BPEntityComponents.SetColorTwo({
-                value: 7
-            })
+            new BPEntityComponents.SetColorTwo({ value: 7 })
         ],
         "minecraft:yellow_tail_parrot": [
-            new BPEntityComponents.SetColor({
-                value: 9
-            }),
-            new BPEntityComponents.SetColorTwo({
-                value: 4
-            }),
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            }),
-            new BPEntityComponents.SetVariant({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 9 }),
+            new BPEntityComponents.SetColorTwo({ value: 4 }),
+            new BPEntityComponents.SetMarkVariant({ value: 3 }),
+            new BPEntityComponents.SetVariant({ value: 0 })
         ],
         "minecraft:tropicalfish_pattern_green": [
-            new BPEntityComponents.SetColorTwo({
-                value: 13
-            })
+            new BPEntityComponents.SetColorTwo({ value: 13 })
         ],
         "minecraft:tropicalfish_pattern_magenta": [
-            new BPEntityComponents.SetColorTwo({
-                value: 2
-            })
+            new BPEntityComponents.SetColorTwo({ value: 2 })
         ],
         "minecraft:tropicalfish_pattern_orange": [
-            new BPEntityComponents.SetColorTwo({
-                value: 1
-            })
+            new BPEntityComponents.SetColorTwo({ value: 1 })
         ],
         "minecraft:tropicalfish_pattern_purple": [
-            new BPEntityComponents.SetColorTwo({
-                value: 10
-            })
+            new BPEntityComponents.SetColorTwo({ value: 10 })
         ],
         "minecraft:tropicalfish_variant_pattern_4": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 3
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 3 })
         ],
         "minecraft:tropicalfish_pattern_white": [
-            new BPEntityComponents.SetColorTwo({
-                value: 0
-            })
+            new BPEntityComponents.SetColorTwo({ value: 0 })
         ],
         "minecraft:tropicalfish_pattern_yellow": [
-            new BPEntityComponents.SetColorTwo({
-                value: 4
-            })
+            new BPEntityComponents.SetColorTwo({ value: 4 })
         ],
         "minecraft:tropicalfish_variant_b": [
-            new BPEntityComponents.SetVariant({
-                value: 1
-            })
+            new BPEntityComponents.SetVariant({ value: 1 })
         ],
         "minecraft:tropicalfish_variant_pattern_3": [
-            new BPEntityComponents.SetMarkVariant({
-                value: 2
-            })
+            new BPEntityComponents.SetMarkVariant({ value: 2 })
         ]
     },
     components: [
@@ -540,9 +288,7 @@ export const TropicalfishTemplate = createBPEntity({
             speedMultiplier: 1,
             yDist: 4
         }),
-        new BPEntityComponents.SetBehaviorSwimIdle({
-            priority: 5
-        }),
+        new BPEntityComponents.SetBehaviorSwimIdle({ priority: 5 }),
         new BPEntityComponents.SetBehaviorSwimWander({
             interval: 0.1,
             lookAhead: 2,
@@ -554,20 +300,12 @@ export const TropicalfishTemplate = createBPEntity({
             suffocateTime: 0,
             totalSupply: 15
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.4,
-            width: 0.4
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.4, width: 0.4 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
         new BPEntityComponents.SetDespawn({
-            despawnFromDistance: {
-                maxDistance: 40,
-                minDistance: 32
-            }
+            despawnFromDistance: { maxDistance: 40, minDistance: 32 }
         }),
-        new BPEntityComponents.SetExperienceReward({
-            onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
-        }),
+        new BPEntityComponents.SetExperienceReward({ onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0` }),
         new BPEntityComponents.SetFlocking({
             breachInfluence: 7,
             blockDistance: 2,
@@ -588,10 +326,7 @@ export const TropicalfishTemplate = createBPEntity({
             separationWeight: 0.65,
             useCenterOfMass: false
         }),
-        new BPEntityComponents.SetHealth({
-            max: 3,
-            value: 3
-        }),
+        new BPEntityComponents.SetHealth({ max: 3, value: 3 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -602,15 +337,9 @@ export const TropicalfishTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
-        new BPEntityComponents.SetLoot({
-            table: "loot_tables/entities/tropicalfish.json"
-        }),
-        new BPEntityComponents.SetMovement({
-            value: 0.12
-        }),
-        new BPEntityComponents.SetMovementSway({
-            swayAmplitude: 0
-        }),
+        new BPEntityComponents.SetLoot({ table: "loot_tables/entities/tropicalfish.json" }),
+        new BPEntityComponents.SetMovement({ value: 0.12 }),
+        new BPEntityComponents.SetMovementSway({ swayAmplitude: 0 }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationGeneric({
             canBreach: false,
@@ -621,20 +350,14 @@ export const TropicalfishTemplate = createBPEntity({
             isAmphibious: false,
             usingDoorAnnotation: true
         }),
-        new BPEntityComponents.SetPhysics({
-            hasGravity: false
-        }),
+        new BPEntityComponents.SetPhysics({ hasGravity: false }),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetPushableByEntity(),
-        new BPEntityComponents.SetScale({
-            value: 1.3
-        }),
+        new BPEntityComponents.SetScale({ value: 1.3 }),
         new BPEntityComponents.SetTypeFamily({
             family: ["aquatic", "tropicalfish", "fish"]
         }),
-        new BPEntityComponents.SetUnderwaterMovement({
-            value: 0.12
-        })
+        new BPEntityComponents.SetUnderwaterMovement({ value: 0.12 })
     ],
     events: {
         "minecraft:become_red_snapper": {
@@ -750,250 +473,256 @@ export const TropicalfishTemplate = createBPEntity({
         "minecraft:entity_spawned": {
             sequence: [
                 {
+                    add: {
+                        // @ts-ignore
+                        componentGroups: ["adult"]
+                    }
+                },
+                {
                     randomize: [
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_a"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_b"]
-                            }
+                            },
+                            weight: 1
                         }
                     ]
                 },
                 {
                     randomize: [
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_pattern_1"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_pattern_2"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_pattern_3"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_pattern_4"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_pattern_5"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_variant_pattern_6"]
-                            }
+                            },
+                            weight: 1
                         }
                     ]
                 },
                 {
                     randomize: [
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_white"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_orange"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_magenta"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_lightblue"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_yellow"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_lightgreen"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_pink"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_gray"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_silver"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_cyan"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_purple"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_blue"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_brown"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_green"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_base_red"]
-                            }
+                            },
+                            weight: 1
                         }
                     ]
                 },
                 {
                     randomize: [
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_white"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_orange"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_magenta"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_lightblue"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_yellow"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_lightgreen"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_pink"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_gray"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_silver"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_cyan"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_purple"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_blue"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_brown"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_green"]
-                            }
+                            },
+                            weight: 1
                         },
                         {
-                            weight: 1,
                             add: {
                                 componentGroups: ["minecraft:tropicalfish_pattern_red"]
-                            }
+                            },
+                            weight: 1
                         }
                     ]
                 }
             ]
         }
-    }
+    },
 });

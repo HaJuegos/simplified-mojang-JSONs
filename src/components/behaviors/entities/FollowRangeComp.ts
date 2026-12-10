@@ -1,7 +1,9 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-interface FollowRangeData extends BPComponent {
+type FollowRangeData = FollowRangeParams | number;
+
+interface FollowRangeParams extends BPComponent {
     max?: number,
     min?: number,
     value?: number | [number, number];

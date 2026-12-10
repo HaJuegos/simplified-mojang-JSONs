@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Oveja para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Sheep para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const SheepTemplate = createBPEntity({
     id: MinecraftEntityTypes.Sheep,
@@ -19,14 +19,10 @@ export const SheepTemplate = createBPEntity({
     },
     componentsGroups: {
         "minecraft:loot_sheared": [
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/sheep_sheared.json"
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/sheep_sheared.json" })
         ],
         "minecraft:loot_wooly": [
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/sheep.json"
-            })
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/sheep.json" })
         ],
         "minecraft:rideable_sheared": [
             new BPEntityComponents.SetRideable({
@@ -52,23 +48,15 @@ export const SheepTemplate = createBPEntity({
         ],
         "minecraft:sheep_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: "wheat",
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 6,
-                speedMultiplier: 1.1
-            }),
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 6, speedMultiplier: 1.1 }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
@@ -85,10 +73,7 @@ export const SheepTemplate = createBPEntity({
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
             new BPEntityComponents.SetLeashableTo(),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 breedsWith: {
@@ -98,79 +83,51 @@ export const SheepTemplate = createBPEntity({
             })
         ],
         "minecraft:sheep_dyeable": [
-            new BPEntityComponents.SetIsDyeable({
-                interactText: "action.interact.dye"
-            })
+            new BPEntityComponents.SetIsDyeable({ interactText: "action.interact.dye" })
         ],
         "minecraft:sheep_sheared": [
             new BPEntityComponents.SetIsSheared()
         ],
         "minecraft:sheep_white": [
-            new BPEntityComponents.SetColor({
-                value: 0
-            })
+            new BPEntityComponents.SetColor({ value: 0 })
         ],
         "minecraft:sheep_brown": [
-            new BPEntityComponents.SetColor({
-                value: 12
-            })
+            new BPEntityComponents.SetColor({ value: 12 })
         ],
         "minecraft:sheep_black": [
-            new BPEntityComponents.SetColor({
-                value: 15
-            })
+            new BPEntityComponents.SetColor({ value: 15 })
         ],
         "minecraft:sheep_gray": [
-            new BPEntityComponents.SetColor({
-                value: 7
-            })
+            new BPEntityComponents.SetColor({ value: 7 })
         ],
         "minecraft:sheep_light_gray": [
-            new BPEntityComponents.SetColor({
-                value: 8
-            })
+            new BPEntityComponents.SetColor({ value: 8 })
         ],
         "minecraft:sheep_pink": [
-            new BPEntityComponents.SetColor({
-                value: 6
-            })
+            new BPEntityComponents.SetColor({ value: 6 })
         ],
         "minecraft:sheep_red": [
-            new BPEntityComponents.SetColor({
-                value: 14
-            })
+            new BPEntityComponents.SetColor({ value: 14 })
         ],
         "minecraft:sheep_blue": [
-            new BPEntityComponents.SetColor({
-                value: 11
-            })
+            new BPEntityComponents.SetColor({ value: 11 })
         ],
         "minecraft:sheep_light_blue": [
-            new BPEntityComponents.SetColor({
-                value: 3
-            })
+            new BPEntityComponents.SetColor({ value: 3 })
         ],
         "minecraft:sheep_cyan": [
-            new BPEntityComponents.SetColor({
-                value: 9
-            })
+            new BPEntityComponents.SetColor({ value: 9 })
         ],
         "minecraft:sheep_orange": [
-            new BPEntityComponents.SetColor({
-                value: 1
-            })
+            new BPEntityComponents.SetColor({ value: 1 })
         ],
         "minecraft:sheep_yellow": [
-            new BPEntityComponents.SetColor({
-                value: 4
-            })
+            new BPEntityComponents.SetColor({ value: 4 })
         ]
     },
     components: [
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:sheep": "minecraft:sheep"
-            },
+            offspringPairs: { "minecraft:sheep": "minecraft:sheep" },
             combineParentColors: true
         }),
         new BPEntityComponents.SetSpawnEggInteraction(),
@@ -178,19 +135,10 @@ export const SheepTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["sheep", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.9,
-            height: 1.3
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.9, height: 1.3 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 8,
-            max: 8
-        }),
+        new BPEntityComponents.SetHealth({ value: 8, max: 8 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -200,13 +148,8 @@ export const SheepTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
-        new BPEntityComponents.SetNavigationWalk({
-            canPathOverWater: true,
-            avoidWater: true
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
+        new BPEntityComponents.SetNavigationWalk({ canPathOverWater: true, avoidWater: true }),
         new BPEntityComponents.SetMovementBasic(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetCanClimb(),
@@ -217,9 +160,7 @@ export const SheepTemplate = createBPEntity({
                     useItem: false,
                     swing: true,
                     hurtItem: 1,
-                    spawnItems: {
-                        table: "loot_tables/entities/sheep_shear.json"
-                    },
+                    spawnItems: { table: "loot_tables/entities/sheep_shear.json" },
                     playSounds: ["shear"],
                     interactText: "action.interact.shear",
                     vibration: "shear",
@@ -237,19 +178,12 @@ export const SheepTemplate = createBPEntity({
             ]
         }),
         new BPEntityComponents.SetLeashable(),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.75
-        }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.75 }),
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.25
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.25 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 2,
             speedMultiplier: 1.5,
@@ -261,49 +195,26 @@ export const SheepTemplate = createBPEntity({
             speedMultiplier: 1.25,
             items: ["wheat"]
         }),
-        new BPEntityComponents.SetBehaviorFollowParent({
-            priority: 5,
-            speedMultiplier: 1.1
-        }),
+        new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 1.1 }),
         new BPEntityComponents.SetBehaviorEatBlock({
             priority: 6,
             successChance: `${MoLang.isBaby()} ? 0.02 : 0.001`,
             timeUntilEat: 1.8,
             eatAndReplaceBlockPairs: [
-                {
-                    eatBlock: "grass",
-                    replaceBlock: "dirt"
-                },
-                {
-                    eatBlock: "tallgrass",
-                    replaceBlock: "air"
-                },
-                {
-                    eatBlock: "short_dry_grass",
-                    replaceBlock: "air"
-                },
-                {
-                    eatBlock: "tall_dry_grass",
-                    replaceBlock: "air"
-                }
+                { eatBlock: "grass", replaceBlock: "dirt" },
+                { eatBlock: "tallgrass", replaceBlock: "air" },
+                { eatBlock: "short_dry_grass", replaceBlock: "air" },
+                { eatBlock: "tall_dry_grass", replaceBlock: "air" }
             ],
-            onEat: {
-                event: "minecraft:on_eat_block",
-                target: "self"
-            }
+            onEat: { event: "minecraft:on_eat_block", target: "self" }
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 7,
-            speedMultiplier: 0.8
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 7, speedMultiplier: 0.8 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 8,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 9
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 9 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
@@ -334,14 +245,12 @@ export const SheepTemplate = createBPEntity({
                             filters: EntityFilters.hasBiomeTag("spawns_warm_variant_farm_animals"),
                             trigger: "minecraft:warm_color"
                         },
-                        {
-                            trigger: "minecraft:temperate_color"
-                        }
+                        { trigger: "minecraft:temperate_color" }
                     ]
                 }
             ]
         },
-        "spawn_adult": {
+        spawn_adult: {
             add: {
                 componentGroups: [
                     "minecraft:sheep_adult",
@@ -351,14 +260,18 @@ export const SheepTemplate = createBPEntity({
                 ]
             }
         },
-        "spawn_baby": {
+        spawn_baby: {
             add: {
                 componentGroups: ["minecraft:sheep_baby", "minecraft:sheep_dyeable"]
             }
         },
         "minecraft:entity_born": {
             add: {
-                componentGroups: ["minecraft:sheep_baby", "minecraft:sheep_dyeable", "minecraft:sheep_white"]
+                componentGroups: [
+                    "minecraft:sheep_baby",
+                    "minecraft:sheep_dyeable",
+                    "minecraft:sheep_white"
+                ]
             }
         },
         "minecraft:ageable_grow_up": {
@@ -366,7 +279,11 @@ export const SheepTemplate = createBPEntity({
                 componentGroups: ["minecraft:sheep_baby"]
             },
             add: {
-                componentGroups: ["minecraft:sheep_adult", "minecraft:rideable_wooly", "minecraft:loot_wooly"]
+                componentGroups: [
+                    "minecraft:sheep_adult",
+                    "minecraft:rideable_wooly",
+                    "minecraft:loot_wooly"
+                ]
             }
         },
         "minecraft:on_sheared": {
@@ -402,7 +319,7 @@ export const SheepTemplate = createBPEntity({
                 }
             ]
         },
-        "wololo": {
+        wololo: {
             add: {
                 componentGroups: ["minecraft:sheep_red"]
             }
@@ -527,5 +444,5 @@ export const SheepTemplate = createBPEntity({
                 }
             ]
         }
-    }
+    },
 });

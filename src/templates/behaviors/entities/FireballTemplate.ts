@@ -1,19 +1,17 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Fireball para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Fireball para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FireballTemplate = createBPEntity({
     id: MinecraftEntityTypes.Fireball,
-    description: {
-        isSummonable: false,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: false },
     componentsGroups: {
         "minecraft:exploding": [
             new BPEntityComponents.SetExplode({
@@ -30,10 +28,7 @@ export const FireballTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "fireball"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 1,
-            width: 1
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 1, width: 1 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -46,24 +41,18 @@ export const FireballTemplate = createBPEntity({
         new BPEntityComponents.SetProjectile({
             anchor: "middle",
             gravity: 0,
-            catchFire: true,
+            catchFire: false,
             spreadFire: false,
             inertia: 1,
             liquidInertia: 1,
             onHit: {
                 definitionEvent: {
                     affectProjectile: true,
-                    eventTrigger: {
-                        event: "minecraft:explode",
-                        target: "self"
-                    }
+                    eventTrigger: { event: "minecraft:explode", target: "self" }
                 },
                 impactDamage: {
                     applyKnockbackToBlockingTargets: true,
-                    damage: {
-                        min: 6,
-                        max: 6
-                    },
+                    damage: { min: 6, max: 6 },
                     knockback: false
                 }
             },
@@ -83,5 +72,5 @@ export const FireballTemplate = createBPEntity({
                 componentGroups: ["minecraft:exploding"]
             }
         }
-    }
+    },
 });

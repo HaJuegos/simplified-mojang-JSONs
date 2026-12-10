@@ -1,14 +1,14 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla de la Gallina para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Chicken para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 04-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ChickenTemplate = createBPEntity({
     id: MinecraftEntityTypes.Chicken,
@@ -19,24 +19,22 @@ export const ChickenTemplate = createBPEntity({
     },
     properties: {
         "minecraft:climate_variant": {
-            clientSync: true,
             type: "enum",
+            values: ["temperate", "warm", "cold"],
             default: "temperate",
-            values: ["temperate", "warm", "cold"]
+            clientSync: true
         },
         "minecraft:sound_variant": {
-            clientSync: true,
             type: "enum",
+            values: ["default", "picky"],
             default: "default",
-            values: ["default", "picky"]
+            clientSync: true
         }
     },
     componentsGroups: {
         "minecraft:chicken_baby": [
             new BPEntityComponents.SetIsBaby(),
-            new BPEntityComponents.SetScale({
-                value: 0.5
-            }),
+            new BPEntityComponents.SetScale({ value: 0.5 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
                 feedItemsToGrow: [
@@ -49,27 +47,17 @@ export const ChickenTemplate = createBPEntity({
                 ],
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
-                onGrowUp: {
-                    event: "minecraft:ageable_grow_up",
-                    target: "self"
-                }
+                onGrowUp: { event: "minecraft:ageable_grow_up", target: "self" }
             }),
-            new BPEntityComponents.SetBehaviorFollowParent({
-                priority: 5,
-                speedMultiplier: 1.1
-            })
+            new BPEntityComponents.SetBehaviorFollowParent({ priority: 5, speedMultiplier: 1.1 })
         ],
         "minecraft:chicken_adult": [
             new BPEntityComponents.SetExperienceReward({
                 onBred: "Math.Random(1,7)",
                 onDeath: `${MoLang.lastHitByPlayer()} ? Math.Random(1,3) : 0`
             }),
-            new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/chicken.json"
-            }),
-            new BPEntityComponents.SetLeashableTo({
-                unleashOnRemoval: false
-            }),
+            new BPEntityComponents.SetLoot({ table: "loot_tables/entities/chicken.json" }),
+            new BPEntityComponents.SetLeashableTo({ unleashOnRemoval: false }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
                 breedsWith: {
@@ -84,10 +72,7 @@ export const ChickenTemplate = createBPEntity({
                     "torchflower_seeds"
                 ]
             }),
-            new BPEntityComponents.SetBehaviorBreed({
-                priority: 3,
-                speedMultiplier: 1
-            }),
+            new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 1 }),
             new BPEntityComponents.SetRideable({
                 seatCount: 1,
                 familyTypes: ["baby_undead"],
@@ -135,19 +120,15 @@ export const ChickenTemplate = createBPEntity({
     },
     components: [
         new BPEntityComponents.SetAmbientSoundInterval({
+            soundEvent: "ambient",
             soundEvents: [
-                {
-                    soundID: "ambient.baby",
-                    condition: `${MoLang.isBaby()}`
-                }
+                { condition: `${MoLang.isBaby()}`, soundID: "ambient.baby" }
             ],
-            minRandomCooldownSound: 6,
-            maxRandomCooldownSound: 16
+            minRandomCooldownSound: 16,
+            maxRandomCooldownSound: 6
         }),
         new BPEntityComponents.SetOffspring({
-            offspringPairs: {
-                "minecraft:chicken": "minecraft:chicken"
-            },
+            offspringPairs: { "minecraft:chicken": "minecraft:chicken" },
             propertyInheritance: {
                 "minecraft:climate_variant": {}
             }
@@ -157,19 +138,10 @@ export const ChickenTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["chicken", "mob"]
         }),
-        new BPEntityComponents.SetBreathable({
-            totalSupply: 15,
-            suffocateTime: 0
-        }),
-        new BPEntityComponents.SetCollisionBox({
-            width: 0.6,
-            height: 0.8
-        }),
+        new BPEntityComponents.SetBreathable({ totalSupply: 15, suffocateTime: 0 }),
+        new BPEntityComponents.SetCollisionBox({ width: 0.6, height: 0.8 }),
         new BPEntityComponents.SetNameable(),
-        new BPEntityComponents.SetHealth({
-            value: 4,
-            max: 4
-        }),
+        new BPEntityComponents.SetHealth({ value: 4, max: 4 }),
         new BPEntityComponents.SetHurtOnCondition({
             damageConditions: [
                 {
@@ -179,23 +151,12 @@ export const ChickenTemplate = createBPEntity({
                 }
             ]
         }),
-        new BPEntityComponents.SetMovement({
-            value: 0.25
-        }),
+        new BPEntityComponents.SetMovement({ value: 0.25 }),
         new BPEntityComponents.SetDamageSensor({
-            triggers: [
-                {
-                    cause: "fall",
-                    dealsDamage: "no"
-                }
-            ]
+            triggers: { cause: "fall", dealsDamage: "no" }
         }),
-        new BPEntityComponents.SetLeashable({
-            unleashOnRemoval: false
-        }),
-        new BPEntityComponents.SetBalloonable({
-            mass: 0.5
-        }),
+        new BPEntityComponents.SetLeashable({ unleashOnRemoval: false }),
+        new BPEntityComponents.SetBalloonable({ mass: 0.5 }),
         new BPEntityComponents.SetNavigationWalk({
             canPathOverWater: true,
             avoidDamageBlocks: true,
@@ -207,13 +168,8 @@ export const ChickenTemplate = createBPEntity({
         new BPEntityComponents.SetDespawn({
             despawnFromDistance: {}
         }),
-        new BPEntityComponents.SetBehaviorFloat({
-            priority: 0
-        }),
-        new BPEntityComponents.SetBehaviorPanic({
-            priority: 1,
-            speedMultiplier: 1.5
-        }),
+        new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
+        new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 1.5 }),
         new BPEntityComponents.SetBehaviorMountPathing({
             priority: 2,
             speedMultiplier: 1.5,
@@ -232,25 +188,18 @@ export const ChickenTemplate = createBPEntity({
                 "torchflower_seeds"
             ]
         }),
-        new BPEntityComponents.SetBehaviorRandomStroll({
-            priority: 6,
-            speedMultiplier: 1
-        }),
+        new BPEntityComponents.SetBehaviorRandomStroll({ priority: 6, speedMultiplier: 1 }),
         new BPEntityComponents.SetBehaviorLookAtPlayer({
             priority: 7,
             lookDistance: 6,
             probability: 0.02
         }),
-        new BPEntityComponents.SetBehaviorRandomLookAround({
-            priority: 8
-        }),
+        new BPEntityComponents.SetBehaviorRandomLookAround({ priority: 8 }),
         new BPEntityComponents.SetPhysics(),
         new BPEntityComponents.SetPushableByEntity(),
         new BPEntityComponents.SetPushableByBlock(),
         new BPEntityComponents.SetConditionalBandwidthOptimization(),
-        new BPEntityComponents.SetGameEventMovementTracking({
-            emitFlap: true
-        }),
+        new BPEntityComponents.SetGameEventMovementTracking({ emitFlap: true }),
         new BPEntityComponents.SetUsesLegacyFriction()
     ],
     events: {
@@ -258,10 +207,7 @@ export const ChickenTemplate = createBPEntity({
             sequence: [
                 {
                     randomize: [
-                        {
-                            weight: 95,
-                            trigger: "minecraft:spawn_adult"
-                        },
+                        { weight: 95, trigger: "minecraft:spawn_adult" },
                         {
                             weight: 5,
                             add: {
@@ -274,15 +220,11 @@ export const ChickenTemplate = createBPEntity({
                     firstValid: [
                         {
                             filters: EntityFilters.hasBiomeTag("spawns_warm_variant_farm_animals"),
-                            setProperty: {
-                                "minecraft:climate_variant": "warm"
-                            }
+                            setProperty: { "minecraft:climate_variant": "warm" }
                         },
                         {
                             filters: EntityFilters.hasBiomeTag("spawns_cold_variant_farm_animals"),
-                            setProperty: {
-                                "minecraft:climate_variant": "cold"
-                            }
+                            setProperty: { "minecraft:climate_variant": "cold" }
                         }
                     ]
                 }
@@ -309,30 +251,22 @@ export const ChickenTemplate = createBPEntity({
             trigger: "minecraft:randomize_sound_variant"
         },
         "minecraft:hatch_warm": {
-            setProperty: {
-                "minecraft:climate_variant": "warm"
-            }
+            setProperty: { "minecraft:climate_variant": "warm" }
         },
         "minecraft:hatch_cold": {
-            setProperty: {
-                "minecraft:climate_variant": "cold"
-            }
+            setProperty: { "minecraft:climate_variant": "cold" }
         },
         "minecraft:randomize_sound_variant": {
             randomize: [
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "default"
-                    }
+                    setProperty: { "minecraft:sound_variant": "default" }
                 },
                 {
                     weight: 1,
-                    setProperty: {
-                        "minecraft:sound_variant": "picky"
-                    }
+                    setProperty: { "minecraft:sound_variant": "picky" }
                 }
             ]
         }
-    }
+    },
 });

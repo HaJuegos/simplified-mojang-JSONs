@@ -1,19 +1,17 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
-import { FormatVersionEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
+import { EntityFilters } from "../../../utils/EntityFilters";
+import { MoLang } from "../../../utils/MoLang";
 
 /**
- * Plantilla vanilla del Wither Skull para la sobreescritura del mismo. Sus datos base ya estan definidos.
+ * Plantilla vanilla del Wither Skull Dangerous para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 05-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WitherSkullDangerousTemplate = createBPEntity({
     id: MinecraftEntityTypes.WitherSkullDangerous,
-    description: {
-        isSummonable: false,
-        isSpawneable: false
-    },
+    description: { isSpawneable: false, isSummonable: false },
     componentsGroups: {
         "minecraft:exploding": [
             new BPEntityComponents.SetExplode({
@@ -30,10 +28,7 @@ export const WitherSkullDangerousTemplate = createBPEntity({
         new BPEntityComponents.SetTypeFamily({
             family: ["projectile", "wither_skull_dangerous"]
         }),
-        new BPEntityComponents.SetCollisionBox({
-            height: 0.15,
-            width: 0.15
-        }),
+        new BPEntityComponents.SetCollisionBox({ height: 0.15, width: 0.15 }),
         new BPEntityComponents.SetConditionalBandwidthOptimization({
             defaultValues: {
                 maxDroppedTicks: 7,
@@ -54,10 +49,7 @@ export const WitherSkullDangerousTemplate = createBPEntity({
             onHit: {
                 definitionEvent: {
                     affectProjectile: true,
-                    eventTrigger: {
-                        event: "minecraft:explode",
-                        target: "self"
-                    }
+                    eventTrigger: { event: "minecraft:explode", target: "self" }
                 },
                 mobEffect: {
                     effects: [
@@ -88,5 +80,5 @@ export const WitherSkullDangerousTemplate = createBPEntity({
                 componentGroups: ["minecraft:exploding"]
             }
         }
-    }
+    },
 });
