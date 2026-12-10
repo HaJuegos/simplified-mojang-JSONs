@@ -213,9 +213,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.armor",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/armorer_trades.json"
@@ -255,9 +261,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.cartographer",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/cartographer_trades.json"
@@ -537,7 +549,12 @@ export const VillagerV2Template = createBPEntity({
             })
         ],
         become_witch: [
-            new BPEntityComponents.SetTransformation({ delay: 0.5, into: "minecraft:witch" })
+            new BPEntityComponents.SetTransformation({
+                delay: {
+                    value: 0.5
+                },
+                into: "minecraft:witch"
+            })
         ],
         weaponsmith: [
             new BPEntityComponents.SetBehaviorTradeInterest({
@@ -559,9 +576,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.weapon",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/weapon_smith_trades.json"
@@ -591,9 +614,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.butcher",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/butcher_trades.json"
@@ -716,9 +745,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.cleric",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/cleric_trades.json"
@@ -751,9 +786,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.farmer",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/farmer_trades.json"
@@ -997,9 +1038,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.fisherman",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/fisherman_trades.json"
@@ -1029,9 +1076,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.fletcher",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/fletcher_trades.json"
@@ -1138,9 +1191,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.librarian",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/librarian_trades.json"
@@ -1173,9 +1232,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.leather",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/leather_worker_trades.json"
@@ -1248,9 +1313,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.mason",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/stone_mason_trades.json"
@@ -1322,9 +1393,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.shepherd",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/shepherd_trades.json"
@@ -1360,9 +1437,15 @@ export const VillagerV2Template = createBPEntity({
                 updateIntervalVariant: 40
             }),
             new BPEntityComponents.SetEconomyTradeTable({
-                curedDiscount: [-25, -20],
+                curedDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 displayName: "entity.villager.tool",
-                maxCuredDiscount: [-25, -20],
+                maxCuredDiscount: {
+                    min: -25,
+                    max: -20
+                },
                 newScreen: true,
                 persistTrades: true,
                 table: "trading/economy_trades/tool_smith_trades.json"

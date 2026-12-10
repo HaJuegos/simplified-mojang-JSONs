@@ -174,7 +174,10 @@ export const ArmadilloTemplate = createBPEntity({
         "minecraft:rolled_up_without_threats": [
             new BPEntityComponents.SetTimer({
                 looping: true,
-                time: 4,
+                time: {
+                    min: 4,
+                    max: 4
+                },
                 timeDownEvent: { event: "minecraft:unroll" }
             }),
             new BPEntityComponents.SetBehaviorTimerFlagOne({

@@ -20,12 +20,12 @@ export const SlimeTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:slime_aggressive": [
             new BPEntityComponents.SetMovementJump({
-                jumpDelay: [0.16, 0.5]
+                jumpDelay: { min: 0.16, max: 0.5 }
             })
         ],
         "minecraft:slime_calm": [
             new BPEntityComponents.SetMovementJump({
-                jumpDelay: [0.5, 1.5]
+                jumpDelay: { min: 0.5, max: 1.5 }
             })
         ],
         "minecraft:slime_large": [
@@ -114,7 +114,7 @@ export const SlimeTemplate = createBPEntity({
             mobEffects: ["oozing"]
         }),
         new BPEntityComponents.SetMovementJump({
-            jumpDelay: [0.5, 1.5]
+            jumpDelay: { min: 0.5, max: 1.5 }
         }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({

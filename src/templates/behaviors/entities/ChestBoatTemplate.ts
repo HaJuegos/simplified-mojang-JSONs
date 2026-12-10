@@ -24,7 +24,10 @@ export const ChestBoatTemplate = createBPEntity({
             new BPEntityComponents.SetOutOfControl(),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 3,
+                time: {
+                    min: 3,
+                    max: 3,
+                },
                 timeDownEvent: { event: "minecraft:sink", target: "self" }
             })
         ],

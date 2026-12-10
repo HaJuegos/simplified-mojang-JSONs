@@ -21,12 +21,12 @@ export const MagmaCubeTemplate = createBPEntity({
     componentsGroups: {
         "minecraft:slime_aggressive": [
             new BPEntityComponents.SetMovementJump({
-                jumpDelay: [0.667, 2]
+                jumpDelay: { min: 0.667, max: 2 }
             })
         ],
         "minecraft:slime_calm": [
             new BPEntityComponents.SetMovementJump({
-                jumpDelay: [2, 6]
+                jumpDelay: { min: 2, max: 6 }
             })
         ],
         "minecraft:slime_large": [
@@ -121,7 +121,7 @@ export const MagmaCubeTemplate = createBPEntity({
         new BPEntityComponents.SetIsHiddenWhenInvisible(),
         new BPEntityComponents.SetJumpStatic(),
         new BPEntityComponents.SetMovementJump({
-            jumpDelay: [2, 6]
+            jumpDelay: { min: 2, max: 6 }
         }),
         new BPEntityComponents.SetNameable(),
         new BPEntityComponents.SetNavigationWalk({

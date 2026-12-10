@@ -25,7 +25,7 @@ export const VexTemplate = createBPEntity({
         "minecraft:start_damage_timer": [
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: [30, 119],
+                time: { min: 30, max: 119 },
                 timeDownEvent: { event: "minecraft:add_periodic_damage" }
             })
         ]

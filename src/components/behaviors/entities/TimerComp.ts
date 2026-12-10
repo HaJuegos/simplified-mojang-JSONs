@@ -4,9 +4,9 @@ import { EntityFilterTrigger } from "../../../types/EntityFilters";
 
 interface TimerData extends BPComponent {
     looping?: boolean;
-    time?: number | [number, number] | {
-        min?: number;
-        max?: number;
+    time?: {
+        min: number;
+        max: number;
     };
     timeDownEvent?: EntityFilterTrigger;
     randomTimeChoices?: RandomTimeRypes[];

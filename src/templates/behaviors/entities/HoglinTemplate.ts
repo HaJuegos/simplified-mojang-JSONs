@@ -36,7 +36,10 @@ export const HoglinTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 15,
+                time: {
+                    min: 15,
+                    max: 15,
+                },
                 timeDownEvent: { event: "become_zombie_event" }
             })
         ],
@@ -145,7 +148,10 @@ export const HoglinTemplate = createBPEntity({
                 cooldownTime: 2
             }),
             new BPEntityComponents.SetAttack({
-                damage: [3, 9]
+                damage: {
+                    min: 3,
+                    max: 9,
+                }
             }),
             new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 0.6 }),
             new BPEntityComponents.SetBreedable({

@@ -4,7 +4,7 @@ import { EntityEffectTypes } from "../../../types/EntityFilters";
 
 interface SpellEffectsData extends BPComponent {
     addEffects?: ListEffectsTypes[];
-    removeEffects?: string | string[];
+    removeEffects?: string[];
 }
 
 interface ListEffectsTypes {

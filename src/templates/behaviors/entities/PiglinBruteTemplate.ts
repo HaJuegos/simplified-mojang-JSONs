@@ -108,7 +108,10 @@ export const PiglinBruteTemplate = createBPEntity({
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 15,
+                time: {
+                    min: 15,
+                    max: 15,
+                },
                 timeDownEvent: { event: "become_zombie_event" }
             })
         ]

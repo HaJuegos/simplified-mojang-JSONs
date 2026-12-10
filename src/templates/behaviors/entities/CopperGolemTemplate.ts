@@ -113,14 +113,23 @@ export const CopperGolemTemplate = createBPEntity({
                 chance: 0.0058,
                 priority: 1,
                 onPlace: { event: "minecraft:become_statue", target: "self" },
-                xzRange: 0,
-                yRange: 0
+                xzRange: {
+                    min: 0,
+                    max: 0,
+                },
+                yRange: {
+                    min: 0,
+                    max: 0,
+                }
             })
         ],
         "minecraft:copper_oxidizing": [
             new BPEntityComponents.SetTimer({
                 looping: true,
-                time: [25200, 27600],
+                time: {
+                    min: 25200,
+                    max: 27600,
+                },
                 timeDownEvent: { event: "minecraft:oxidize_copper" }
             })
         ]

@@ -174,7 +174,10 @@ export const RavagerTemplate = createBPEntity({
             new BPEntityComponents.SetIsStunned(),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 2,
+                time: {
+                    min: 2,
+                    max: 2,
+                },
                 timeDownEvent: { event: "minecraft:start_roar" }
             })
         ],

@@ -5,7 +5,7 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 interface TransformationData extends BPComponent {
     add?: AddCompsTypes;
     beginTransformSound?: string[];
-    delay?: number | DelayTypes;
+    delay?: DelayTypes;
     dropEquipment?: boolean;
     dropInventory?: boolean;
     into?: string;

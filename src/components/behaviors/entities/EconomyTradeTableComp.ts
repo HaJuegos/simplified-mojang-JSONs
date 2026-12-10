@@ -3,10 +3,16 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface EconomyTradeTableData extends BPComponent {
     convertTradesEconomy?: boolean;
-    curedDiscount?: [number, number];
+    curedDiscount?: {
+        min: number;
+        max: number;
+    };
     displayName?: string;
     heroDemandDiscount?: number;
-    maxCuredDiscount?: [number, number];
+    maxCuredDiscount?: {
+        min: number;
+        max: number;
+    };
     maxNearbyCuredDiscount?: number;
     nearbyCuredDiscount?: number;
     newScreen?: boolean;

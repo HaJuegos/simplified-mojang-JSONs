@@ -1,4 +1,4 @@
-import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
@@ -67,7 +67,7 @@ export const GoatTemplate = createBPEntity({
                         },
                         useItem: true,
                         swing: true,
-                        transformToItem: "bucket:1",
+                        transformToItem: MinecraftItemTypes.Bucket,
                         playSounds: ["milk_suspiciously"],
                         interactText: "action.interact.milk"
                     }
@@ -87,7 +87,7 @@ export const GoatTemplate = createBPEntity({
                         },
                         useItem: true,
                         swing: true,
-                        transformToItem: "bucket:1",
+                        transformToItem: MinecraftItemTypes.Bucket,
                         playSounds: ["milk.screamer"],
                         interactText: "action.interact.milk"
                     }
@@ -144,7 +144,10 @@ export const GoatTemplate = createBPEntity({
             minimumPathLength: 8,
             minimumDistance: 1,
             scaleFactor: 0.6,
-            cooldownRange: [30, 60]
+            cooldownRange: {
+                min: 30,
+                max: 60
+            }
         }),
         new BPEntityComponents.SetGenetics({
             mutationRate: 0.02,

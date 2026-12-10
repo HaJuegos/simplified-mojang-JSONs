@@ -141,7 +141,10 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: [20, 50],
+                time: {
+                    min: 20,
+                    max: 50
+                },
                 timeDownEvent: { event: "stop_panicking_after_fire", target: "self" }
             })
         ],
@@ -154,7 +157,10 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: [10, 60],
+                time: {
+                    min: 10,
+                    max: 60,
+                },
                 timeDownEvent: { event: "perish_event", target: "self" }
             }),
             new BPEntityComponents.SetTypeFamily({
@@ -177,7 +183,10 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: true,
-                time: 5,
+                time: {
+                    min: 5,
+                    max: 5,
+                },
                 timeDownEvent: { event: "calmed_down", target: "self" }
             })
         ],
@@ -235,7 +244,10 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: true,
-                time: 180,
+                time: {
+                    min: 180,
+                    max: 180
+                },
                 timeDownEvent: { event: "find_flower_timeout" }
             }),
             new BPEntityComponents.SetAmbientSoundInterval({
@@ -290,14 +302,20 @@ export const BeeTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 180,
+                time: {
+                    min: 180,
+                    max: 180,
+                },
                 timeDownEvent: { event: "find_hive_timeout", target: "self" }
             })
         ],
         hive_full: [
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: [5, 20],
+                time: {
+                    min: 5,
+                    max: 20,
+                },
                 timeDownEvent: { event: "find_hive_event", target: "self" }
             })
         ],
@@ -364,7 +382,9 @@ export const BeeTemplate = createBPEntity({
                         displayOnScreenAnimation: true
                     }
                 ],
-                removeEffects: "poison"
+                removeEffects: [
+                    "poison"
+                ]
             }),
             new BPEntityComponents.SetBehaviorTimerFlagOne({
                 priority: 0,
@@ -382,7 +402,9 @@ export const BeeTemplate = createBPEntity({
                         displayOnScreenAnimation: true
                     }
                 ],
-                removeEffects: "wither"
+                removeEffects: [
+                    "wither"
+                ]
             }),
             new BPEntityComponents.SetBehaviorTimerFlagOne({
                 priority: 0,
@@ -442,7 +464,7 @@ export const BeeTemplate = createBPEntity({
             yDist: 8,
             yOffset: -1,
             interval: 1,
-            hoverHeight: [1, 4]
+            hoverHeight: { min: 1, max: 4 }
         }),
         new BPEntityComponents.SetLeashable(),
         new BPEntityComponents.SetBalloonable({ mass: 0.5 }),

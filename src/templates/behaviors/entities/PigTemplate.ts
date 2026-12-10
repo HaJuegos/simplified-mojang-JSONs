@@ -46,9 +46,11 @@ export const PigTemplate = createBPEntity({
         ],
         "minecraft:pig_transform": [
             new BPEntityComponents.SetTransformation({
-                into: "minecraft:pig_zombie",
+                into: MinecraftEntityTypes.ZombiePigman,
                 transformationSound: ["mob.pig.death"],
-                delay: 0.5
+                delay: {
+                    value: 0.5
+                }
             })
         ],
         "minecraft:pig_adult": [

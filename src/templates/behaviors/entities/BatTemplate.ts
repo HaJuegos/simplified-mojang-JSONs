@@ -23,7 +23,7 @@ export const BatTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorFloatWander({
             priority: 0,
-            floatDuration: [0.1, 0.35],
+            floatDuration: { min: 0.1, max: 0.35 },
             floatWanderHasMoveControl: false,
             randomReselect: true,
             yOffset: -2,

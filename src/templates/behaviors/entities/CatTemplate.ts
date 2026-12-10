@@ -93,7 +93,10 @@ export const CatTemplate = createBPEntity({
                 withinRadius: 16,
                 canGetScared: true,
                 temptSound: "tempt",
-                soundInterval: [0, 100],
+                soundInterval: {
+                    min: 0,
+                    max: 100
+                },
                 items: ["fish", "salmon"]
             }),
             new BPEntityComponents.SetBehaviorAvoidMobType({

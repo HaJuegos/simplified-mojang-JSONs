@@ -3,7 +3,7 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface MovementJumpData extends BPComponent {
     maxTurn?: number;
-    jumpDelay: [number, number] | {
+    jumpDelay: {
         min?: number;
         max: number;
     };

@@ -34,7 +34,10 @@ export const AllayTemplate = createBPEntity({
         pickup_item_delay: [
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 3,
+                time: {
+                    min: 3,
+                    max: 3
+                },
                 timeDownEvent: { event: "pickup_item_delay_complete" }
             })
         ]
@@ -78,7 +81,7 @@ export const AllayTemplate = createBPEntity({
         new BPEntityComponents.SetBehaviorLookAtPlayer({ lookDistance: 6, priority: 8 }),
         new BPEntityComponents.SetBehaviorPanic({ priority: 1, speedMultiplier: 2 }),
         new BPEntityComponents.SetBehaviorRandomHover({
-            hoverHeight: [1, 4],
+            hoverHeight: { min: 1, max: 4 },
             yDist: 8,
             interval: 1,
             xzDist: 8,

@@ -202,7 +202,9 @@ export const ZombieVillagerTemplate = createBPEntity({
                     { duration: 100, effect: "strength" },
                     { duration: 100, effect: "heal" }
                 ],
-                removeEffects: "weakness"
+                removeEffects: [
+                    "weakness"
+                ]
             }),
             new BPEntityComponents.SetTransformation({
                 beginTransformSound: ["remedy"],

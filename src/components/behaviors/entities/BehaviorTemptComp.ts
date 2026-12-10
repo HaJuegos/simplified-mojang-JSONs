@@ -9,9 +9,9 @@ interface BehaviorTemptData extends BPComponent {
     canTemptWhileRidden?: boolean;
     canTemptVertically?: boolean;
     items?: (string | TargetItemsTypes)[];
-    soundInterval?: number | [number, number] | {
-        rangeMin?: number;
-        rangeMax?: number;
+    soundInterval?: {
+        min?: number;
+        max?: number;
     };
     stopDistance?: number;
     temptSound?: string;

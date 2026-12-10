@@ -154,7 +154,12 @@ export const VillagerTemplate = createBPEntity({
             })
         ],
         become_witch: [
-            new BPEntityComponents.SetTransformation({ delay: 0.5, into: "minecraft:witch" })
+            new BPEntityComponents.SetTransformation({
+                delay: {
+                    value: 0.5
+                },
+                into: "minecraft:witch"
+            })
         ],
         cartographer: [
             new BPEntityComponents.SetTradeTable({

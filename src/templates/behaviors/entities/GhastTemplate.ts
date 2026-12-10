@@ -21,7 +21,10 @@ export const GhastTemplate = createBPEntity({
     components: [
         new BPEntityComponents.SetBehaviorFloat({ priority: 0 }),
         new BPEntityComponents.SetBehaviorFloatWander({
-            floatDuration: [2, 7],
+            floatDuration: {
+                min: 2,
+                max: 7
+            },
             floatWanderHasMoveControl: false,
             randomReselect: true,
             mustReach: true,

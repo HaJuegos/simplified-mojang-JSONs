@@ -44,7 +44,10 @@ export const PufferfishTemplate = createBPEntity({
         "minecraft:deflate_sensor_buffer": [
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 0.01,
+                time: {
+                    min: 0.01,
+                    max: 0.01,
+                },
                 timeDownEvent: { event: "minecraft:on_full_puff" }
             })
         ],
@@ -94,7 +97,10 @@ export const PufferfishTemplate = createBPEntity({
         "minecraft:half_puff_primary": [
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 2,
+                time: {
+                    min: 2,
+                    max: 2,
+                },
                 timeDownEvent: { event: "minecraft:on_half_puff" }
             }),
             new BPEntityComponents.SetVariant({ value: 1 })
@@ -122,7 +128,10 @@ export const PufferfishTemplate = createBPEntity({
             }),
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 2,
+                time: {
+                    min: 2,
+                    max: 2,
+                },
                 timeDownEvent: { event: "minecraft:on_normal_puff" }
             }),
             new BPEntityComponents.SetVariant({ value: 1 })
@@ -130,7 +139,10 @@ export const PufferfishTemplate = createBPEntity({
         "minecraft:start_deflate": [
             new BPEntityComponents.SetTimer({
                 looping: false,
-                time: 3,
+                time: {
+                    min: 3,
+                    max: 3,
+                },
                 timeDownEvent: { event: "minecraft:on_deflate" }
             })
         ],
