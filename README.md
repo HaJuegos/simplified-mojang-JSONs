@@ -1,4 +1,30 @@
-# 🛠️ Simplified Mojang JSONs
+<div align="center">
+  <h1>🛠️ Simplified Mojang JSONs</h1>
+
+  <img src="./.github/imgs/logo.png" alt="Simplified Mojang JSONs" width="360">
+
+  <p>
+    <a href="https://www.npmjs.com/package/simplified-mojang-jsons">
+      <img src="https://img.shields.io/npm/v/simplified-mojang-jsons?label=npm%20version" alt="npm version">
+    </a>
+    <a href="https://www.npmjs.com/package/simplified-mojang-jsons">
+      <img src="https://img.shields.io/npm/dm/simplified-mojang-jsons?label=downloads" alt="npm downloads">
+    </a>
+    <a href="https://t.me/hacattoshub">
+      <img src="https://img.shields.io/badge/Telegram-Group-26A5E4?logo=telegram&logoColor=white" alt="Telegram group">
+    </a>
+    <a href="https://discord.gg/mqEUfKbShg">
+      <img src="https://img.shields.io/badge/discord-alt-5865F2?logo=discord&logoColor=white" alt="Discord alt">
+    </a>
+    <a href="https://github.com/HaJuegos/simplified-mojang-JSONs/stargazers">
+      <img src="https://img.shields.io/github/stars/HaJuegos/simplified-mojang-JSONs?style=flat&logo=github&label=stars" alt="GitHub stars">
+    </a>
+  </p>
+</div>
+
+A lightweight tool to mass-modify and update vanilla JSON files with automated/manual TypeScript export. Say goodbye to tedious bulk updates when vanilla changes break your custom setup—and hello to a cleaner, smarter way to script JSON addons.
+
+---
 
 > [!WARNING]
 > ⚠️ **WORK IN PROGRESS!** ⚠️
@@ -7,8 +33,6 @@
 > [!WARNING]
 > 🌐 **COMMENTS IN SPANISH!** 🌐
 > All code comments in this repository are written in **Spanish** and I do not plan to translate them. Identifiers, documentation and public API names are in English.
-
-A lightweight tool to mass-modify and update vanilla JSON files with automated/manual TypeScript export. Say goodbye to tedious bulk updates when vanilla changes break your custom setup—and hello to a cleaner, smarter way to script JSON addons.
 
 ## Install
 
