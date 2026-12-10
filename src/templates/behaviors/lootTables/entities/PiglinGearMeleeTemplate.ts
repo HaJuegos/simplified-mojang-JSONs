@@ -4,7 +4,7 @@ import { createBPLootTable } from "../../../../builders/behaviors/lootTables/Loo
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PiglinGearMeleeTemplate = createBPLootTable({
     pools: [
@@ -53,7 +53,7 @@ export const PiglinGearMeleeTemplate = createBPLootTable({
             conditions: [
                 {
                     condition: "random_difficulty_chance",
-                    defaultChance: 1.0,
+                    defaultChance: 1,
                     peaceful: 0,
                     easy: 0
                 },

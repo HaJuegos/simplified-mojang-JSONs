@@ -4,7 +4,7 @@ import { createBPLootTable } from "../../../../../builders/behaviors/lootTables/
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const RewardOminousRareTemplate = createBPLootTable({
     pools: [
@@ -29,8 +29,8 @@ export const RewardOminousRareTemplate = createBPLootTable({
                         {
                             function: "enchant_with_levels",
                             levels: {
-                                min: 5.0,
-                                max: 20.0
+                                min: 5,
+                                max: 20
                             },
                             treasure: true
                         }
@@ -49,8 +49,8 @@ export const RewardOminousRareTemplate = createBPLootTable({
                         {
                             function: "enchant_with_levels",
                             levels: {
-                                min: 10.0,
-                                max: 20.0
+                                min: 10,
+                                max: 20
                             },
                             treasure: true
                         }
@@ -64,8 +64,8 @@ export const RewardOminousRareTemplate = createBPLootTable({
                         {
                             function: "enchant_with_levels",
                             levels: {
-                                min: 10.0,
-                                max: 20.0
+                                min: 10,
+                                max: 20
                             },
                             treasure: true
                         }

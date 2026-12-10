@@ -47,11 +47,7 @@ export const VindicatorTemplate = createBPEntity({
         "minecraft:patrol_follower": [
             new BPEntityComponents.SetBehaviorFollowTargetLeader({
                 followDistance: 5,
-                leaderFilters: {
-                    test: "has_component",
-                    subject: "other",
-                    value: "minecraft:is_illager_captain"
-                },
+                leaderFilters: EntityFilters.hasComponent('minecraft:is_illager_captain', 'other'),
                 priority: 5,
                 searchCooldown: 1,
                 speedMultiplier: 0.8,

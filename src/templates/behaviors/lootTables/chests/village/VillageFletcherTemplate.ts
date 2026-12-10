@@ -1,17 +1,16 @@
-import { FinalEntityBuilderTemplate } from "../../../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { createBPLootTable } from "../../../../../builders/behaviors/lootTables/LootTablesTemplateBuilder";
 
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const VillageFletcherTemplate = createBPLootTable({
     pools: [
         {
             rolls: {
-                min: 1.0,
-                max: 5.0
+                min: 1,
+                max: 5
             },
             entries: [
                 {
@@ -25,8 +24,8 @@ export const VillageFletcherTemplate = createBPLootTable({
                         {
                             function: "set_count",
                             count: {
-                                min: 1.0,
-                                max: 3.0
+                                min: 1,
+                                max: 3
                             }
                         }
                     ],
@@ -39,8 +38,8 @@ export const VillageFletcherTemplate = createBPLootTable({
                         {
                             function: "set_count",
                             count: {
-                                min: 1.0,
-                                max: 3.0
+                                min: 1,
+                                max: 3
                             }
                         }
                     ],
@@ -53,8 +52,8 @@ export const VillageFletcherTemplate = createBPLootTable({
                         {
                             function: "set_count",
                             count: {
-                                min: 1.0,
-                                max: 3.0
+                                min: 1,
+                                max: 3
                             }
                         }
                     ],
@@ -67,8 +66,8 @@ export const VillageFletcherTemplate = createBPLootTable({
                         {
                             function: "set_count",
                             count: {
-                                min: 1.0,
-                                max: 3.0
+                                min: 1,
+                                max: 3
                             }
                         }
                     ],
@@ -81,8 +80,8 @@ export const VillageFletcherTemplate = createBPLootTable({
                         {
                             function: "set_count",
                             count: {
-                                min: 1.0,
-                                max: 3.0
+                                min: 1,
+                                max: 3
                             }
                         }
                     ],

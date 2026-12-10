@@ -119,11 +119,7 @@ export const BeeTemplate = createBPEntity({
                 broadcastAnger: true,
                 broadcastRange: 20,
                 broadcastAngerWhenDying: false,
-                broadcastFilters: {
-                    test: "is_family",
-                    operator: "!=",
-                    value: "pacified"
-                },
+                broadcastFilters: EntityFilters.isFamily('pacified', 'other', '!='),
                 calmEvent: { event: "calmed_down", target: "self" }
             }),
             new BPEntityComponents.SetBehaviorMeleeBoxAttack({
@@ -201,12 +197,7 @@ export const BeeTemplate = createBPEntity({
                 stayDuration: 20,
                 targetSelectionMethod: "random",
                 targetOffset: [0, 0.25, 0],
-                targetBlockFilters: {
-                    test: "is_waterlogged",
-                    subject: "block",
-                    operator: "==",
-                    value: false
-                },
+                targetBlockFilters: EntityFilters.isWaterlogged(false, 'block'),
                 targetBlocks: [
                     "minecraft:poppy",
                     "minecraft:blue_orchid",

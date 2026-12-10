@@ -1,10 +1,9 @@
-import { FinalEntityBuilderTemplate } from "../../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { createBPLootTable } from "../../../../builders/behaviors/lootTables/LootTablesTemplateBuilder";
 
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BlackConcreteDoubleSlabTemplate = createBPLootTable({
     pools: [

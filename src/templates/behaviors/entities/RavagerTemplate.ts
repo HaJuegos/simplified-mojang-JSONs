@@ -190,18 +190,8 @@ export const RavagerTemplate = createBPEntity({
                 knockbackHorizontalStrength: 3,
                 knockbackVerticalStrength: 3,
                 knockbackRange: 4,
-                knockbackFilters: {
-                    test: "is_family",
-                    subject: "other",
-                    operator: "!=",
-                    value: "ravager"
-                },
-                damageFilters: {
-                    test: "is_family",
-                    subject: "other",
-                    operator: "!=",
-                    value: "illager"
-                },
+                knockbackFilters: EntityFilters.isFamily('ravager', 'other', '!='),
+                damageFilters: EntityFilters.isFamily('illager', 'other', '!='),
                 onRoarEnd: { event: "minecraft:end_roar" },
                 cooldownTime: 0.1
             })

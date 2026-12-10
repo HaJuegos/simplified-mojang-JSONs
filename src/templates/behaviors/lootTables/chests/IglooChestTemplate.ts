@@ -4,7 +4,7 @@ import { createBPLootTable } from "../../../../builders/behaviors/lootTables/Loo
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const IglooChestTemplate = createBPLootTable({
     pools: [
@@ -93,6 +93,22 @@ export const IglooChestTemplate = createBPLootTable({
                 {
                     type: "item",
                     name: "minecraft:golden_apple",
+                    weight: 1
+                }
+            ]
+        },
+        {
+            rolls: 1,
+            conditions: [
+                {
+                    condition: "random_chance",
+                    chance: 0.3
+                }
+            ],
+            entries: [
+                {
+                    type: "item",
+                    name: "minecraft:music_disc_flurry",
                     weight: 1
                 }
             ]

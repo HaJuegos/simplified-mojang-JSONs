@@ -4,14 +4,14 @@ import { createBPLootTable } from "../../../../builders/behaviors/lootTables/Loo
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const AncientCityTemplate = createBPLootTable({
     pools: [
         {
             rolls: {
                 min: 5,
-                max: 10.0
+                max: 10
             },
             bonusRolls: 0,
             entries: [
@@ -22,7 +22,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 2.0
+                                max: 2
                             }
                         }
                     ],
@@ -53,7 +53,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 2.0
+                                max: 2
                             }
                         }
                     ],
@@ -71,14 +71,14 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_damage",
                             damage: {
                                 min: 0.8,
-                                max: 1.0
+                                max: 1
                             }
                         },
                         {
                             function: "enchant_with_levels",
                             levels: {
                                 min: 30,
-                                max: 50.0
+                                max: 50
                             },
                             treasure: true
                         }
@@ -139,7 +139,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "enchant_with_levels",
                             levels: {
                                 min: 30,
-                                max: 50.0
+                                max: 50
                             },
                             treasure: true
                         }
@@ -173,7 +173,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 4,
-                                max: 10.0
+                                max: 10
                             }
                         }
                     ],
@@ -187,7 +187,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 3.0
+                                max: 3
                             }
                         }
                     ],
@@ -201,7 +201,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 4.0
+                                max: 4
                             }
                         }
                     ],
@@ -215,7 +215,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 15.0
+                                max: 15
                             }
                         }
                     ],
@@ -229,7 +229,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 3.0
+                                max: 3
                             }
                         }
                     ],
@@ -243,7 +243,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 15.0
+                                max: 15
                             }
                         }
                     ],
@@ -257,7 +257,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "enchant_with_levels",
                             levels: {
                                 min: 20,
-                                max: 39.0
+                                max: 39
                             },
                             treasure: true
                         }
@@ -272,7 +272,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 3.0
+                                max: 3
                             }
                         }
                     ],
@@ -286,7 +286,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 3.0
+                                max: 3
                             }
                         }
                     ],
@@ -300,7 +300,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 3.0
+                                max: 3
                             }
                         },
                         {
@@ -328,7 +328,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 3,
-                                max: 10.0
+                                max: 10
                             }
                         }
                     ],
@@ -342,7 +342,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 15.0
+                                max: 15
                             }
                         }
                     ],
@@ -356,7 +356,7 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 1,
-                                max: 15.0
+                                max: 15
                             }
                         }
                     ],
@@ -370,11 +370,16 @@ export const AncientCityTemplate = createBPLootTable({
                             function: "set_count",
                             count: {
                                 min: 6,
-                                max: 15.0
+                                max: 15
                             }
                         }
                     ],
                     name: "minecraft:coal"
+                },
+                {
+                    type: "item",
+                    name: "minecraft:chiseled_soulshale",
+                    weight: 3
                 }
             ]
         },

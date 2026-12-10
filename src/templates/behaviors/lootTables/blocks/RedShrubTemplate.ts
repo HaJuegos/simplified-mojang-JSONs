@@ -4,7 +4,7 @@ import { createBPLootTable } from "../../../../builders/behaviors/lootTables/Loo
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const RedShrubTemplate = createBPLootTable({
     pools: [
@@ -14,6 +14,11 @@ export const RedShrubTemplate = createBPLootTable({
                 {
                     type: "item",
                     name: "minecraft:red_shrub",
+                    functions: [
+                        {
+                            function: "explosion_decay"
+                        }
+                    ],
                     weight: 1
                 }
             ]

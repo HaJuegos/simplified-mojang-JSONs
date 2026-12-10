@@ -37,11 +37,7 @@ export const ArmadilloTemplate = createBPEntity({
             new BPEntityComponents.SetScale({ value: 0.6 }),
             new BPEntityComponents.SetAgeable({
                 duration: 1200,
-                interactFilters: {
-                    test: "enum_property",
-                    domain: "minecraft:armadillo_state",
-                    value: "unrolled"
-                },
+                interactFilters: EntityFilters.enumProperty('minecraft:armadillo_state', 'unrolled'),
                 feedItemsToGrow: "spider_eye",
                 pauseGrowItems: ["golden_dandelion"],
                 resetGlowItems: ["golden_dandelion"],
@@ -66,11 +62,7 @@ export const ArmadilloTemplate = createBPEntity({
                 }
             }),
             new BPEntityComponents.SetBreedable({
-                loveFilters: {
-                    test: "enum_property",
-                    domain: "minecraft:armadillo_state",
-                    value: "unrolled"
-                },
+                loveFilters: EntityFilters.enumProperty('minecraft:armadillo_state', 'unrolled'),
                 requireTame: false,
                 breedsWith: {
                     "minecraft:armadillo": {}

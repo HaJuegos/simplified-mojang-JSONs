@@ -156,12 +156,7 @@ export const HoglinTemplate = createBPEntity({
             new BPEntityComponents.SetBehaviorBreed({ priority: 3, speedMultiplier: 0.6 }),
             new BPEntityComponents.SetBreedable({
                 requireTame: false,
-                loveFilters: {
-                    test: "has_component",
-                    subject: "self",
-                    operator: "not",
-                    value: "minecraft:attack_cooldown"
-                },
+                loveFilters: EntityFilters.hasComponent('minecraft:attack_cooldown', 'self', 'not'),
                 breedsWith: {
                     "minecraft:hoglin": {}
                 },

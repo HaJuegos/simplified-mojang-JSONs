@@ -31,11 +31,7 @@ export const WanderingTraderTemplate = createBPEntity({
                 broadcastAnger: true,
                 broadcastRange: 10,
                 calmEvent: { event: "minecraft:become_calm", target: "self" },
-                broadcastFilters: {
-                    subject: "other",
-                    test: "is_leashed_to",
-                    value: true
-                },
+                broadcastFilters: EntityFilters.isLeashedTo(true, 'other'),
                 broadcastTargets: ["llama", "trader_llama"],
                 duration: 5
             })

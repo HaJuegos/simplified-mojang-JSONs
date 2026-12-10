@@ -39,6 +39,8 @@ export { EvocationIllagerTemplate } from "./EvocationIllagerTemplate";
 export { FishTemplate } from "./FishTemplate";
 export { FoxEquipmentTemplate } from "./FoxEquipmentTemplate";
 export { FrogTemplate } from "./FrogTemplate";
+export { FrostbiteRangedEquipmentTemplate } from "./FrostbiteRangedEquipmentTemplate";
+export { FrostbiteTemplate } from "./FrostbiteTemplate";
 export { GhastTemplate } from "./GhastTemplate";
 export { GiantTemplate } from "./GiantTemplate";
 export { GlowSquidTemplate } from "./GlowSquidTemplate";

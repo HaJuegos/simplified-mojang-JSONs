@@ -4,7 +4,7 @@ import { createBPLootTable } from "../../../../../builders/behaviors/lootTables/
 /**
  * Plantilla vanilla del LootTable para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalEntityBuilderTemplate}
- * @author HaJuegos - 12-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const IntersectionTemplate = createBPLootTable({
     pools: [
@@ -21,7 +21,7 @@ export const IntersectionTemplate = createBPLootTable({
                     functions: [
                         {
                             function: "set_count",
-                            count: 1.0
+                            count: 1
                         }
                     ]
                 },
@@ -46,7 +46,7 @@ export const IntersectionTemplate = createBPLootTable({
                     functions: [
                         {
                             function: "set_count",
-                            count: 1.0
+                            count: 1
                         },
                         {
                             function: "set_damage",
@@ -64,7 +64,7 @@ export const IntersectionTemplate = createBPLootTable({
                     functions: [
                         {
                             function: "set_count",
-                            count: 1.0
+                            count: 1
                         },
                         {
                             function: "set_damage",

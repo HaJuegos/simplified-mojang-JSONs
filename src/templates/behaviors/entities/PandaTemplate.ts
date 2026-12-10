@@ -204,11 +204,7 @@ export const PandaTemplate = createBPEntity({
                 duration: 500,
                 broadcastAnger: true,
                 broadcastRange: 41,
-                broadcastFilters: {
-                    test: "is_family",
-                    operator: "==",
-                    value: "panda_aggressive"
-                },
+                broadcastFilters: EntityFilters.isFamily('panda_aggressive', 'other'),
                 calmEvent: { event: "minecraft:on_calm", target: "self" }
             }),
             new BPEntityComponents.SetOnTargetAcquired()
@@ -218,11 +214,7 @@ export const PandaTemplate = createBPEntity({
                 duration: 1,
                 broadcastAnger: true,
                 broadcastRange: 41,
-                broadcastFilters: {
-                    test: "is_family",
-                    operator: "==",
-                    value: "panda_aggressive"
-                },
+                broadcastFilters: EntityFilters.isFamily('panda_aggressive', 'other'),
                 calmEvent: { event: "minecraft:baby_on_calm", target: "self" }
             })
         ]
