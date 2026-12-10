@@ -41,7 +41,7 @@
         "generatepaths": "tsx scripts/autoIndexes.ts",
 
         "exportjson:test": "tsx src/bin/export-json.ts --input test --output export",
-        "exportjson:all": "tsx src/bin/export-json.ts --input src/templates/behaviors/entities --output export/allEntitiesTest"
+        "exportjson:all": "tsx src/bin/export-json.ts --input src/templates/resources/entity --output export/allEntitiesTest"
     },
     "author": "HaJuegos",
     "license": "MIT",

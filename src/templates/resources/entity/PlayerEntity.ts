@@ -4,7 +4,7 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del client entity para la sobreescritura del mismo. Sus datos base ya están definidos.
- * @author HaJuegos - 30-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const PlayerEntity = createRPEntityClient({
     formatVersion: FormatVersionListEntities.MostRecent,
@@ -50,6 +50,9 @@ export const PlayerEntity = createRPEntityClient({
                 `${MoLang.variable("tcos0")} = ${MoLang.cos(`${MoLang.modifiedDistanceMoved()} * 38.17`)} * ${MoLang.modifiedMoveSpeed()} / ${MoLang.variable("gliding_speed_value")} * 57.3;`,
                 `${MoLang.variable("first_person_item_rotation_factor")} = ${MoLang.sin(`(1 - ${MoLang.variable("attack_time")}) * 180.0`)};`,
                 `${MoLang.variable("hand_bob")} = ${MoLang.lifeTime()} < 0.01 ? 0.0 : ${MoLang.variable("hand_bob")} + ((${MoLang.isOnGround()} && ${MoLang.isAlive()} ? ${MoLang.max(0.0, MoLang.min(MoLang.sqrt(`${MoLang.pow(MoLang.positionDelta(0), 2.0)} + ${MoLang.pow(MoLang.positionDelta(2), 2.0)}`), 0.1))} : 0.0) - ${MoLang.variable("hand_bob")}) * 0.02;`,
+                `${MoLang.variable("mainhand_map_or_photo")} = ${MoLang.getEquippedItemName("main_hand")} == 'filled_map' || ${MoLang.getEquippedItemName("main_hand")} == 'photo_item';`,
+                `${MoLang.variable("offhand_map_or_photo")} = ${MoLang.getEquippedItemName("off_hand")} == 'filled_map' || ${MoLang.getEquippedItemName("off_hand")} == 'photo_item';`,
+                `${MoLang.variable("two_handed_map")} = ${MoLang.variable("mainhand_map_or_photo")} && ${MoLang.getEquippedItemName("off_hand")} == '';`,
                 `${MoLang.variable("map_angle")} = ${MoLang.max(0.0, MoLang.min(`1 - ${MoLang.variable("player_x_rotation")} / 45.1`, 1.0))};`,
                 `${MoLang.variable("item_use_duration")} = ${MoLang.mainHandItemUseDuration()} > 0.0 ? (${MoLang.mainHandItemMaxDuration()} - (${MoLang.mainHandItemUseDuration()} - ${MoLang.frameAlpha()} + 1.0)) : 0.0;`,
                 `${MoLang.variable("item_use_normalized")} = ${MoLang.mainHandItemUseDuration()} / ${MoLang.mainHandItemMaxDuration()};`,
@@ -155,6 +158,7 @@ export const PlayerEntity = createRPEntityClient({
             first_person_shield_block: "animation.player.first_person.shield_block",
             first_person_attack_controller: "controller.animation.player.first_person_attack",
             first_person_attack_rotation: "animation.player.first_person.attack_rotation",
+            first_person_attack_rotation_item: "animation.player.first_person.attack_rotation_item",
             first_person_vr_attack_rotation: "animation.player.first_person.vr_attack_rotation",
             first_person_walk: "animation.player.first_person.walk",
             first_person_map_controller: "controller.animation.player.first_person_map",

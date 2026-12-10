@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - The README has been updated to reflect the new implementation of the final JSON export.
 - The vanilla types in the template files have been changed.
 - The vanilla files have been updated to Minecraft version 26.70.
+- Bug fixes related to the versioning of RenderControllers in an RP.
+- Bug fixes related to variables in an RP entity.
 
 ## [0.0.26] - 2026-11-29
 

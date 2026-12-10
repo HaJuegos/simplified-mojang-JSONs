@@ -86,7 +86,15 @@ export class ResourceEntityBuilder {
 
         const mapScripts = (obj: object) => {
             return Object.fromEntries(
-                Object.entries(obj).map(([k, v]) => [scriptKeyOver[k] ?? SnakeCase.toSnakeCase(k), v])
+                Object.entries(obj).map(([k, v]) => [
+                    scriptKeyOver[k] ?? SnakeCase.toSnakeCase(k),
+                    k === "variables" && v != null && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(
+                        Object.entries(v).map(([variableName, visibility]) => [
+                            SnakeCase.toSnakeCase(variableName),
+                            visibility
+                        ])
+                    ) : v
+                ])
             );
         };
 

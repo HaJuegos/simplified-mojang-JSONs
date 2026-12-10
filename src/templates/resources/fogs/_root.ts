@@ -33,6 +33,7 @@ export { FrozenOceanFogSetting } from "./FrozenOceanFogSetting";
 export { FrozenRiverFogSetting } from "./FrozenRiverFogSetting";
 export { HellFogSetting } from "./HellFogSetting";
 export { HumidFogSetting } from "./HumidFogSetting";
+export { IceCavesFogSetting } from "./IceCavesFogSetting";
 export { IceMountainsFogSetting } from "./IceMountainsFogSetting";
 export { IcePlainsFogSetting } from "./IcePlainsFogSetting";
 export { IcePlainsSpikesFogSetting } from "./IcePlainsSpikesFogSetting";

@@ -3,7 +3,7 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del render controller para la sobreescritura del mismo. Sus datos base ya están definidos.
- * @author HaJuegos - 31-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const LingeringPotion = createRPRenderController({
     renderControllers: [
@@ -42,6 +42,7 @@ export const LingeringPotion = createRPRenderController({
                         "Texture.weaving",
                         "Texture.oozing",
                         "Texture.infested",
+                        "Texture.freezing",
                         "Texture.default"
                     ]
                 }

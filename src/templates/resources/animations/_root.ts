@@ -70,6 +70,7 @@ export { EvokerAnimation } from "./EvokerAnimation";
 export { FireworksRocketAnimation } from "./FireworksRocketAnimation";
 export { FoxAnimation } from "./FoxAnimation";
 export { FrogAnimation } from "./FrogAnimation";
+export { FrostbiteAnimation } from "./FrostbiteAnimation";
 export { GhastAnimation } from "./GhastAnimation";
 export { GoatAnimation } from "./GoatAnimation";
 export { GuardianAnimation } from "./GuardianAnimation";

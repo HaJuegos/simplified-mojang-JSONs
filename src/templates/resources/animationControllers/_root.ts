@@ -22,6 +22,7 @@ export { EvokerAnimationControllers } from "./EvokerAnimationControllers";
 export { FishAnimationControllers } from "./FishAnimationControllers";
 export { FoxAnimationControllers } from "./FoxAnimationControllers";
 export { FrogAnimationControllers } from "./FrogAnimationControllers";
+export { FrostbiteAnimationControllers } from "./FrostbiteAnimationControllers";
 export { GhastAnimationControllers } from "./GhastAnimationControllers";
 export { GoatAnimationControllers } from "./GoatAnimationControllers";
 export { HappyGhastAnimationControllers } from "./HappyGhastAnimationControllers";

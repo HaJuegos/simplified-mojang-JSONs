@@ -1,10 +1,9 @@
 import { createRPAnimController } from "../../../builders/resources/animControllers/AnimControllerTemplateBuilder";
-import { FormatVersionAnimControllerList } from "../../../types/behaviors/animContollers/AnimControllerTemplate";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla de controladores de animación para la sobreescritura de los mismos. Sus datos base ya están definidos.
- * @author HaJuegos - 29-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const PlayerAnimationControllers = createRPAnimController({
     animControllers: [
@@ -87,39 +86,14 @@ export const PlayerAnimationControllers = createRPAnimController({
             initialState: "default",
             states: {
                 default: {
-                    transitions: [
-                        {
-                            one_hand: `${MoLang.getEquippedItemName("off_hand")} == 'filled_map' || ${MoLang.getEquippedItemName("off_hand")} == 'shield'`
-                        },
-                        {
-                            two_hand: `${MoLang.getEquippedItemName("off_hand")} != 'filled_map' && ${MoLang.getEquippedItemName("off_hand")} != 'shield'`
-                        }
-                    ]
-                },
-                one_hand: {
                     animations: [
-                        { first_person_map_hold_main_hand: `${MoLang.getEquippedItemName(0, 1)} == 'filled_map'` },
+                        { first_person_map_hold: MoLang.variable("two_handed_map") },
+                        { first_person_map_hold_attack: MoLang.variable("two_handed_map") },
                         {
-                            first_person_map_hold_off_hand: `${MoLang.getEquippedItemName("off_hand")} == 'filled_map' && (${MoLang.getEquippedItemName()} == 'bow' ? !(${MoLang.variable("item_use_normalized")} > 0 && ${MoLang.variable("item_use_normalized")} < 1.0) : 1.0)`
-                        }
-                    ],
-                    transitions: [
-                        {
-                            default: `${MoLang.getEquippedItemName(0, 1)} != 'filled_map' && ${MoLang.getEquippedItemName("off_hand")} != 'filled_map'`
+                            first_person_map_hold_main_hand: `${MoLang.variable("mainhand_map_or_photo")} && !${MoLang.variable("two_handed_map")}`
                         },
                         {
-                            two_hand: `${MoLang.getEquippedItemName("off_hand")} != 'filled_map' && ${MoLang.getEquippedItemName("off_hand")} != 'shield'`
-                        }
-                    ]
-                },
-                two_hand: {
-                    animations: ["first_person_map_hold", "first_person_map_hold_attack"],
-                    transitions: [
-                        {
-                            default: `${MoLang.getEquippedItemName(0, 1)} != 'filled_map' && ${MoLang.getEquippedItemName("off_hand")} != 'filled_map'`
-                        },
-                        {
-                            one_hand: `${MoLang.getEquippedItemName("off_hand")} == 'filled_map' || ${MoLang.getEquippedItemName("off_hand")} == 'shield'`
+                            first_person_map_hold_off_hand: `${MoLang.variable("offhand_map_or_photo")} && (${MoLang.getEquippedItemName()} != 'bow' || !(${MoLang.variable("item_use_normalized")} > 0 && ${MoLang.variable("item_use_normalized")} < 1.0))`
                         }
                     ]
                 }
@@ -164,13 +138,11 @@ export const PlayerAnimationControllers = createRPAnimController({
                         { first_person_swap_item: `!${MoLang.blocking()}` },
                         { first_person_shield_block: MoLang.blocking() },
                         {
-                            first_person_attack_controller: `${MoLang.variable("attack_time")} > 0.0 && ${MoLang.getEquippedItemName()} != 'filled_map' && !${MoLang.variable("melee_spear_equipped")}`
+                            first_person_attack_controller: `${MoLang.variable("attack_time")} > 0.0 && !${MoLang.variable("mainhand_map_or_photo")} && !${MoLang.variable("melee_spear_equipped")}`
                         },
-                        { first_person_empty_hand: `${MoLang.getEquippedItemName(0, 1)} != 'filled_map'` },
+                        { first_person_empty_hand: `!${MoLang.variable("mainhand_map_or_photo")}` },
                         { first_person_walk: MoLang.variable("bob_animation") },
-                        {
-                            first_person_map_controller: `${MoLang.getEquippedItemName(0, 1)} == 'filled_map' || ${MoLang.getEquippedItemName("off_hand")} == 'filled_map'`
-                        },
+                        "first_person_map_controller",
                         {
                             first_person_crossbow_equipped: `${MoLang.getEquippedItemName()} == 'crossbow' && ${MoLang.variable("item_use_normalized")} > 0.0 && ${MoLang.variable("item_use_normalized")} < 1.0`
                         },

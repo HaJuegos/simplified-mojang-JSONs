@@ -2,7 +2,7 @@ import { createRPEntityClient } from "../../../builders/resources/entities/Entit
 
 /**
  * Plantilla vanilla del client entity para la sobreescritura del mismo. Sus datos base ya están definidos.
- * @author HaJuegos - 30-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const LingeringPotionEntity = createRPEntityClient({
     idEntity: "minecraft:lingering_potion",
@@ -40,7 +40,8 @@ export const LingeringPotionEntity = createRPEntityClient({
             windCharged: "textures/items/potion_bottle_lingering_windCharged",
             weaving: "textures/items/potion_bottle_lingering_weaving",
             oozing: "textures/items/potion_bottle_lingering_oozing",
-            infested: "textures/items/potion_bottle_lingering_infested"
+            infested: "textures/items/potion_bottle_lingering_infested",
+            freezing: "textures/items/potion_bottle_lingering_freezing"
         },
         geometry: { default: "geometry.item_sprite" },
         renderControllers: ["controller.render.lingering_potion"],

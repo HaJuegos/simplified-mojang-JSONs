@@ -67,6 +67,7 @@ export { FishingHook } from "./FishingHook";
 export { Fox } from "./Fox";
 export { FoxV2 } from "./FoxV2";
 export { Frog } from "./Frog";
+export { Frostbite } from "./Frostbite";
 export { Ghast } from "./Ghast";
 export { GlowSquid } from "./GlowSquid";
 export { GlowSquidV2 } from "./GlowSquidV2";

@@ -20,6 +20,10 @@ export class FinalRPRenderControllerTemplateBuilder extends ResourceRenderContro
     public constructor (def: RPRenderControllerDefinition, over: RPRenderControllerOverride) {
         super();
 
+        if (def.formatVersion) {
+            this.setVersionRender(def.formatVersion);
+        }
+
         let finalRenders: RenderControllerBaseParams[] = structuredClone(def.renderControllers);
 
         if (over.clearAllData) {

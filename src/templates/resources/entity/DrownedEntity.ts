@@ -4,7 +4,7 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del client entity para la sobreescritura del mismo. Sus datos base ya están definidos.
- * @author HaJuegos - 30-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const DrownedEntity = createRPEntityClient({
     idEntity: "minecraft:drowned",
@@ -48,7 +48,10 @@ export const DrownedEntity = createRPEntityClient({
             ],
             shouldUpdateEffectsOffscreen: "1.0",
             scale: `${MoLang.isBaby()} ? 2.0 : 1.0`,
-            variables: { "variable.useDedicatedBabyArmor": "public" }
+            variables: {
+                "variable.useDedicatedBabyArmor": "public",
+                "variable.isBrandishingSpear": "public"
+            }
         },
         animations: {
             humanoid_big_head: "animation.humanoid.big_head",

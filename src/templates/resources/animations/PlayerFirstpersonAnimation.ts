@@ -4,7 +4,7 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla de animaciones para la sobreescritura de las mismas. Sus datos base ya están definidos.
- * @author HaJuegos - 29-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const PlayerFirstpersonAnimation = createRPAnimation({
     formatVersion: FormatVersionListAnims.v1_8_0,
@@ -55,6 +55,13 @@ export const PlayerFirstpersonAnimation = createRPAnimation({
                 },
                 head: {
                     rotation: [MoLang.targetXRotation(), `${MoLang.targetYRotation()} + 180`, 0.0]
+                },
+                leftitem: {
+                    position: [
+                        0.0,
+                        `${MoLang.getDefaultBonePivot("leftarm", 1)} - ${MoLang.getDefaultBonePivot("leftitem", 1)} - 7.0`,
+                        `-${MoLang.getDefaultBonePivot("leftitem", 2)}`
+                    ]
                 }
             }
         },
@@ -164,13 +171,6 @@ export const PlayerFirstpersonAnimation = createRPAnimation({
                         0.0,
                         `${MoLang.getDefaultBonePivot("rightarm", 1)} - ${MoLang.getDefaultBonePivot("rightitem", 1)} - 7.0`,
                         `-${MoLang.getDefaultBonePivot("rightitem", 2)}`
-                    ]
-                },
-                leftitem: {
-                    position: [
-                        0.0,
-                        `${MoLang.getDefaultBonePivot("leftarm", 1)} - ${MoLang.getDefaultBonePivot("leftitem", 1)} - 7.0`,
-                        `-${MoLang.getDefaultBonePivot("leftitem", 2)}`
                     ]
                 }
             }
