@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BlackCarpetFromWhiteTemplate = createBPRecipe({
     idRecipe: "minecraft:black_carpet_from_white",
@@ -14,7 +14,6 @@ export const BlackCarpetFromWhiteTemplate = createBPRecipe({
             "crafting_table"
         ],
         group: "carpet",
-        priority: 1,
         pattern: [
             "###",
             "#X#",
@@ -39,6 +38,7 @@ export const BlackCarpetFromWhiteTemplate = createBPRecipe({
         result: {
             item: "minecraft:black_carpet",
             count: 8
-        }
+        },
+        priority: 1
     }
 });

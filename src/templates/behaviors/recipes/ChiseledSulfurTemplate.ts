@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ChiseledSulfurTemplate = createBPRecipe({
     idRecipe: "minecraft:chiseled_sulfur",
@@ -27,9 +27,9 @@ export const ChiseledSulfurTemplate = createBPRecipe({
                 item: "minecraft:sulfur_slab"
             }
         ],
-        priority: 1,
         result: {
             item: "minecraft:chiseled_sulfur"
-        }
+        },
+        priority: 1
     }
 });

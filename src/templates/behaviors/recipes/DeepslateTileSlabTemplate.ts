@@ -4,32 +4,32 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DeepslateTileSlabTemplate = createBPRecipe({
     idRecipe: "minecraft:deepslate_tile_slab",
     typeRecipe: TypeRecipesVanillaEnums.RecipeShaped,
     shaped: {
+        tags: [
+            "crafting_table"
+        ],
+        pattern: [
+            "###"
+        ],
         key: {
             "#": {
                 item: "minecraft:deepslate_tiles"
             }
-        },
-        pattern: [
-            "###"
-        ],
-        priority: 1,
-        result: {
-            count: 6,
-            item: "minecraft:deepslate_tile_slab"
         },
         unlock: [
             {
                 item: "minecraft:deepslate_tiles"
             }
         ],
-        tags: [
-            "crafting_table"
-        ]
+        result: {
+            count: 6,
+            item: "minecraft:deepslate_tile_slab"
+        },
+        priority: 1
     }
 });

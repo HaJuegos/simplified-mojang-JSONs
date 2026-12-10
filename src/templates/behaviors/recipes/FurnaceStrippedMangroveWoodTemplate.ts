@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceStrippedMangroveWoodTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_stripped_mangrove_wood",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:stripped_mangrove_wood",
+        output: "minecraft:coal:1",
         unlock: [
             {
                 item: "minecraft:stripped_mangrove_wood"
@@ -18,8 +20,6 @@ export const FurnaceStrippedMangroveWoodTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:stripped_mangrove_wood",
-        output: "minecraft:coal:1",
         priority: 90
     }
 });

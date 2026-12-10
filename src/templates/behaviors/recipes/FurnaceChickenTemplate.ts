@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceChickenTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_chicken",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:chicken",
+        output: "minecraft:cooked_chicken",
         unlock: [
             {
                 item: "minecraft:chicken"
@@ -21,8 +23,6 @@ export const FurnaceChickenTemplate = createBPRecipe({
             "campfire",
             "soul_campfire"
         ],
-        input: "minecraft:chicken",
-        output: "minecraft:cooked_chicken",
         priority: 50
     }
 });

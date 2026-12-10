@@ -4,7 +4,7 @@ import { EntityFilters } from "../../../../utils/EntityFilters";
 /**
  * Plantilla vanilla del trading para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {BPTradingOverInstance}
- * @author HaJuegos - 20-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CartographerTradesTemplate = createBPTrading({
     tiers: [
@@ -103,11 +103,11 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
-                                                EntityFilters.inOverworld(),
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(0),
-                                                    EntityFilters.isMarkVariant(4),
-                                                    EntityFilters.isMarkVariant(5)
+                                                    EntityFilters.isMarkVariant(0, "self", "=="),
+                                                    EntityFilters.isMarkVariant(4, "self", "=="),
+                                                    EntityFilters.isMarkVariant(5, "self", "==")
                                                 )
                                             )
                                         }
@@ -143,11 +143,11 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
-                                                EntityFilters.inOverworld(),
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(2),
-                                                    EntityFilters.isMarkVariant(4),
-                                                    EntityFilters.isMarkVariant(6)
+                                                    EntityFilters.isMarkVariant(2, "self", "=="),
+                                                    EntityFilters.isMarkVariant(4, "self", "=="),
+                                                    EntityFilters.isMarkVariant(6, "self", "==")
                                                 )
                                             )
                                         }
@@ -183,11 +183,11 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
-                                                EntityFilters.inOverworld(),
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(5),
-                                                    EntityFilters.isMarkVariant(6)
-                                                ),
+                                                    EntityFilters.isMarkVariant(5, "self", "=="),
+                                                    EntityFilters.isMarkVariant(6, "self", "==")
+                                                )
                                             )
                                         }
                                     ]
@@ -222,12 +222,12 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
-                                                EntityFilters.inOverworld(),
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(0),
-                                                    EntityFilters.isMarkVariant(1),
-                                                    EntityFilters.isMarkVariant(2)
-                                                ),
+                                                    EntityFilters.isMarkVariant(0, "self", "=="),
+                                                    EntityFilters.isMarkVariant(1, "self", "=="),
+                                                    EntityFilters.isMarkVariant(2, "self", "==")
+                                                )
                                             )
                                         }
                                     ]
@@ -262,12 +262,12 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
-                                                EntityFilters.inOverworld(),
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(1),
-                                                    EntityFilters.isMarkVariant(3),
-                                                    EntityFilters.isMarkVariant(4),
-                                                    EntityFilters.isMarkVariant(6)
+                                                    EntityFilters.isMarkVariant(1, "self", "=="),
+                                                    EntityFilters.isMarkVariant(3, "self", "=="),
+                                                    EntityFilters.isMarkVariant(4, "self", "=="),
+                                                    EntityFilters.isMarkVariant(6, "self", "==")
                                                 )
                                             )
                                         }
@@ -303,11 +303,11 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
-                                                EntityFilters.inOverworld(),
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(1),
-                                                    EntityFilters.isMarkVariant(3),
-                                                    EntityFilters.isMarkVariant(5)
+                                                    EntityFilters.isMarkVariant(1, "self", "=="),
+                                                    EntityFilters.isMarkVariant(3, "self", "=="),
+                                                    EntityFilters.isMarkVariant(5, "self", "==")
                                                 )
                                             )
                                         }
@@ -343,9 +343,10 @@ export const CartographerTradesTemplate = createBPTrading({
                                                 }
                                             ],
                                             filters: EntityFilters.allOf(
+                                                EntityFilters.inOverworld(true, "self", "=="),
                                                 EntityFilters.anyOf(
-                                                    EntityFilters.isMarkVariant(2),
-                                                    EntityFilters.isMarkVariant(3)
+                                                    EntityFilters.isMarkVariant(2, "self", "=="),
+                                                    EntityFilters.isMarkVariant(3, "self", "==")
                                                 )
                                             )
                                         }
@@ -406,7 +407,7 @@ export const CartographerTradesTemplate = createBPTrading({
                                             destination: "monument"
                                         }
                                     ],
-                                    filters: EntityFilters.inOverworld()
+                                    filters: EntityFilters.inOverworld(true, "self", "==")
                                 }
                             ],
                             traderExp: 10,
@@ -435,7 +436,7 @@ export const CartographerTradesTemplate = createBPTrading({
                                             destination: "trial_chambers"
                                         }
                                     ],
-                                    filters: EntityFilters.inOverworld()
+                                    filters: EntityFilters.inOverworld(true, "self", "==")
                                 }
                             ],
                             traderExp: 10,
@@ -485,8 +486,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:4",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(4),
-                                                EntityFilters.isMarkVariant(6)
+                                                EntityFilters.isMarkVariant(4, "self", "=="),
+                                                EntityFilters.isMarkVariant(6, "self", "==")
                                             )
                                         }
                                     ]
@@ -511,8 +512,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:15",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(0),
-                                                EntityFilters.isMarkVariant(4)
+                                                EntityFilters.isMarkVariant(0, "self", "=="),
+                                                EntityFilters.isMarkVariant(4, "self", "==")
                                             )
                                         }
                                     ]
@@ -537,8 +538,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:1",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(3),
-                                                EntityFilters.isMarkVariant(4),
+                                                EntityFilters.isMarkVariant(3, "self", "=="),
+                                                EntityFilters.isMarkVariant(4, "self", "==")
                                             )
                                         }
                                     ]
@@ -563,9 +564,9 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:2",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(1),
-                                                EntityFilters.isMarkVariant(2),
-                                                EntityFilters.isMarkVariant(3),
+                                                EntityFilters.isMarkVariant(1, "self", "=="),
+                                                EntityFilters.isMarkVariant(2, "self", "=="),
+                                                EntityFilters.isMarkVariant(3, "self", "==")
                                             )
                                         }
                                     ]
@@ -590,8 +591,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:10",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(1),
-                                                EntityFilters.isMarkVariant(6),
+                                                EntityFilters.isMarkVariant(1, "self", "=="),
+                                                EntityFilters.isMarkVariant(6, "self", "==")
                                             )
                                         }
                                     ]
@@ -616,8 +617,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:5",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(5),
-                                                EntityFilters.isMarkVariant(6),
+                                                EntityFilters.isMarkVariant(5, "self", "=="),
+                                                EntityFilters.isMarkVariant(6, "self", "==")
                                             )
                                         }
                                     ]
@@ -642,8 +643,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:6",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(1),
-                                                EntityFilters.isMarkVariant(4),
+                                                EntityFilters.isMarkVariant(1, "self", "=="),
+                                                EntityFilters.isMarkVariant(4, "self", "==")
                                             )
                                         }
                                     ]
@@ -668,8 +669,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:11",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(0),
-                                                EntityFilters.isMarkVariant(2),
+                                                EntityFilters.isMarkVariant(0, "self", "=="),
+                                                EntityFilters.isMarkVariant(2, "self", "==")
                                             )
                                         }
                                     ]
@@ -694,8 +695,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:14",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(1),
-                                                EntityFilters.isMarkVariant(3),
+                                                EntityFilters.isMarkVariant(1, "self", "=="),
+                                                EntityFilters.isMarkVariant(3, "self", "==")
                                             )
                                         }
                                     ]
@@ -720,8 +721,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:3",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(0),
-                                                EntityFilters.isMarkVariant(2),
+                                                EntityFilters.isMarkVariant(0, "self", "=="),
+                                                EntityFilters.isMarkVariant(2, "self", "==")
                                             )
                                         }
                                     ]
@@ -745,7 +746,7 @@ export const CartographerTradesTemplate = createBPTrading({
                                         {
                                             item: "minecraft:banner:13",
                                             quantity: 1,
-                                            filters: EntityFilters.isMarkVariant(3)
+                                            filters: EntityFilters.isMarkVariant(3, "self", "==")
                                         }
                                     ]
                                 }
@@ -769,8 +770,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:12",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(4),
-                                                EntityFilters.isMarkVariant(5)
+                                                EntityFilters.isMarkVariant(4, "self", "=="),
+                                                EntityFilters.isMarkVariant(5, "self", "==")
                                             )
                                         }
                                     ]
@@ -795,8 +796,8 @@ export const CartographerTradesTemplate = createBPTrading({
                                             item: "minecraft:banner:9",
                                             quantity: 1,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(0),
-                                                EntityFilters.isMarkVariant(6),
+                                                EntityFilters.isMarkVariant(0, "self", "=="),
+                                                EntityFilters.isMarkVariant(6, "self", "==")
                                             )
                                         }
                                     ]
@@ -820,7 +821,7 @@ export const CartographerTradesTemplate = createBPTrading({
                                         {
                                             item: "minecraft:banner:8",
                                             quantity: 1,
-                                            filters: EntityFilters.isMarkVariant(1)
+                                            filters: EntityFilters.isMarkVariant(1, "self", "==")
                                         }
                                     ]
                                 }
@@ -843,7 +844,7 @@ export const CartographerTradesTemplate = createBPTrading({
                                         {
                                             item: "minecraft:banner",
                                             quantity: 1,
-                                            filters: EntityFilters.isMarkVariant(5)
+                                            filters: EntityFilters.isMarkVariant(5, "self", "==")
                                         }
                                     ]
                                 }
@@ -902,7 +903,7 @@ export const CartographerTradesTemplate = createBPTrading({
                                             destination: "mansion"
                                         }
                                     ],
-                                    filters: EntityFilters.inOverworld()
+                                    filters: EntityFilters.inOverworld(true, "self", "==")
                                 }
                             ],
                             traderExp: 30,

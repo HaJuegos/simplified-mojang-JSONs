@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceRedstoneOreTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_redstone_ore",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:redstone_ore",
+        output: "minecraft:redstone",
         unlock: [
             {
                 item: "minecraft:redstone_ore"
@@ -19,8 +21,6 @@ export const FurnaceRedstoneOreTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:redstone_ore",
-        output: "minecraft:redstone",
         priority: 290
     }
 });

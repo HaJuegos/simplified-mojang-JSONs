@@ -4,16 +4,16 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceLogOakTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_log_oak",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:log:0",
+        output: "minecraft:coal:1",
         targetBlocks: [
             "deprecated"
-        ],
-        input: "minecraft:log:0",
-        output: "minecraft:coal:1"
+        ]
     }
 });

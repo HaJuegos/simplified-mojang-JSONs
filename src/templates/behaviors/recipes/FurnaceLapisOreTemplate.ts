@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceLapisOreTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_lapis_ore",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:lapis_ore",
+        output: "minecraft:dye:4",
         unlock: [
             {
                 item: "minecraft:lapis_ore"
@@ -19,8 +21,6 @@ export const FurnaceLapisOreTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:lapis_ore",
-        output: "minecraft:dye:4",
         priority: 280
     }
 });

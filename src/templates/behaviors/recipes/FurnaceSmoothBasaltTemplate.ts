@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceSmoothBasaltTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_smooth_basalt",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:basalt",
+        output: "minecraft:smooth_basalt",
         unlock: [
             {
                 item: "minecraft:basalt"
@@ -18,8 +20,6 @@ export const FurnaceSmoothBasaltTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:basalt",
-        output: "minecraft:smooth_basalt",
         priority: 380
     }
 });

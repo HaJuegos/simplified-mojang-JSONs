@@ -3,8 +3,7 @@ import { createBPTrading } from "../../../builders/behaviors/trading/TradingTemp
 /**
  * Plantilla vanilla del trading para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {BPTradingOverInstance}
- * @deprecated - Estos archivos son viejos y no son compatibles con las versiones recientes de los aldeanos. Usa los de {@link .EconomyTrades} que es una buena alternativa.
- * @author HaJuegos - 20-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FishermanTradesTemplate = createBPTrading({
     tiers: [

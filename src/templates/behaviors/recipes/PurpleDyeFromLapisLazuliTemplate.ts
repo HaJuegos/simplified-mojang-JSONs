@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PurpleDyeFromLapisLazuliTemplate = createBPRecipe({
     idRecipe: "minecraft:purple_dye_from_lapis_lazuli",
@@ -13,7 +13,6 @@ export const PurpleDyeFromLapisLazuliTemplate = createBPRecipe({
         tags: [
             "crafting_table"
         ],
-        priority: 1,
         ingredients: [
             {
                 item: "minecraft:dye",
@@ -38,6 +37,7 @@ export const PurpleDyeFromLapisLazuliTemplate = createBPRecipe({
             item: "minecraft:dye",
             data: 5,
             count: 2
-        }
+        },
+        priority: 1
     }
 });

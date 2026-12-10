@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceRabbitTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_rabbit",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:rabbit",
+        output: "minecraft:cooked_rabbit",
         unlock: [
             {
                 item: "minecraft:rabbit"
@@ -21,8 +23,6 @@ export const FurnaceRabbitTemplate = createBPRecipe({
             "campfire",
             "soul_campfire"
         ],
-        input: "minecraft:rabbit",
-        output: "minecraft:cooked_rabbit",
         priority: 70
     }
 });

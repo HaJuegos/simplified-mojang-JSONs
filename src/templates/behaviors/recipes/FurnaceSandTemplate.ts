@@ -4,12 +4,17 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceSandTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_sand",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: {
+            item: "minecraft:sand",
+            data: 0
+        },
+        output: "minecraft:glass",
         unlock: [
             {
                 item: "minecraft:sand",
@@ -19,11 +24,6 @@ export const FurnaceSandTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: {
-            item: "minecraft:sand",
-            data: 0
-        },
-        output: "minecraft:glass",
         priority: 300
     }
 });

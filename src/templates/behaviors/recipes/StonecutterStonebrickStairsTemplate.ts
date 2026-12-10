@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const StonecutterStonebrickStairsTemplate = createBPRecipe({
     idRecipe: "minecraft:stonecutter_stonebrick_stairs",
@@ -13,7 +13,6 @@ export const StonecutterStonebrickStairsTemplate = createBPRecipe({
         tags: [
             "stonecutter"
         ],
-        priority: 2,
         ingredients: [
             {
                 item: "minecraft:stone",
@@ -30,6 +29,7 @@ export const StonecutterStonebrickStairsTemplate = createBPRecipe({
             item: "minecraft:stone_brick_stairs",
             data: 0,
             count: 1
-        }
+        },
+        priority: 2
     }
 });

@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WhiteStainedHardenedClayFromBonemealTemplate = createBPRecipe({
     idRecipe: "minecraft:white_stained_hardened_clay_from_bonemeal",
@@ -14,7 +14,6 @@ export const WhiteStainedHardenedClayFromBonemealTemplate = createBPRecipe({
             "crafting_table"
         ],
         group: "stained_hardened_clay",
-        priority: 1,
         pattern: [
             "###",
             "#X#",
@@ -36,6 +35,7 @@ export const WhiteStainedHardenedClayFromBonemealTemplate = createBPRecipe({
         result: {
             item: "minecraft:white_terracotta",
             count: 8
-        }
+        },
+        priority: 1
     }
 });

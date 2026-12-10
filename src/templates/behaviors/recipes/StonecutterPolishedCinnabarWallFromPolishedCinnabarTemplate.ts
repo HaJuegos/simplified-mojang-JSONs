@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const StonecutterPolishedCinnabarWallFromPolishedCinnabarTemplate = createBPRecipe({
     idRecipe: "minecraft:stonecutter_polished_cinnabar_wall_from_polished_cinnabar",
@@ -13,7 +13,6 @@ export const StonecutterPolishedCinnabarWallFromPolishedCinnabarTemplate = creat
         tags: [
             "stonecutter"
         ],
-        priority: 0,
         ingredients: [
             {
                 item: "minecraft:polished_cinnabar"
@@ -27,6 +26,7 @@ export const StonecutterPolishedCinnabarWallFromPolishedCinnabarTemplate = creat
         result: {
             item: "minecraft:polished_cinnabar_wall",
             count: 1
-        }
+        },
+        priority: 0
     }
 });

@@ -5,19 +5,15 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 /**
  * Plantilla vanilla del spawn rule para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalSpawnRuleTemplateBuilder}
- * @author HaJuegos - 18-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PillagerPatrolTemplate = createBPSpawnRule({
     idSpawnRule: "minecraft:pillager_patrol",
     categoryControl: "pillager",
     conditions: [
         [
-            new BPSpawnRuleComponents.SetMobEventFilter({
-                event: "minecraft:pillager_patrols_event"
-            }),
-            new BPSpawnRuleComponents.SetWorldAgeFilter({
-                min: 6000
-            }),
+            new BPSpawnRuleComponents.SetMobEventFilter({ event: "minecraft:pillager_patrols_event" }),
+            new BPSpawnRuleComponents.SetWorldAgeFilter({ min: 6000 }),
             new BPSpawnRuleComponents.SetDelayFilter({
                 min: 600,
                 max: 660,
@@ -25,13 +21,8 @@ export const PillagerPatrolTemplate = createBPSpawnRule({
                 spawnChance: 20
             }),
             new BPSpawnRuleComponents.SetSpawnsOnSurface(),
-            new BPSpawnRuleComponents.SetDistanceFilter({
-                min: 24,
-                max: 48
-            }),
-            new BPSpawnRuleComponents.SetDifficultyFilter({
-                max: "easy"
-            }),
+            new BPSpawnRuleComponents.SetDistanceFilter({ min: 24, max: 48 }),
+            new BPSpawnRuleComponents.SetDifficultyFilter({ max: "easy" }),
             new BPSpawnRuleComponents.SetBrightnessFilter({
                 min: 0,
                 max: 7,
@@ -45,31 +36,17 @@ export const PillagerPatrolTemplate = createBPSpawnRule({
                 event: "minecraft:spawn_as_patrol_follower",
                 eventSkipCount: 1
             }),
-            new BPSpawnRuleComponents.SetPermuteType([
-                {
-                    weight: 100,
-                    entityType: "minecraft:pillager<minecraft:spawn_as_patrol_follower>"
-                }
-            ]),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.allOf(
-                    EntityFilters.hasBiomeTag("mooshroom_island", "self", "!="),
-                    EntityFilters.hasBiomeTag("nether", "self", "!="),
-                    EntityFilters.hasBiomeTag("the_end", "self", "!=")
-                )
-            ),
-            new BPSpawnRuleComponents.SetPlayerInVillageFilter({
-                distance: 48,
-                villageBorderTolerance: 32
-            })
+            // El componente "minecraft:permute_type" debe ser un objeto.
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.allOf(
+                EntityFilters.hasBiomeTag("mooshroom_island", "self", "!="),
+                EntityFilters.hasBiomeTag("nether", "self", "!="),
+                EntityFilters.hasBiomeTag("the_end", "self", "!=")
+            )),
+            new BPSpawnRuleComponents.SetPlayerInVillageFilter({ distance: 48, villageBorderTolerance: 32 })
         ],
         [
-            new BPSpawnRuleComponents.SetMobEventFilter({
-                event: "minecraft:pillager_patrols_event"
-            }),
-            new BPSpawnRuleComponents.SetWorldAgeFilter({
-                min: 6000
-            }),
+            new BPSpawnRuleComponents.SetMobEventFilter({ event: "minecraft:pillager_patrols_event" }),
+            new BPSpawnRuleComponents.SetWorldAgeFilter({ min: 6000 }),
             new BPSpawnRuleComponents.SetDelayFilter({
                 min: 600,
                 max: 660,
@@ -77,14 +54,8 @@ export const PillagerPatrolTemplate = createBPSpawnRule({
                 spawnChance: 20
             }),
             new BPSpawnRuleComponents.SetSpawnsOnSurface(),
-            new BPSpawnRuleComponents.SetDistanceFilter({
-                min: 24,
-                max: 48
-            }),
-            new BPSpawnRuleComponents.SetDifficultyFilter({
-                min: "normal",
-                max: "normal"
-            }),
+            new BPSpawnRuleComponents.SetDistanceFilter({ min: 24, max: 48 }),
+            new BPSpawnRuleComponents.SetDifficultyFilter({ min: "normal", max: "normal" }),
             new BPSpawnRuleComponents.SetBrightnessFilter({
                 min: 0,
                 max: 7,
@@ -98,31 +69,17 @@ export const PillagerPatrolTemplate = createBPSpawnRule({
                 event: "minecraft:spawn_as_patrol_follower",
                 eventSkipCount: 1
             }),
-            new BPSpawnRuleComponents.SetPermuteType([
-                {
-                    weight: 100,
-                    entityType: "minecraft:pillager<minecraft:spawn_as_patrol_follower>"
-                }
-            ]),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.allOf(
-                    EntityFilters.hasBiomeTag("mooshroom_island", "self", "!="),
-                    EntityFilters.hasBiomeTag("nether", "self", "!="),
-                    EntityFilters.hasBiomeTag("the_end", "self", "!=")
-                )
-            ),
-            new BPSpawnRuleComponents.SetPlayerInVillageFilter({
-                distance: 48,
-                villageBorderTolerance: 32
-            })
+            // El componente "minecraft:permute_type" debe ser un objeto.
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.allOf(
+                EntityFilters.hasBiomeTag("mooshroom_island", "self", "!="),
+                EntityFilters.hasBiomeTag("nether", "self", "!="),
+                EntityFilters.hasBiomeTag("the_end", "self", "!=")
+            )),
+            new BPSpawnRuleComponents.SetPlayerInVillageFilter({ distance: 48, villageBorderTolerance: 32 })
         ],
         [
-            new BPSpawnRuleComponents.SetMobEventFilter({
-                event: "minecraft:pillager_patrols_event"
-            }),
-            new BPSpawnRuleComponents.SetWorldAgeFilter({
-                min: 6000
-            }),
+            new BPSpawnRuleComponents.SetMobEventFilter({ event: "minecraft:pillager_patrols_event" }),
+            new BPSpawnRuleComponents.SetWorldAgeFilter({ min: 6000 }),
             new BPSpawnRuleComponents.SetDelayFilter({
                 min: 600,
                 max: 660,
@@ -130,13 +87,8 @@ export const PillagerPatrolTemplate = createBPSpawnRule({
                 spawnChance: 20
             }),
             new BPSpawnRuleComponents.SetSpawnsOnSurface(),
-            new BPSpawnRuleComponents.SetDistanceFilter({
-                min: 24,
-                max: 48
-            }),
-            new BPSpawnRuleComponents.SetDifficultyFilter({
-                min: "hard"
-            }),
+            new BPSpawnRuleComponents.SetDistanceFilter({ min: 24, max: 48 }),
+            new BPSpawnRuleComponents.SetDifficultyFilter({ min: "hard" }),
             new BPSpawnRuleComponents.SetBrightnessFilter({
                 min: 0,
                 max: 7,
@@ -150,23 +102,13 @@ export const PillagerPatrolTemplate = createBPSpawnRule({
                 event: "minecraft:spawn_as_patrol_follower",
                 eventSkipCount: 1
             }),
-            new BPSpawnRuleComponents.SetPermuteType([
-                {
-                    weight: 100,
-                    entityType: "minecraft:pillager<minecraft:spawn_as_patrol_follower>"
-                }
-            ]),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.allOf(
-                    EntityFilters.hasBiomeTag("mooshroom_island", "self", "!="),
-                    EntityFilters.hasBiomeTag("nether", "self", "!="),
-                    EntityFilters.hasBiomeTag("the_end", "self", "!=")
-                )
-            ),
-            new BPSpawnRuleComponents.SetPlayerInVillageFilter({
-                distance: 48,
-                villageBorderTolerance: 32
-            })
+            // El componente "minecraft:permute_type" debe ser un objeto.
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.allOf(
+                EntityFilters.hasBiomeTag("mooshroom_island", "self", "!="),
+                EntityFilters.hasBiomeTag("nether", "self", "!="),
+                EntityFilters.hasBiomeTag("the_end", "self", "!=")
+            )),
+            new BPSpawnRuleComponents.SetPlayerInVillageFilter({ distance: 48, villageBorderTolerance: 32 })
         ]
     ]
 });

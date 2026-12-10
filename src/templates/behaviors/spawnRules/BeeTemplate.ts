@@ -5,7 +5,7 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 /**
  * Plantilla vanilla del spawn rule para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalSpawnRuleTemplateBuilder}
- * @author HaJuegos - 18-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BeeTemplate = createBPSpawnRule({
     idSpawnRule: "minecraft:bee",
@@ -18,20 +18,13 @@ export const BeeTemplate = createBPSpawnRule({
                 max: 15,
                 adjustForWeather: false
             }),
-            new BPSpawnRuleComponents.SetWeight({
-                default: 10
-            }),
-            new BPSpawnRuleComponents.SetHerd({
-                minSize: 1,
-                maxSize: 1
-            }),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.allOf(
-                    EntityFilters.hasBiomeTag("plains", "self", "=="),
-                    EntityFilters.hasBiomeTag("sunflower_plains", "self", "=="),
-                    EntityFilters.hasBiomeTag("flower_forest", "self", "==")
-                )
-            )
+            new BPSpawnRuleComponents.SetWeight({ default: 10 }),
+            new BPSpawnRuleComponents.SetHerd({ minSize: 1, maxSize: 1 }),
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.allOf(
+                EntityFilters.hasBiomeTag("plains", "self", "=="),
+                EntityFilters.hasBiomeTag("sunflower_plains", "self", "=="),
+                EntityFilters.hasBiomeTag("flower_forest", "self", "==")
+            ))
         ]
     ]
 });

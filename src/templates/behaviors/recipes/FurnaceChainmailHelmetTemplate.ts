@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceChainmailHelmetTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_chainmail_helmet",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:chainmail_helmet",
+        output: "minecraft:iron_nugget",
         unlock: [
             {
                 item: "minecraft:chainmail_helmet"
@@ -19,8 +21,6 @@ export const FurnaceChainmailHelmetTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:chainmail_helmet",
-        output: "minecraft:iron_nugget",
         priority: 110
     }
 });

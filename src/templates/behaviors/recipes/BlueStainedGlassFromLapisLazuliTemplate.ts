@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BlueStainedGlassFromLapisLazuliTemplate = createBPRecipe({
     idRecipe: "minecraft:blue_stained_glass_from_lapis_lazuli",
@@ -14,7 +14,6 @@ export const BlueStainedGlassFromLapisLazuliTemplate = createBPRecipe({
             "crafting_table"
         ],
         group: "stained_glass",
-        priority: 1,
         pattern: [
             "###",
             "#X#",
@@ -36,6 +35,7 @@ export const BlueStainedGlassFromLapisLazuliTemplate = createBPRecipe({
         result: {
             item: "minecraft:blue_stained_glass",
             count: 8
-        }
+        },
+        priority: 1
     }
 });

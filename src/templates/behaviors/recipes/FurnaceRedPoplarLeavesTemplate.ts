@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceRedPoplarLeavesTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_red_poplar_leaves",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:red_poplar_leaves",
+        output: "minecraft:leaf_litter",
         unlock: [
             {
                 item: "minecraft:red_poplar_leaves"
@@ -18,8 +20,6 @@ export const FurnaceRedPoplarLeavesTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:red_poplar_leaves",
-        output: "minecraft:leaf_litter",
         priority: 240
     }
 });

@@ -18,6 +18,7 @@ export { DrownedTemplate } from "./DrownedTemplate";
 export { EndermanTemplate } from "./EndermanTemplate";
 export { FoxTemplate } from "./FoxTemplate";
 export { FrogTemplate } from "./FrogTemplate";
+export { FrostbiteTemplate } from "./FrostbiteTemplate";
 export { GhastTemplate } from "./GhastTemplate";
 export { GlowSquidTemplate } from "./GlowSquidTemplate";
 export { GoatTemplate } from "./GoatTemplate";

@@ -1,0 +1,32 @@
+import { createBPRecipe } from "../../../builders/behaviors/recipes/RecipeTemplateBuilder";
+import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/RecipeTemplate";
+
+/**
+ * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
+ * @type {FinalRecipeBuilderTemplate}
+ * @author HaJuegos - 09-12-2026
+ */
+export const StonecutterCalciteWallFromCalciteTemplate = createBPRecipe({
+    idRecipe: "minecraft:stonecutter_calcite_wall_from_calcite",
+    typeRecipe: TypeRecipesVanillaEnums.RecipeShapeless,
+    shapeless: {
+        tags: [
+            "stonecutter"
+        ],
+        ingredients: [
+            {
+                item: "minecraft:calcite"
+            }
+        ],
+        unlock: [
+            {
+                item: "minecraft:calcite"
+            }
+        ],
+        result: {
+            item: "minecraft:calcite_wall",
+            count: 1
+        },
+        priority: 0
+    }
+});

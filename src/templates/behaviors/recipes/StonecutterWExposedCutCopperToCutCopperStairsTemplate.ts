@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const StonecutterWExposedCutCopperToCutCopperStairsTemplate = createBPRecipe({
     idRecipe: "minecraft:stonecutter_waxed_exposed_cut_copper_to_cut_copper_stairs",
@@ -13,7 +13,6 @@ export const StonecutterWExposedCutCopperToCutCopperStairsTemplate = createBPRec
         tags: [
             "stonecutter"
         ],
-        priority: 2,
         ingredients: [
             {
                 item: "minecraft:waxed_exposed_cut_copper"
@@ -26,6 +25,7 @@ export const StonecutterWExposedCutCopperToCutCopperStairsTemplate = createBPRec
         ],
         result: {
             item: "minecraft:waxed_exposed_cut_copper_stairs"
-        }
+        },
+        priority: 2
     }
 });

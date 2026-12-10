@@ -1,11 +1,10 @@
-import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { createBPTrading } from "../../../../builders/behaviors/trading/TradingTemplateBuilder";
 import { EntityFilters } from "../../../../utils/EntityFilters";
 
 /**
  * Plantilla vanilla del trading para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {BPTradingOverInstance}
- * @author HaJuegos - 20-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FishermanTradesTemplate = createBPTrading({
     tiers: [
@@ -66,7 +65,7 @@ export const FishermanTradesTemplate = createBPTrading({
                             ],
                             gives: [
                                 {
-                                    item: MinecraftItemTypes.CodBucket,
+                                    item: "minecraft:bucket:2",
                                     quantity: 1
                                 }
                             ],
@@ -293,15 +292,15 @@ export const FishermanTradesTemplate = createBPTrading({
                                             item: "minecraft:oak_boat",
                                             quantity: 1,
                                             priceMultiplier: 0.05,
-                                            filters: EntityFilters.isMarkVariant(0)
+                                            filters: EntityFilters.isMarkVariant(0, "self", "==")
                                         },
                                         {
                                             item: "minecraft:spruce_boat",
                                             quantity: 1,
                                             priceMultiplier: 0.05,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(4),
-                                                EntityFilters.isMarkVariant(6)
+                                                EntityFilters.isMarkVariant(4, "self", "=="),
+                                                EntityFilters.isMarkVariant(6, "self", "==")
                                             )
                                         },
                                         {
@@ -309,21 +308,21 @@ export const FishermanTradesTemplate = createBPTrading({
                                             quantity: 1,
                                             priceMultiplier: 0.05,
                                             filters: EntityFilters.anyOf(
-                                                EntityFilters.isMarkVariant(1),
-                                                EntityFilters.isMarkVariant(2)
+                                                EntityFilters.isMarkVariant(1, "self", "=="),
+                                                EntityFilters.isMarkVariant(2, "self", "==")
                                             )
                                         },
                                         {
                                             item: "minecraft:acacia_boat",
                                             quantity: 1,
                                             priceMultiplier: 0.05,
-                                            filters: EntityFilters.isMarkVariant(3)
+                                            filters: EntityFilters.isMarkVariant(3, "self", "==")
                                         },
                                         {
                                             item: "minecraft:dark_oak_boat",
                                             quantity: 1,
                                             priceMultiplier: 0.05,
-                                            filters: EntityFilters.isMarkVariant(5)
+                                            filters: EntityFilters.isMarkVariant(5, "self", "==")
                                         }
                                     ]
                                 }

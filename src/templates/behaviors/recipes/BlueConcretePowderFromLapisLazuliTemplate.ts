@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const BlueConcretePowderFromLapisLazuliTemplate = createBPRecipe({
     idRecipe: "minecraft:blue_concrete_powder_from_lapis_lazuli",
@@ -14,7 +14,6 @@ export const BlueConcretePowderFromLapisLazuliTemplate = createBPRecipe({
             "crafting_table"
         ],
         group: "concrete_powder",
-        priority: 1,
         ingredients: [
             {
                 item: "minecraft:lapis_lazuli"
@@ -60,6 +59,7 @@ export const BlueConcretePowderFromLapisLazuliTemplate = createBPRecipe({
         result: {
             item: "minecraft:blue_concrete_powder",
             count: 8
-        }
+        },
+        priority: 1
     }
 });

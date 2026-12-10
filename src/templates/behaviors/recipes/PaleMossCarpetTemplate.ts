@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const PaleMossCarpetTemplate = createBPRecipe({
     idRecipe: "minecraft:pale_moss_carpet",
@@ -22,14 +22,14 @@ export const PaleMossCarpetTemplate = createBPRecipe({
                 item: "minecraft:pale_moss_block"
             }
         },
-        result: {
-            item: "minecraft:pale_moss_carpet",
-            count: 3
-        },
         unlock: [
             {
                 item: "minecraft:pale_moss_block"
             }
-        ]
+        ],
+        result: {
+            item: "minecraft:pale_moss_carpet",
+            count: 3
+        }
     }
 });

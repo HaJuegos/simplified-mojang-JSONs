@@ -3,7 +3,7 @@ import { createBPTrading } from "../../../../builders/behaviors/trading/TradingT
 /**
  * Plantilla vanilla del trading para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {BPTradingOverInstance}
- * @author HaJuegos - 20-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WeaponSmithTradesTemplate = createBPTrading({
     tiers: [

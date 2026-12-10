@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ChiseledTuffBricksTemplate = createBPRecipe({
     idRecipe: "minecraft:chiseled_tuff_bricks",
@@ -13,23 +13,23 @@ export const ChiseledTuffBricksTemplate = createBPRecipe({
         tags: [
             "crafting_table"
         ],
+        pattern: [
+            "#",
+            "#"
+        ],
         key: {
             "#": {
                 item: "minecraft:tuff_brick_slab"
             }
         },
-        pattern: [
-            "#",
-            "#"
-        ],
         unlock: [
             {
                 item: "minecraft:tuff_brick_slab"
             }
         ],
-        priority: 1,
         result: {
             item: "minecraft:chiseled_tuff_bricks"
-        }
+        },
+        priority: 1
     }
 });

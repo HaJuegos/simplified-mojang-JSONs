@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceLogMangroveTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_log_mangrove",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:mangrove_log",
+        output: "minecraft:coal:1",
         unlock: [
             {
                 item: "minecraft:mangrove_log"
@@ -18,8 +20,6 @@ export const FurnaceLogMangroveTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:mangrove_log",
-        output: "minecraft:coal:1",
         priority: 90
     }
 });

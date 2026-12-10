@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceSeaPickleTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_sea_pickle",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:sea_pickle",
+        output: "minecraft:dye:10",
         unlock: [
             {
                 item: "minecraft:sea_pickle"
@@ -18,8 +20,6 @@ export const FurnaceSeaPickleTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:sea_pickle",
-        output: "minecraft:dye:10",
         priority: 210
     }
 });

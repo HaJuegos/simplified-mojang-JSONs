@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const StonecuttingCobbledDeepslateWallFromDeepslateTemplate = createBPRecipe({
     idRecipe: "minecraft:stonecutting_cobbled_deepslate_wall_from_deepslate",
@@ -13,7 +13,6 @@ export const StonecuttingCobbledDeepslateWallFromDeepslateTemplate = createBPRec
         tags: [
             "stonecutter"
         ],
-        priority: 0,
         ingredients: [
             {
                 item: "minecraft:deepslate"
@@ -27,6 +26,7 @@ export const StonecuttingCobbledDeepslateWallFromDeepslateTemplate = createBPRec
         result: {
             item: "minecraft:cobbled_deepslate_wall",
             count: 1
-        }
+        },
+        priority: 0
     }
 });

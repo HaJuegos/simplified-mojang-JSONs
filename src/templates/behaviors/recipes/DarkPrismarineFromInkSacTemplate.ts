@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DarkPrismarineFromInkSacTemplate = createBPRecipe({
     idRecipe: "minecraft:dark_prismarine_from_ink_sac",
@@ -13,7 +13,6 @@ export const DarkPrismarineFromInkSacTemplate = createBPRecipe({
         tags: [
             "crafting_table"
         ],
-        priority: 1,
         pattern: [
             "SSS",
             "SIS",
@@ -34,6 +33,7 @@ export const DarkPrismarineFromInkSacTemplate = createBPRecipe({
         ],
         result: {
             item: "minecraft:dark_prismarine"
-        }
+        },
+        priority: 1
     }
 });

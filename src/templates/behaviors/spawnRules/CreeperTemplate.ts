@@ -5,7 +5,7 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 /**
  * Plantilla vanilla del spawn rule para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalSpawnRuleTemplateBuilder}
- * @author HaJuegos - 18-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const CreeperTemplate = createBPSpawnRule({
     idSpawnRule: "minecraft:creeper",
@@ -19,26 +19,14 @@ export const CreeperTemplate = createBPSpawnRule({
                 max: 7,
                 adjustForWeather: true
             }),
-            new BPSpawnRuleComponents.SetDifficultyFilter({
-                min: "easy",
-                max: "hard"
-            }),
-            new BPSpawnRuleComponents.SetWeight({
-                default: 50
-            }),
-            new BPSpawnRuleComponents.SetDensityLimit({
-                surface: 5
-            }),
-            new BPSpawnRuleComponents.SetHerd({
-                minSize: 2,
-                maxSize: 2
-            }),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.allOf(
-                    EntityFilters.hasBiomeTag("monster"),
-                    EntityFilters.hasBiomeTag("sulfur_caves")
-                )
-            )
+            new BPSpawnRuleComponents.SetDifficultyFilter({ min: "easy", max: "hard" }),
+            new BPSpawnRuleComponents.SetWeight({ default: 50 }),
+            new BPSpawnRuleComponents.SetDensityLimit({ surface: 5 }),
+            new BPSpawnRuleComponents.SetHerd({ minSize: 2, maxSize: 2 }),
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.allOf(
+                EntityFilters.hasBiomeTag("monster"),
+                EntityFilters.hasBiomeTag("sulfur_caves")
+            ))
         ],
         [
             new BPSpawnRuleComponents.SetSpawnsOnSurface(),
@@ -48,22 +36,13 @@ export const CreeperTemplate = createBPSpawnRule({
                 max: 7,
                 adjustForWeather: true
             }),
-            new BPSpawnRuleComponents.SetDifficultyFilter({
-                min: "easy",
-                max: "hard"
-            }),
-            new BPSpawnRuleComponents.SetWeight({
-                default: 100
-            }),
-            new BPSpawnRuleComponents.SetDensityLimit({
-                surface: 5
-            }),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.allOf(
-                    EntityFilters.hasBiomeTag("monster"),
-                    EntityFilters.hasBiomeTag("sulfur_caves", "self", "!=")
-                )
-            )
+            new BPSpawnRuleComponents.SetDifficultyFilter({ min: "easy", max: "hard" }),
+            new BPSpawnRuleComponents.SetWeight({ default: 100 }),
+            new BPSpawnRuleComponents.SetDensityLimit({ surface: 5 }),
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.allOf(
+                EntityFilters.hasBiomeTag("monster"),
+                EntityFilters.hasBiomeTag("sulfur_caves", "self", "!=")
+            ))
         ]
     ]
 });

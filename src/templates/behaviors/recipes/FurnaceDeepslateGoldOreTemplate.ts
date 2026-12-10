@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceDeepslateGoldOreTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_deepslate_gold_ore",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:deepslate_gold_ore",
+        output: "minecraft:gold_ingot",
         unlock: [
             {
                 item: "minecraft:deepslate_gold_ore"
@@ -19,8 +21,6 @@ export const FurnaceDeepslateGoldOreTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:deepslate_gold_ore",
-        output: "minecraft:gold_ingot",
         priority: 120
     }
 });

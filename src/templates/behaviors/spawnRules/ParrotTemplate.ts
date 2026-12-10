@@ -5,7 +5,7 @@ import { EntityFilters } from "../../../utils/EntityFilters";
 /**
  * Plantilla vanilla del spawn rule para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {FinalSpawnRuleTemplateBuilder}
- * @author HaJuegos - 18-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ParrotTemplate = createBPSpawnRule({
     idSpawnRule: "minecraft:parrot",
@@ -19,16 +19,9 @@ export const ParrotTemplate = createBPSpawnRule({
                 max: 15,
                 adjustForWeather: false
             }),
-            new BPSpawnRuleComponents.SetWeight({
-                default: 40
-            }),
-            new BPSpawnRuleComponents.SetHerd({
-                minSize: 1,
-                maxSize: 2
-            }),
-            new BPSpawnRuleComponents.SetBiomeFilter(
-                EntityFilters.hasBiomeTag("jungle", "self", "==")
-            )
+            new BPSpawnRuleComponents.SetWeight({ default: 40 }),
+            new BPSpawnRuleComponents.SetHerd({ minSize: 1, maxSize: 2 }),
+            new BPSpawnRuleComponents.SetBiomeFilter(EntityFilters.hasBiomeTag("jungle", "self", "=="))
         ]
     ]
 });

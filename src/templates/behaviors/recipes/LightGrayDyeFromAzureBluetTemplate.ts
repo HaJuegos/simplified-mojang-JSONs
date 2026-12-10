@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const LightGrayDyeFromAzureBluetTemplate = createBPRecipe({
     idRecipe: "minecraft:light_gray_dye_from_azure_bluet",
@@ -14,7 +14,6 @@ export const LightGrayDyeFromAzureBluetTemplate = createBPRecipe({
             "crafting_table"
         ],
         group: "light_gray_dye",
-        priority: 2,
         ingredients: [
             {
                 item: "minecraft:azure_bluet"
@@ -28,6 +27,7 @@ export const LightGrayDyeFromAzureBluetTemplate = createBPRecipe({
         result: {
             item: "minecraft:dye",
             data: 7
-        }
+        },
+        priority: 2
     }
 });

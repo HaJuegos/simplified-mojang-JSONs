@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceStainedHardenedClay11Template = createBPRecipe({
     idRecipe: "minecraft:furnace_stained_hardened_clay11",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:blue_terracotta",
+        output: "minecraft:blue_glazed_terracotta",
         unlock: [
             {
                 item: "minecraft:blue_terracotta"
@@ -18,8 +20,6 @@ export const FurnaceStainedHardenedClay11Template = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:blue_terracotta",
-        output: "minecraft:blue_glazed_terracotta",
         priority: 480
     }
 });

@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceGoldenLeggingsTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_golden_leggings",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:golden_leggings",
+        output: "minecraft:gold_nugget",
         unlock: [
             {
                 item: "minecraft:golden_leggings"
@@ -19,8 +21,6 @@ export const FurnaceGoldenLeggingsTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:golden_leggings",
-        output: "minecraft:gold_nugget",
         priority: 130
     }
 });

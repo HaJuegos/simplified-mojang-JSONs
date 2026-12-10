@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceCopperShovelTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_copper_shovel",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:copper_shovel",
+        output: "minecraft:copper_nugget",
         unlock: [
             {
                 item: "minecraft:copper_shovel"
@@ -19,8 +21,6 @@ export const FurnaceCopperShovelTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:copper_shovel",
-        output: "minecraft:copper_nugget",
         priority: 150
     }
 });

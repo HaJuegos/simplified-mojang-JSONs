@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const MaceTemplate = createBPRecipe({
     idRecipe: "minecraft:mace",
@@ -12,6 +12,10 @@ export const MaceTemplate = createBPRecipe({
     shaped: {
         tags: [
             "crafting_table"
+        ],
+        pattern: [
+            "*",
+            "#"
         ],
         key: {
             "#": {
@@ -21,10 +25,6 @@ export const MaceTemplate = createBPRecipe({
                 item: "minecraft:heavy_core"
             }
         },
-        pattern: [
-            "*",
-            "#"
-        ],
         unlock: [
             {
                 item: "minecraft:breeze_rod"

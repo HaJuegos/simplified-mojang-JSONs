@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceKelpTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_kelp",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:kelp",
+        output: "minecraft:dried_kelp",
         unlock: [
             {
                 item: "minecraft:kelp"
@@ -21,8 +23,6 @@ export const FurnaceKelpTemplate = createBPRecipe({
             "campfire",
             "soul_campfire"
         ],
-        input: "minecraft:kelp",
-        output: "minecraft:dried_kelp",
         priority: 80
     }
 });

@@ -4,32 +4,32 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const DeepslateTileWallFromDeepslateBricksStonecuttingTemplate = createBPRecipe({
     idRecipe: "minecraft:deepslate_tile_wall_from_deepslate_bricks_stonecutting",
     typeRecipe: TypeRecipesVanillaEnums.RecipeShapeless,
     shapeless: {
+        tags: [
+            "stonecutter"
+        ],
         ingredients: [
             {
                 data: 0,
                 item: "minecraft:deepslate_bricks"
             }
         ],
-        priority: 0,
-        result: {
-            count: 1,
-            data: 0,
-            item: "minecraft:deepslate_tile_wall"
-        },
         unlock: [
             {
                 data: 0,
                 item: "minecraft:deepslate_bricks"
             }
         ],
-        tags: [
-            "stonecutter"
-        ]
+        result: {
+            count: 1,
+            data: 0,
+            item: "minecraft:deepslate_tile_wall"
+        },
+        priority: 0
     }
 });

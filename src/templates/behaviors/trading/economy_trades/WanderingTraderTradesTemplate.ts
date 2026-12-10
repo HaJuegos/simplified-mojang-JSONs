@@ -3,7 +3,7 @@ import { createBPTrading } from "../../../../builders/behaviors/trading/TradingT
 /**
  * Plantilla vanilla del trading para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {BPTradingOverInstance}
- * @author HaJuegos - 20-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const WanderingTraderTradesTemplate = createBPTrading({
     tiers: [
@@ -1531,6 +1531,36 @@ export const WanderingTraderTradesTemplate = createBPTrading({
                                 {
                                     item: "minecraft:sulfur_spike",
                                     quantity: 2
+                                }
+                            ],
+                            maxUses: 5
+                        },
+                        {
+                            wants: [
+                                {
+                                    item: "minecraft:emerald",
+                                    quantity: 1
+                                }
+                            ],
+                            gives: [
+                                {
+                                    item: "minecraft:icicle",
+                                    quantity: 2
+                                }
+                            ],
+                            maxUses: 5
+                        },
+                        {
+                            wants: [
+                                {
+                                    item: "minecraft:emerald",
+                                    quantity: 2
+                                }
+                            ],
+                            gives: [
+                                {
+                                    item: "minecraft:ice_crystal",
+                                    quantity: 1
                                 }
                             ],
                             maxUses: 5

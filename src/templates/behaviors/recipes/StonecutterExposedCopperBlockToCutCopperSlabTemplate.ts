@@ -4,7 +4,7 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const StonecutterExposedCopperBlockToCutCopperSlabTemplate = createBPRecipe({
     idRecipe: "minecraft:stonecutter_exposed_copper_to_exposed_cut_copper_slab",
@@ -13,7 +13,6 @@ export const StonecutterExposedCopperBlockToCutCopperSlabTemplate = createBPReci
         tags: [
             "stonecutter"
         ],
-        priority: 1,
         ingredients: [
             {
                 item: "minecraft:exposed_copper"
@@ -27,6 +26,7 @@ export const StonecutterExposedCopperBlockToCutCopperSlabTemplate = createBPReci
         result: {
             item: "minecraft:exposed_cut_copper_slab",
             count: 8
-        }
+        },
+        priority: 1
     }
 });

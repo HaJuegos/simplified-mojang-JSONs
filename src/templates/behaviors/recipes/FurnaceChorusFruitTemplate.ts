@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceChorusFruitTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_chorus_fruit",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:chorus_fruit",
+        output: "minecraft:chorus_fruit_popped",
         unlock: [
             {
                 item: "minecraft:chorus_fruit"
@@ -18,8 +20,6 @@ export const FurnaceChorusFruitTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:chorus_fruit",
-        output: "minecraft:chorus_fruit_popped",
         priority: 220
     }
 });

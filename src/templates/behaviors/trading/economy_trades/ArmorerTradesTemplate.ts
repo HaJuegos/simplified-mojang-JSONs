@@ -1,10 +1,9 @@
-import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { createBPTrading } from "../../../../builders/behaviors/trading/TradingTemplateBuilder";
 
 /**
  * Plantilla vanilla del trading para la sobreescritura del mismo. Sus datos base ya estan definidos.
  * @type {BPTradingOverInstance}
- * @author HaJuegos - 20-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const ArmorerTradesTemplate = createBPTrading({
     tiers: [
@@ -209,7 +208,7 @@ export const ArmorerTradesTemplate = createBPTrading({
                         {
                             wants: [
                                 {
-                                    item: MinecraftItemTypes.LavaBucket,
+                                    item: "minecraft:bucket:10",
                                     quantity: 1,
                                     priceMultiplier: 0.05
                                 }

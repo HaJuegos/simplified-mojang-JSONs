@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceHorseArmorGoldTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_horse_armor_gold",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:horsearmorgold",
+        output: "minecraft:gold_nugget",
         unlock: [
             {
                 item: "minecraft:horsearmorgold"
@@ -19,8 +21,6 @@ export const FurnaceHorseArmorGoldTemplate = createBPRecipe({
             "furnace",
             "blast_furnace"
         ],
-        input: "minecraft:horsearmorgold",
-        output: "minecraft:gold_nugget",
         priority: 130
     }
 });

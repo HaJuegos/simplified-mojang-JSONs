@@ -4,12 +4,14 @@ import { TypeRecipesVanillaEnums } from "../../../types/behaviors/recipes/Recipe
 /**
  * Plantilla vanilla de la receta para la sobreescritura de la misma. Sus datos base ya estan definidos.
  * @type {FinalRecipeBuilderTemplate}
- * @author HaJuegos - 13-10-2026
+ * @author HaJuegos - 09-12-2026
  */
 export const FurnaceStoneBrickTemplate = createBPRecipe({
     idRecipe: "minecraft:furnace_stone_brick",
     typeRecipe: TypeRecipesVanillaEnums.RecipeFurnace,
     furnace: {
+        input: "minecraft:stone_bricks",
+        output: "minecraft:cracked_stone_bricks",
         unlock: [
             {
                 item: "minecraft:stone_bricks"
@@ -18,8 +20,6 @@ export const FurnaceStoneBrickTemplate = createBPRecipe({
         targetBlocks: [
             "furnace"
         ],
-        input: "minecraft:stone_bricks",
-        output: "minecraft:cracked_stone_bricks",
         priority: 350
     }
 });
