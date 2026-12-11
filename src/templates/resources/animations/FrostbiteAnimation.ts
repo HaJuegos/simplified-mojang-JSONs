@@ -7,7 +7,6 @@ import { MoLang } from "../../../utils/MoLang";
  * @author HaJuegos - 10-12-2026
  */
 export const FrostbiteAnimation = createRPAnimation({
-    formatVersion: FormatVersionListAnims.v1_8_0,
     animations: [
         {
             idAnimation: "frostbite.arms_idle",

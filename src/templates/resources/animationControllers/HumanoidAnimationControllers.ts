@@ -4,7 +4,7 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla de controladores de animación para la sobreescritura de los mismos. Sus datos base ya están definidos.
- * @author HaJuegos - 29-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const HumanoidAnimationControllers = createRPAnimController({
     animControllers: [
@@ -183,7 +183,7 @@ export const HumanoidAnimationControllers = createRPAnimController({
                     ]
                 },
                 riding: {
-                    animations: ["riding.body", "riding.arms", "riding.legs"],
+                    animations: ["riding.arms", "riding.legs"],
                     transitions: [
                         { default: `!${MoLang.isRiding()}` }
                     ]
@@ -200,7 +200,7 @@ export const HumanoidAnimationControllers = createRPAnimController({
                     ]
                 },
                 riding: {
-                    animations: ["riding.body", "riding.legs"],
+                    animations: ["riding.legs"],
                     transitions: [
                         { default: `!${MoLang.isRiding()}` }
                     ]

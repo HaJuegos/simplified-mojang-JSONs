@@ -1,20 +1,22 @@
 import { createRPAnimation } from "../../../builders/resources/animations/AnimationTemplateBuilder";
 import { FormatVersionListAnims } from "../../../types/resources/animations/AnimationTemplate";
-import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla de animaciones para la sobreescritura de las mismas. Sus datos base ya están definidos.
- * @author HaJuegos - 29-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const PlayerAnimation = createRPAnimation({
-    formatVersion: FormatVersionListAnims.v1_8_0,
     animations: [
         {
             idAnimation: "player.attack.positions",
             loop: true,
             bones: {
                 head: {
-                    rotation: [0.0, 0.0, 0.0]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -23,19 +25,23 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 body: {
-                    rotation: [0.0, MoLang.variable("attack_body_rot_y"), 0.0]
+                    rotation: [
+                        0.0,
+                        "variable.attack_body_rot_y - math.sin(360.0 * math.sqrt(variable.left_arm_attack_time)) * 10.0",
+                        0.0
+                    ]
                 },
                 leftarm: {
                     rotation: [
-                        `-(${MoLang.sin(`(1 - ${MoLang.pow(`(1 - ${MoLang.variable("attack_time")})`, 4)}) * 180`)} * 1.2 + ${MoLang.sin(`${MoLang.variable("attack_time")} * 180`)}) * 10.0`,
-                        0.0,
+                        "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 10.0 - (math.sin((1 - math.pow((1 - variable.left_arm_attack_time), 4)) * 180) * 1.2 + math.sin(variable.left_arm_attack_time * 180)) * 30.0",
+                        "math.sin((1 - math.pow((1 - variable.left_arm_attack_time), 4)) * 180) ? (-90.0 * math.sin((1 - math.pow((1 - variable.left_arm_attack_time), 4)) * 180)) + 30.0 : 0.0",
                         0.0
                     ]
                 },
                 rightarm: {
                     rotation: [
-                        `-(${MoLang.sin(`(1 - ${MoLang.pow(`(1 - ${MoLang.variable("attack_time")})`, 4)}) * 180`)} * 1.2 + ${MoLang.sin(`${MoLang.variable("attack_time")} * 180`)}) * 30.0`,
-                        `-(${MoLang.sin(`(1 - ${MoLang.pow(`(1 - ${MoLang.variable("attack_time")})`, 4)}) * 180`)} ? (-90.0 * ${MoLang.sin(`(1 - ${MoLang.pow(`(1 - ${MoLang.variable("attack_time")})`, 4)}) * 180`)}) + 30.0 : 0.0)`,
+                        "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 30.0 - (math.sin((1 - math.pow((1 - variable.left_arm_attack_time), 4)) * 180) * 1.2 + math.sin(variable.left_arm_attack_time * 180)) * 10.0",
+                        "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) ? (-90.0 * math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180)) + 30.0 : 0.0)",
                         0.0
                     ]
                 }
@@ -46,8 +52,16 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 waist: {
-                    position: [0.0, 8.0, 0.0],
-                    rotation: [0.0, 0.0, 180.0]
+                    position: [
+                        0.0,
+                        8.0,
+                        0.0
+                    ],
+                    rotation: [
+                        0.0,
+                        0.0,
+                        180.0
+                    ]
                 }
             }
         },
@@ -56,10 +70,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [0.0, 0.0, `-((${MoLang.cos(`${MoLang.lifeTime()} * 103.2`)} * 2.865) + 2.865)`]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        "-((math.cos(query.life_time * 103.2) * 2.865) + 2.865)"
+                    ]
                 },
                 rightarm: {
-                    rotation: [0.0, 0.0, `(${MoLang.cos(`${MoLang.lifeTime()} * 103.2`)} * 2.865) + 2.865`]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        "(math.cos(query.life_time * 103.2) * 2.865) + 2.865"
+                    ]
                 }
             }
         },
@@ -68,10 +90,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [0.0, 0.0, `-((${MoLang.cos(`${MoLang.lifeTime()} * 103.2`)} * 2.865) + 2.865)`]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        "-((math.cos(query.life_time * 103.2) * 2.865) + 2.865)"
+                    ]
                 },
                 rightarm: {
-                    rotation: [0.0, 0.0, `(${MoLang.cos(`${MoLang.lifeTime()} * 103.2`)} * 2.865) + 2.865`]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        "(math.cos(query.life_time * 103.2) * 2.865) + 2.865"
+                    ]
                 }
             }
         },
@@ -81,20 +111,31 @@ export const PlayerAnimation = createRPAnimation({
             bones: {
                 leftarm: {
                     rotation: [
-                        `-90.0 + ${MoLang.targetXRotation()} - ${MoLang.isSneaking()} * 15.0 - this`,
-                        `27.5 + ${MoLang.targetYRotation()}`,
+                        "-90.0 + q.target_x_rotation - q.is_sneaking * 15.0 - this",
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? 5.0 + q.target_y_rotation : 27.5 + q.target_y_rotation",
                         0.0
                     ]
                 },
                 rightarm: {
                     rotation: [
-                        `-90.0 + ${MoLang.targetXRotation()} - ${MoLang.isSneaking()} * 15.0 - this`,
-                        `-5.0 + ${MoLang.targetYRotation()}`,
+                        "-90.0 + q.target_x_rotation - q.is_sneaking * 15.0 - this",
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? -27.5 + q.target_y_rotation : -5.0 + q.target_y_rotation",
+                        0.0
+                    ]
+                },
+                leftitem: {
+                    rotation: [
+                        0.0,
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? 10.0 : 0.0",
                         0.0
                     ]
                 },
                 rightitem: {
-                    rotation: [0.0, -10.0, 0.0]
+                    rotation: [
+                        0.0,
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? 0.0 : -10.0",
+                        0.0
+                    ]
                 }
             }
         },
@@ -103,8 +144,16 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 cape: {
-                    position: [0.0, MoLang.getRootLocatorOffset("armor_offset.default_neck", 1), 0.0],
-                    rotation: [`math.lerp(0.0, -126.0, ${MoLang.capeFlapAmount()}) - 6.0`, 0.0, 0.0]
+                    position: [
+                        0.0,
+                        "query.get_root_locator_offset('armor_offset.default_neck', 1)",
+                        0.0
+                    ],
+                    rotation: [
+                        "math.lerp(0.0, -126.0, query.cape_flap_amount) - 6.0",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -113,15 +162,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    position: [0.0, 0.0, 0.5],
                     rotation: [
-                        "-this - 65.0 - (1.0 - variable.item_use_normalized) * 5.0",
-                        "-this + (1.0 - variable.item_use_normalized) * 30.0",
-                        "-this + 20.0 + (1.0 - variable.item_use_normalized) * 10.0"
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? -55.623 - this : math.lerp(-55.623, -90.0, 1.0 - q.item_remaining_use_duration('main_hand', 1.0)) - this",
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? 45.837 - this : math.lerp(22.918, 48.701, 1.0 - q.item_remaining_use_duration('main_hand', 1.0)) - this",
+                        "-this"
                     ]
                 },
                 rightarm: {
-                    rotation: ["- 60.0 - this", "- 45.0 - this", "- 2.5 - this"]
+                    rotation: [
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? math.lerp(-55.623, -90.0, 1.0 - q.item_remaining_use_duration('off_hand', 1.0)) - this : -55.623 - this",
+                        "q.item_remaining_use_duration('off_hand') > 0.0 ? -math.lerp(22.918, 48.701, 1.0 - q.item_remaining_use_duration('off_hand', 1.0)) - this : -45.837 - this",
+                        "-this"
+                    ]
                 }
             }
         },
@@ -131,16 +183,16 @@ export const PlayerAnimation = createRPAnimation({
             bones: {
                 leftarm: {
                     rotation: [
-                        `${MoLang.isSwimming()} ? 0.0 : -93.0 + ${MoLang.targetXRotation()} - ${MoLang.isSneaking()} * 27.0 -this`,
-                        `${MoLang.isSwimming()} ? 0.0 : 42.0 + math.clamp(${MoLang.targetYRotation()}, -45.0, 5.0) -this`,
-                        `${MoLang.isSneaking()} * -15.0`
+                        "v.offhand_crossbow_has_priority ? -84.27 + q.target_x_rotation - this : -85.944 + q.target_x_rotation - this",
+                        "v.offhand_crossbow_has_priority ? 17.189 + q.target_y_rotation - this : 34.377 + q.target_y_rotation - this",
+                        "-this"
                     ]
                 },
                 rightarm: {
                     rotation: [
-                        `${MoLang.isSwimming()} ? 0.0 : -93.0 + ${MoLang.targetXRotation()} - ${MoLang.isSneaking()} * 27.0 -this`,
-                        `${MoLang.isSwimming()} ? 0.0 : math.clamp(${MoLang.targetYRotation()}, -60.0, 45.0) -this`,
-                        0.0
+                        "v.offhand_crossbow_has_priority && q.item_remaining_use_duration('main_hand') > 0.0 && q.get_equipped_item_name != 'crossbow' ? 0.0 : (v.offhand_crossbow_has_priority ? -85.944 + q.target_x_rotation - this : -84.27 + q.target_x_rotation - this)",
+                        "v.offhand_crossbow_has_priority && q.item_remaining_use_duration('main_hand') > 0.0 && q.get_equipped_item_name != 'crossbow' ? 0.0 : (v.offhand_crossbow_has_priority ? -34.377 + q.target_y_rotation - this : -17.189 + q.target_y_rotation - this)",
+                        "v.offhand_crossbow_has_priority && q.item_remaining_use_duration('main_hand') > 0.0 && q.get_equipped_item_name != 'crossbow' ? 0.0 : -this"
                     ]
                 }
             }
@@ -150,18 +202,30 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 body: {
-                    rotation: [0.0, MoLang.variable("attack_body_rot_y"), 0.0]
+                    rotation: [
+                        0.0,
+                        "v.attack_body_rot_y",
+                        0.0
+                    ]
                 },
                 rightarm: {
                     rotation: [
-                        `v.tp_melee_spear_base_arm_rotation_x + ${MoLang.targetXRotation()} - ${MoLang.isSneaking()} * 27.0 - this + v.tp_melee_spear_attack_arm_rotation_x`,
-                        `math.clamp(${MoLang.targetYRotation()}, -60.0, 45.0) - this - v.attack_body_rot_y`,
+                        "v.tp_melee_spear_base_arm_rotation_x + q.target_x_rotation - q.is_sneaking * 27.0 - this + v.tp_melee_spear_attack_arm_rotation_x",
+                        "math.clamp(q.target_y_rotation, -60.0, 45.0) - this - v.attack_body_rot_y",
                         0.0
                     ]
                 },
                 rightitem: {
-                    position: [0.0, -1.5, -1.5],
-                    rotation: [MoLang.variable("tp_melee_spear_attack_item_rotation_x"), 0.0, 0.0]
+                    position: [
+                        0.0,
+                        -1.5,
+                        -1.5
+                    ],
+                    rotation: [
+                        "v.tp_melee_spear_attack_item_rotation_x",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -170,16 +234,32 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [MoLang.variable("tcos0"), 0.0, 0.0]
+                    rotation: [
+                        "variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 },
                 leftleg: {
-                    rotation: [`${MoLang.variable("tcos0")} * -1.4`, -0.1, -0.1]
+                    rotation: [
+                        "variable.tcos0 * -1.4",
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightarm: {
-                    rotation: [`-${MoLang.variable("tcos0")}`, 0.0, 0.0]
+                    rotation: [
+                        "-variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightleg: {
-                    rotation: [`${MoLang.variable("tcos0")} * 1.4`, 0.1, 0.1]
+                    rotation: [
+                        "variable.tcos0 * 1.4",
+                        0.1,
+                        0.1
+                    ]
                 }
             }
         },
@@ -188,10 +268,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: ["variable.is_holding_left ? (-this * 0.5 - 18.0) : 0.0", 0.0, 0.0]
+                    rotation: [
+                        "variable.is_holding_left ? (-this * 0.5 - 18.0) : 0.0",
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: ["variable.is_holding_right ? (-this * 0.5 - 18.0) : 0.0", 0.0, 0.0]
+                    rotation: [
+                        "variable.is_holding_right ? (-this * 0.5 - 18.0) : 0.0",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -199,9 +287,13 @@ export const PlayerAnimation = createRPAnimation({
             idAnimation: "player.holding_heavy_core",
             loop: true,
             bones: {
-                rightItem: {
+                rightitem: {
                     scale: 0.7,
-                    position: [-1.0, 0.0, -2.0]
+                    position: [
+                        -1.0,
+                        0.0,
+                        -2.0
+                    ]
                 }
             }
         },
@@ -210,10 +302,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [0.0, 0.0, 0.0]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [0.0, 0.0, 0.0]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -221,8 +321,12 @@ export const PlayerAnimation = createRPAnimation({
             idAnimation: "player.look_at_target.inverted",
             loop: true,
             bones: {
-                head: {
-                    rotation: [`-${MoLang.targetXRotation()}`, `-${MoLang.targetYRotation()}`, 0.0]
+                "head": {
+                    rotation: [
+                        "-query.target_x_rotation",
+                        "-query.target_y_rotation",
+                        0.0
+                    ]
                 }
             }
         },
@@ -230,8 +334,12 @@ export const PlayerAnimation = createRPAnimation({
             idAnimation: "player.look_at_target.ui",
             loop: true,
             bones: {
-                head: {
-                    rotation: [MoLang.targetXRotation(), MoLang.targetYRotation(), 0.0]
+                "head": {
+                    rotation: [
+                        "query.target_x_rotation",
+                        "query.target_y_rotation",
+                        0.0
+                    ]
                 }
             }
         },
@@ -240,10 +348,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [MoLang.variable("tcos0"), 0.0, 0.0]
+                    rotation: [
+                        "variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [`-${MoLang.variable("tcos0")}`, 0.0, 0.0]
+                    rotation: [
+                        "-variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -252,10 +368,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [`-${MoLang.variable("tcos0")}`, 0.0, 0.0]
+                    rotation: [
+                        "-variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [`-${MoLang.variable("tcos0")}`, 0.0, 0.0]
+                    rotation: [
+                        "-variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -264,10 +388,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [0.0, 0.0, 0.0]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [0.0, 0.0, 0.0]
+                    rotation: [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -276,13 +408,17 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [MoLang.variable("tcos0"), 0.0, 0.0]
+                    rotation: [
+                        "variable.tcos0",
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
                     rotation: [
-                        `${MoLang.variable("is_holding_right")} || ${MoLang.sin(`(1 - ${MoLang.pow(`(1 - ${MoLang.variable("attack_time")})`, 4)}) * 180`)} > 0.0 ? -${MoLang.variable("tcos0")} : 180.0`,
+                        "variable.is_holding_right || math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) > 0.0  ? -variable.tcos0 : 180.0",
                         0.0,
-                        `${MoLang.variable("is_holding_right")} || ${MoLang.sin(`(1 - ${MoLang.pow(`(1 - ${MoLang.variable("attack_time")})`, 4)}) * 180`)} > 0.0 ? 0.0 : -17.2`
+                        "variable.is_holding_right || math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) > 0.0 ? 0.0 : -17.2"
                     ]
                 }
             }
@@ -292,10 +428,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [-90.0, 0.0, 0.0]
+                    rotation: [
+                        -90.0,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [-90.0, 0.0, 0.0]
+                    rotation: [
+                        -90.0,
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -304,10 +448,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftleg: {
-                    rotation: [`${MoLang.variable("tcos0")} * -1.4`, -0.1, -0.1]
+                    rotation: [
+                        "variable.tcos0 * -1.4",
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightleg: {
-                    rotation: [`${MoLang.variable("tcos0")} * 1.4`, 0.1, 0.1]
+                    rotation: [
+                        "variable.tcos0 * 1.4",
+                        0.1,
+                        0.1
+                    ]
                 }
             }
         },
@@ -316,12 +468,28 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftleg: {
-                    position: [0.0, 8.0, 0.0],
-                    rotation: [MoLang.variable("tcos0"), -0.1, 179.9]
+                    position: [
+                        0.0,
+                        8.0,
+                        0.0
+                    ],
+                    rotation: [
+                        "variable.tcos0",
+                        -0.1,
+                        179.9
+                    ]
                 },
                 rightleg: {
-                    position: [0.0, 8.0, 0.0],
-                    rotation: [`-${MoLang.variable("tcos0")}`, 0.1, 180.1]
+                    position: [
+                        0.0,
+                        8.0,
+                        0.0
+                    ],
+                    rotation: [
+                        "-variable.tcos0",
+                        0.1,
+                        180.1
+                    ]
                 }
             }
         },
@@ -330,10 +498,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftleg: {
-                    rotation: [MoLang.variable("tcos0"), -0.1, -0.1]
+                    rotation: [
+                        "variable.tcos0",
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightleg: {
-                    rotation: [MoLang.variable("tcos0"), 0.1, 0.1]
+                    rotation: [
+                        "variable.tcos0",
+                        0.1,
+                        0.1
+                    ]
                 }
             }
         },
@@ -342,10 +518,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftleg: {
-                    rotation: [0.0, -0.1, -0.1]
+                    rotation: [
+                        0.0,
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightleg: {
-                    rotation: [0.0, 0.1, 0.1]
+                    rotation: [
+                        0.0,
+                        0.1,
+                        0.1
+                    ]
                 }
             }
         },
@@ -353,8 +537,12 @@ export const PlayerAnimation = createRPAnimation({
             idAnimation: "player.riding.root",
             loop: true,
             bones: {
-                root: {
-                    position: [0.0, "variable.riding_y_offset ?? 0.0", 0.0]
+                "root": {
+                    position: [
+                        0.0,
+                        "variable.riding_y_offset ?? 0.0",
+                        0.0
+                    ]
                 }
             }
         },
@@ -363,10 +551,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [-36.0, 0.0, 0.0]
+                    rotation: [
+                        -36.0,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [-36.0, 0.0, 0.0]
+                    rotation: [
+                        -36.0,
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -375,10 +571,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [45.0, 0.0, 0.0]
+                    rotation: [
+                        45.0,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightarm: {
-                    rotation: [45.0, 0.0, 0.0]
+                    rotation: [
+                        45.0,
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -387,10 +591,18 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftleg: {
-                    rotation: ["-81.0 - this", "-18.0 - this", "-this"]
+                    rotation: [
+                        "-81.0 - this",
+                        "-18.0 - this",
+                        "-this"
+                    ]
                 },
                 rightleg: {
-                    rotation: ["-81.0 - this", "18.0 - this", "-this"]
+                    rotation: [
+                        "-81.0 - this",
+                        "18.0 - this",
+                        "-this"
+                    ]
                 }
             }
         },
@@ -399,11 +611,23 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 rightarm: {
-                    rotation: [-20.0, -30.0, -25.0]
+                    rotation: [
+                        -20.0,
+                        -30.0,
+                        -25.0
+                    ]
                 },
                 rightitem: {
-                    position: [-1.0, -3.0, 0.0],
-                    rotation: [0.0, -60.0, -45.0]
+                    position: [
+                        -1.0,
+                        -3.0,
+                        0.0
+                    ],
+                    rotation: [
+                        0.0,
+                        -60.0,
+                        -45.0
+                    ]
                 }
             }
         },
@@ -412,14 +636,22 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftarm: {
-                    rotation: [-20.0, 20.0, 20.0]
+                    rotation: [
+                        -20.0,
+                        20.0,
+                        20.0
+                    ]
                 },
                 leftitem: {
-                    position: [`1.0 + ${MoLang.itemIsCharged()} * 1.5`, `-3.0 + ${MoLang.itemIsCharged()}`, 0.0],
+                    position: [
+                        "1.0 + query.item_is_charged * 1.5",
+                        "-3.0 + query.item_is_charged",
+                        0.0
+                    ],
                     rotation: [
-                        `${MoLang.itemIsCharged()} * 30.0`,
-                        `70.0 - ${MoLang.itemIsCharged()} * 60.0`,
-                        `65.0 - ${MoLang.itemIsCharged()} * 15.0`
+                        "query.item_is_charged * 30.0",
+                        "70.0 - query.item_is_charged * 60.0",
+                        "65.0 - query.item_is_charged * 15.0"
                     ]
                 }
             }
@@ -427,18 +659,26 @@ export const PlayerAnimation = createRPAnimation({
         {
             idAnimation: "player.sleeping",
             loop: true,
-            overridePreviousAnimation: true,
+            "overridePreviousAnimation": true,
             bones: {
-                head: {
-                    rotation: ["30.0 - this", "-this", "-this"]
+                "head": {
+                    rotation: [
+                        "30.0 - this",
+                        "-this",
+                        "-this"
+                    ]
                 },
-                root: {
+                "root": {
                     position: [
-                        `24.0 * ${MoLang.cos(MoLang.bodyYRotation())} * ${MoLang.cos(MoLang.sleepRotation())} - 24.0 * ${MoLang.sin(MoLang.bodyYRotation())} * ${MoLang.sin(MoLang.sleepRotation())}`,
+                        "24.0 * math.cos(query.body_y_rotation) * math.cos(query.sleep_rotation) - 24.0 * math.sin(query.body_y_rotation) * math.sin(query.sleep_rotation)",
                         0.0,
-                        `24.0 * ${MoLang.cos(MoLang.bodyYRotation())} * ${MoLang.sin(MoLang.sleepRotation())} + 24.0 * ${MoLang.sin(MoLang.bodyYRotation())} * ${MoLang.cos(MoLang.sleepRotation())}`
+                        "24.0 * math.cos(query.body_y_rotation) * math.sin(query.sleep_rotation) + 24.0 * math.sin(query.body_y_rotation) * math.cos(query.sleep_rotation)"
                     ],
-                    rotation: [-90.0, `270.0 - ${MoLang.sleepRotation()} - ${MoLang.bodyYRotation()}`, 0.0]
+                    rotation: [
+                        -90.0,
+                        "270.0 - query.sleep_rotation - query.body_y_rotation",
+                        0.0
+                    ]
                 }
             }
         },
@@ -447,26 +687,58 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 body: {
-                    position: [0.0, -2.0, 0.0]
+                    position: [
+                        0.0,
+                        -2.0,
+                        0.0
+                    ]
                 },
-                head: {
-                    position: [0.0, -1.0, 0.0]
+                "head": {
+                    position: [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ]
                 },
                 leftarm: {
-                    rotation: [-5.7, 0.0, 0.0]
+                    rotation: [
+                        -5.7,
+                        0.0,
+                        0.0
+                    ]
                 },
                 leftleg: {
-                    rotation: [-28.0, -0.1, -0.1]
+                    rotation: [
+                        -28.0,
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightarm: {
-                    rotation: [-5.7, 0.0, 0.0]
+                    rotation: [
+                        -5.7,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightleg: {
-                    rotation: [-28.0, 0.1, 0.1]
+                    rotation: [
+                        -28.0,
+                        0.1,
+                        0.1
+                    ]
                 },
-                root: {
-                    position: [0.0, 1.25, 9.0],
-                    rotation: ["28.0 - this", 0.0, 0.0]
+                "root": {
+                    position: [
+                        0.0,
+                        1.25,
+                        9.0
+                    ],
+                    rotation: [
+                        "28.0 - this",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
@@ -475,109 +747,217 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 body: {
-                    position: [0.0, -2.0, 0.0]
+                    position: [
+                        0.0,
+                        -2.0,
+                        0.0
+                    ]
                 },
-                head: {
-                    position: [0.0, -1.0, 0.0],
-                    rotation: [-28.0, 0.0, 0.0]
+                "head": {
+                    position: [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    rotation: [
+                        -28.0,
+                        0.0,
+                        0.0
+                    ]
                 },
                 leftarm: {
-                    rotation: [-5.7, 0.0, 0.0]
+                    rotation: [
+                        -5.7,
+                        0.0,
+                        0.0
+                    ]
                 },
                 leftleg: {
-                    rotation: [28.0, -0.1, -0.1]
+                    rotation: [
+                        28.0,
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightarm: {
-                    rotation: [-5.7, 0.0, 0.0]
+                    rotation: [
+                        -5.7,
+                        0.0,
+                        0.0
+                    ]
                 },
                 rightleg: {
-                    rotation: [28.0, 0.1, 0.1]
+                    rotation: [
+                        28.0,
+                        0.1,
+                        0.1
+                    ]
                 },
-                root: {
-                    position: [0.0, 1.25, -8.0],
-                    rotation: ["-28.0 - this", 0.0, 0.0]
+                "root": {
+                    position: [
+                        0.0,
+                        1.25,
+                        -8.0
+                    ],
+                    rotation: [
+                        "-28.0 - this",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
         {
             idAnimation: "player.swim",
-            animationLength: 1.3,
+            "animationLength": 1.3,
             loop: true,
-            overridePreviousAnimation: true,
+            "overridePreviousAnimation": true,
             bones: {
                 leftarm: {
                     rotation: {
-                        "0": [0.0, 180.0, 180.0],
-                        "0.7": [0.0, 180.0, 287.2],
-                        "1.1": [90.0, 180.0, 180.0],
-                        "1.3": [0.0, 180.0, 180.0]
+                        "0": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ],
+                        "0.7": [
+                            0.0,
+                            180.0,
+                            287.2
+                        ],
+                        "1.1": [
+                            90.0,
+                            180.0,
+                            180.0
+                        ],
+                        "1.3": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ]
                     }
                 },
                 rightarm: {
                     rotation: {
-                        "0": [0.0, 180.0, -180.0],
-                        "0.7": [0.0, 180.0, -287.2],
-                        "1.1": [90.0, 180.0, -180.0],
-                        "1.3": [0.0, 180.0, -180.0]
+                        "0": [
+                            0.0,
+                            180.0,
+                            -180.0
+                        ],
+                        "0.7": [
+                            0.0,
+                            180.0,
+                            -287.2
+                        ],
+                        "1.1": [
+                            90.0,
+                            180.0,
+                            -180.0
+                        ],
+                        "1.3": [
+                            0.0,
+                            180.0,
+                            -180.0
+                        ]
                     }
                 },
-                root: {
+                "root": {
                     position: [
                         0.0,
-                        `(${MoLang.sin(MoLang.targetXRotation())} * 17.0 + 5.0) * ${MoLang.variable("swim_amount")}`,
-                        `(${MoLang.cos(MoLang.targetXRotation())} * 17.0) * ${MoLang.variable("swim_amount")}`
+                        "(math.sin(query.target_x_rotation) * 17.0 + 5.0) * variable.swim_amount",
+                        "(math.cos(query.target_x_rotation) * 17.0) * variable.swim_amount"
                     ],
-                    rotation: [`${MoLang.variable("swim_amount")} * (90 + ${MoLang.targetXRotation()})`, 0.0, 0.0]
+                    rotation: [
+                        "variable.swim_amount * (90 + query.target_x_rotation)",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
         {
             idAnimation: "player.swim.no_right_arm",
-            animationLength: 1.3,
+            "animationLength": 1.3,
             loop: true,
-            overridePreviousAnimation: true,
+            "overridePreviousAnimation": true,
             bones: {
                 leftarm: {
                     rotation: {
-                        "0": [0.0, 180.0, 180.0],
-                        "0.7": [0.0, 180.0, 287.2],
-                        "1.1": [90.0, 180.0, 180.0],
-                        "1.3": [0.0, 180.0, 180.0]
+                        "0": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ],
+                        "0.7": [
+                            0.0,
+                            180.0,
+                            287.2
+                        ],
+                        "1.1": [
+                            90.0,
+                            180.0,
+                            180.0
+                        ],
+                        "1.3": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ]
                     }
                 },
-                root: {
+                "root": {
                     position: [
                         0.0,
-                        `(${MoLang.sin(MoLang.targetXRotation())} * 17.0 + 5.0) * ${MoLang.variable("swim_amount")}`,
-                        `(${MoLang.cos(MoLang.targetXRotation())} * 17.0) * ${MoLang.variable("swim_amount")}`
+                        "(math.sin(query.target_x_rotation) * 17.0 + 5.0) * variable.swim_amount",
+                        "(math.cos(query.target_x_rotation) * 17.0) * variable.swim_amount"
                     ],
-                    rotation: [`${MoLang.variable("swim_amount")} * (90 + ${MoLang.targetXRotation()})`, 0.0, 0.0]
+                    rotation: [
+                        "variable.swim_amount * (90 + query.target_x_rotation)",
+                        0.0,
+                        0.0
+                    ]
                 }
             }
         },
         {
             idAnimation: "player.swim.legs",
             loop: true,
-            overridePreviousAnimation: true,
+            "overridePreviousAnimation": true,
             bones: {
                 leftleg: {
-                    rotation: [`math.lerp(0.0, math.cos(${MoLang.lifeTime()} * 390.0 + 180.0) * 17.2, variable.swim_amount)`, -0.1, -0.1]
+                    rotation: [
+                        "math.lerp(0.0, math.cos(query.life_time * 390.0 + 180.0) * 17.2, variable.swim_amount)",
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightleg: {
-                    rotation: [`math.lerp(0.0, math.cos(${MoLang.lifeTime()} * 390.0) * 17.2, variable.swim_amount)`, 0.1, 0.1]
+                    rotation: [
+                        "math.lerp(0.0, math.cos(query.life_time * 390.0) * 17.2, variable.swim_amount)",
+                        0.1,
+                        0.1
+                    ]
                 }
             }
         },
         {
             idAnimation: "player.swim.legs.single",
             loop: true,
-            overridePreviousAnimation: true,
+            "overridePreviousAnimation": true,
             bones: {
                 leftleg: {
-                    rotation: [`math.lerp(0.0, math.cos(${MoLang.lifeTime()} * 390.0) * 17.2, variable.swim_amount)`, -0.1, -0.1]
+                    rotation: [
+                        "math.lerp(0.0, math.cos(query.life_time * 390.0) * 17.2, variable.swim_amount)",
+                        -0.1,
+                        -0.1
+                    ]
                 },
                 rightleg: {
-                    rotation: [`math.lerp(0.0, math.cos(${MoLang.lifeTime()} * 390.0) * 17.2, variable.swim_amount)`, 0.1, 0.1]
+                    rotation: [
+                        "math.lerp(0.0, math.cos(query.life_time * 390.0) * 17.2, variable.swim_amount)",
+                        0.1,
+                        0.1
+                    ]
                 }
             }
         },
@@ -586,78 +966,150 @@ export const PlayerAnimation = createRPAnimation({
             loop: true,
             bones: {
                 leftleg: {
-                    rotation: [0.0, -0.1, -0.1]
-                },
-                rightleg: {
-                    rotation: [0.0, 0.1, 0.1]
-                }
-            }
-        },
-        {
-            idAnimation: "player.crawl",
-            animTimeUpdate: `${MoLang.modifiedDistanceMoved()} / 15.0`,
-            animationLength: 1.3,
-            loop: true,
-            overridePreviousAnimation: true,
-            bones: {
-                leftarm: {
-                    rotation: {
-                        "0": [0.0, 180.0, 180.0],
-                        "0.7": [0.0, 180.0, 287.2],
-                        "1.1": [90.0, 180.0, 180.0],
-                        "1.3": [0.0, 180.0, 180.0]
-                    }
-                },
-                rightarm: {
-                    rotation: {
-                        "0": [0.0, 180.0, -180.0],
-                        "0.7": [0.0, 180.0, -287.2],
-                        "1.1": [90.0, 180.0, -180.0],
-                        "1.3": [0.0, 180.0, -180.0]
-                    }
-                },
-                root: {
-                    position: [0.0, `5.0 * ${MoLang.variable("swim_amount")}`, `17.0 * ${MoLang.variable("swim_amount")}`],
-                    rotation: [`${MoLang.variable("swim_amount")} * 90`, 0.0, 0.0]
-                }
-            }
-        },
-        {
-            idAnimation: "player.crawl.no_right_arm",
-            animTimeUpdate: `${MoLang.modifiedDistanceMoved()} / 15.0`,
-            animationLength: 1.3,
-            loop: true,
-            overridePreviousAnimation: true,
-            bones: {
-                leftarm: {
-                    rotation: {
-                        "0": [0.0, 180.0, 180.0],
-                        "0.7": [0.0, 180.0, 287.2],
-                        "1.1": [90.0, 180.0, 180.0],
-                        "1.3": [0.0, 180.0, 180.0]
-                    }
-                },
-                root: {
-                    position: [0.0, `5.0 * ${MoLang.variable("swim_amount")}`, `17.0 * ${MoLang.variable("swim_amount")}`],
-                    rotation: [`${MoLang.variable("swim_amount")} * 90`, 0.0, 0.0]
-                }
-            }
-        },
-        {
-            idAnimation: "player.crawl.legs",
-            loop: true,
-            overridePreviousAnimation: true,
-            bones: {
-                leftleg: {
                     rotation: [
-                        `math.lerp(0.0, math.cos(${MoLang.modifiedDistanceMoved()} * 30.0 + 180.0) * 17.2, variable.swim_amount)`,
+                        0.0,
                         -0.1,
                         -0.1
                     ]
                 },
                 rightleg: {
                     rotation: [
-                        `math.lerp(0.0, math.cos(${MoLang.modifiedDistanceMoved()} * 30.0) * 17.2, variable.swim_amount)`,
+                        0.0,
+                        0.1,
+                        0.1
+                    ]
+                }
+            }
+        },
+        {
+            idAnimation: "player.crawl",
+            "animTimeUpdate": "query.modified_distance_moved / 15.0",
+            "animationLength": 1.3,
+            loop: true,
+            "overridePreviousAnimation": true,
+            bones: {
+                leftarm: {
+                    rotation: {
+                        "0": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ],
+                        "0.7": [
+                            0.0,
+                            180.0,
+                            287.2
+                        ],
+                        "1.1": [
+                            90.0,
+                            180.0,
+                            180.0
+                        ],
+                        "1.3": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ]
+                    }
+                },
+                rightarm: {
+                    rotation: {
+                        "0": [
+                            0.0,
+                            180.0,
+                            -180.0
+                        ],
+                        "0.7": [
+                            0.0,
+                            180.0,
+                            -287.2
+                        ],
+                        "1.1": [
+                            90.0,
+                            180.0,
+                            -180.0
+                        ],
+                        "1.3": [
+                            0.0,
+                            180.0,
+                            -180.0
+                        ]
+                    }
+                },
+                "root": {
+                    position: [
+                        0.0,
+                        "5.0 * variable.swim_amount",
+                        "17.0 * variable.swim_amount"
+                    ],
+                    rotation: [
+                        "variable.swim_amount * 90",
+                        0.0,
+                        0.0
+                    ]
+                }
+            }
+        },
+        {
+            idAnimation: "player.crawl.no_right_arm",
+            "animTimeUpdate": "query.modified_distance_moved / 15.0",
+            "animationLength": 1.3,
+            loop: true,
+            "overridePreviousAnimation": true,
+            bones: {
+                leftarm: {
+                    rotation: {
+                        "0": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ],
+                        "0.7": [
+                            0.0,
+                            180.0,
+                            287.2
+                        ],
+                        "1.1": [
+                            90.0,
+                            180.0,
+                            180.0
+                        ],
+                        "1.3": [
+                            0.0,
+                            180.0,
+                            180.0
+                        ]
+                    }
+                },
+                "root": {
+                    position: [
+                        0.0,
+                        "5.0 * variable.swim_amount",
+                        "17.0 * variable.swim_amount"
+                    ],
+                    rotation: [
+                        "variable.swim_amount * 90",
+                        0.0,
+                        0.0
+                    ]
+                }
+            }
+        },
+        {
+            idAnimation: "player.crawl.legs",
+            loop: true,
+            "overridePreviousAnimation": true,
+            bones: {
+                leftleg: {
+                    rotation: [
+                        "math.lerp(0.0, math.cos(query.modified_distance_moved * 30.0 + 180.0) * 17.2, variable.swim_amount)",
+                        -0.1,
+                        -0.1
+                    ]
+                },
+                rightleg: {
+                    rotation: [
+                        "math.lerp(0.0, math.cos(query.modified_distance_moved * 30.0) * 17.2, variable.swim_amount)",
                         0.1,
                         0.1
                     ]

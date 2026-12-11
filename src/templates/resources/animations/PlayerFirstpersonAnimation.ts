@@ -91,7 +91,7 @@ export const PlayerFirstpersonAnimation = createRPAnimation({
             loop: true,
             bones: {
                 rightitem: {
-                    position: [`${MoLang.getEquippedItemName("off_hand")} == 'shield' ? -4.0 : 0.0`, 0.0, 0.0]
+                    position: ["q.get_equipped_item_name('off_hand') == 'shield' ? -4.0 : 0.0", 0.0, 0.0]
                 }
             }
         },
@@ -261,7 +261,7 @@ export const PlayerFirstpersonAnimation = createRPAnimation({
                 leftarm: {
                     position: [
                         0.0,
-                        `(${MoLang.getEquippedItemName("off_hand")} == 'filled_map' || ${MoLang.getEquippedItemName("off_hand")} == 'shield') ? 0.0 : -10.0 * (1.0 - ${MoLang.context("player_offhand_arm_height")})`,
+                        "(q.get_equipped_item_name('off_hand') == 'filled_map' || q.get_equipped_item_name('off_hand') == 'shield') ? 0.0 : -10.0 * (1.0 - c.player_offhand_arm_height)",
                         0.0
                     ]
                 },
@@ -280,7 +280,7 @@ export const PlayerFirstpersonAnimation = createRPAnimation({
                 rightarm: {
                     position: [
                         0.0,
-                        `${MoLang.getEquippedItemName("off_hand")} != 'shield' ? -10.0 * (1.0 - ${MoLang.variable("player_arm_height")}) : 0.0`,
+                        "q.get_equipped_item_name('off_hand') != 'shield' ? -10.0 * (1.0 - v.player_arm_height) : 0.0",
                         0.0
                     ]
                 }

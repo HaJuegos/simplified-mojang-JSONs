@@ -4,7 +4,7 @@ import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla de controladores de animación para la sobreescritura de los mismos. Sus datos base ya están definidos.
- * @author HaJuegos - 29-10-2026
+ * @author HaJuegos - 10-12-2026
  */
 export const BeeAnimationControllers = createRPAnimController({
     animControllers: [
@@ -14,7 +14,7 @@ export const BeeAnimationControllers = createRPAnimController({
             states: {
                 default: {
                     transitions: [
-                        { dripping: MoLang.property("minecraft:has_nectar") }
+                        { dripping: MoLang.isPowered() }
                     ]
                 },
                 dripping: {
@@ -22,7 +22,7 @@ export const BeeAnimationControllers = createRPAnimController({
                         { effect: "nectar_dripping" }
                     ],
                     transitions: [
-                        { default: `!${MoLang.property("minecraft:has_nectar")}` }
+                        { default: `!${MoLang.isPowered()}` }
                     ]
                 }
             }

@@ -5,7 +5,6 @@ import { EntityFilter } from "../../../types/EntityFilters";
 interface BehaviorSendEventData extends BPComponent {
     priority: number;
     castDuration?: number;
-    lookAtTarget?: boolean;
     eventChoices?: SendEventTypes[];
 }
 

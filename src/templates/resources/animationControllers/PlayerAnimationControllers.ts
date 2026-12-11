@@ -209,10 +209,10 @@ export const PlayerAnimationControllers = createRPAnimController({
                             "attack.rotations": `${MoLang.variable("attack_time")} >= 0.0 && !${MoLang.variable("melee_spear_equipped")}`
                         },
                         {
-                            shield_block_main_hand: `${MoLang.blocking()} && ${MoLang.getEquippedItemName("off_hand")} != 'shield' && ${MoLang.getEquippedItemName()} == 'shield'`
+                            shield_block_main_hand: `${MoLang.blocking()} && query.get_equipped_item_name('off_hand') != 'shield' && ${MoLang.getEquippedItemName()} == 'shield'`
                         },
                         {
-                            shield_block_off_hand: `${MoLang.blocking()} && ${MoLang.getEquippedItemName("off_hand")} == 'shield'`
+                            shield_block_off_hand: `${MoLang.blocking()} && query.get_equipped_item_name('off_hand') == 'shield'`
                         },
                         { crossbow_controller: `${MoLang.getEquippedItemName()} == 'crossbow'` },
                         {
