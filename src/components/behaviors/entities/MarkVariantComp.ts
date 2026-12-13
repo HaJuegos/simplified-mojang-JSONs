@@ -1,9 +1,11 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-interface MarkVariantData extends BPComponent {
+interface MarkVariantParams extends BPComponent {
     value: number;
 }
+
+type MarkVariantData = number | MarkVariantParams;
 
 export class SetMarkVariant extends BehaviorEntityComponentBuilder<MarkVariantData, "minecraft:mark_variant"> {
     /**
@@ -14,6 +16,10 @@ export class SetMarkVariant extends BehaviorEntityComponentBuilder<MarkVariantDa
      * @public
      */
     public constructor (params: MarkVariantData) {
-        super("minecraft:mark_variant", params);
+        const finalInput: MarkVariantData = typeof params === "number" ? {
+            value: params
+        } : params;
+
+        super("minecraft:mark_variant", finalInput);
     }
 }

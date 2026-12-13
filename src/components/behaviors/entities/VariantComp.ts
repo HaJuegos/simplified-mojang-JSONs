@@ -1,9 +1,11 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-interface VariantData extends BPComponent {
+interface VariantParams extends BPComponent {
     value: number;
 }
+
+type VariantData = number | VariantParams;
 
 export class SetVariant extends BehaviorEntityComponentBuilder<VariantData, "minecraft:variant"> {
     /**
@@ -14,6 +16,10 @@ export class SetVariant extends BehaviorEntityComponentBuilder<VariantData, "min
      * @public
      */
     public constructor (params: VariantData) {
-        super("minecraft:variant", params);
+        const finalInput: VariantData = typeof params === "number" ? {
+            value: params
+        } : params;
+
+        super("minecraft:variant", finalInput);
     }
 }
