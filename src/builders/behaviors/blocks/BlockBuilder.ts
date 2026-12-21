@@ -15,7 +15,7 @@ export class BehaviorBlockBuilder {
      * @readonly
      * @private
      */
-    private readonly blockVersion: string = "1.26.50";
+    private readonly blockVersion: string = "1.26.70";
 
     /**
      * ID del bloque a crear en cuestion.

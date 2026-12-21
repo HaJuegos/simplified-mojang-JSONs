@@ -300,12 +300,6 @@ interface ScriptsParamsAnim<
     preAnimation?: (string | MoLangValue)[];
 
     /**
-     * (Opcional) Valores en MoLang a ejecutar cuando el Attachable sea visible.
-     * @type {?(string | MoLangValue)[]}
-     */
-    initialize?: (string | MoLangValue)[];
-
-    /**
      * (Opcional) Lista de animaciones a ejecutar cuando el Attachable sea visible.
      * @type {?NoInfer<TAnimations>[]}
      */

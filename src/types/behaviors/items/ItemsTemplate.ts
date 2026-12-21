@@ -17,7 +17,9 @@ export type {
  * @author HaJuegos - 13-10-2026
  */
 export enum ItemsFormatVersionList {
-    MostRecent = "1.26.50",
+    MostRecent = "1.26.70",
+    V1_26_60 = "1.26.60",
+    V1_26_50 = "1.26.50",
     V1_26_30 = "1.26.30",
     V1_21_100 = "1.21.100",
     V1_21_80 = "1.21.80",
