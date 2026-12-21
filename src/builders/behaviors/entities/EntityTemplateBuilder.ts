@@ -1,3 +1,4 @@
+import { BPEntityEvents } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntitiesTemplateDef, BPEntitiesTemplateOverride, BPEntityComponent, BPEntityComponentsMap, BPEntityDefaultEventsNames, BPEntityEventsMap, BPEntityGroupCompsList, GroupNames, LooseEvents, LoseDefinition, LoseOver } from "../../../types/behaviors/entities/EntitiesTemplate";
 import { BehaviorEntityBuilder } from "./EntityBuilder";
 
@@ -193,10 +194,41 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
             }
         }
 
+        const baseUpgrades = over.clearAllData ? {} : this.patchMap<BPEntityEvents>(def.upgrades ?? {}, over.upgrades, `${where} upgrades`);
+        const upgrades = { ...baseUpgrades } as LooseEvents;
+
+        if (!over.clearAllData) {
+            for (const [name, mask] of Object.entries(over.remove?.upgrades ?? {})) {
+                if (!(name in upgrades)) {
+                    throw new Error(`${where} remove.upgrades: el upgrade "${name}" no existe en la plantilla base.`);
+                }
+
+                const res = mask === true || Object.keys(mask as object).length == 0 ? this.removedList : this.prune(upgrades[name], mask);
+
+                if (res === this.removedList) {
+                    delete upgrades[name];
+                } else {
+                    upgrades[name] = res as LooseEvents[string];
+                }
+            }
+        }
+
+        for (const [name, upgrade] of Object.entries(over.add?.upgrades ?? {})) {
+            if (!over.clearAllData && name in upgrades) {
+                const seq = (e: any) => (Object.keys(e).length == 1 && Array.isArray(e.sequence)) ? e.sequence : [e];
+
+                upgrades[name] = { sequence: [...seq(upgrades[name]), ...seq(upgrade)] } as LooseEvents[string];
+            } else {
+                upgrades[name] = upgrade;
+            }
+        }
+
+        this.validateEvents(upgrades, Object.keys(compsGroups), where, !def.id.startsWith("minecraft:"));
         this.validateEvents(events, Object.keys(compsGroups), where, !def.id.startsWith("minecraft:"));
         this.setDefaultComponents(Object.values(comps));
         this.setDefaultComponentGroups(Object.fromEntries(Object.entries(compsGroups).map(([id, g]) => [id, Object.values(g)])));
         this.setDefaultEvents(events);
+        this.setUpgradesEvents(upgrades);
     }
 
     /**
@@ -545,12 +577,13 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
 export function createBPEntity<
     const Comps extends readonly BPEntityComponent[],
     const CG extends BPEntityGroupCompsList,
-    Ev extends BPEntityEventsMap<GroupNames<CG>>
->(def: BPEntitiesTemplateDef<Comps, CG, Ev>) {
+    Ev extends BPEntityEventsMap<GroupNames<CG>>,
+    const Up extends BPEntityEventsMap<GroupNames<CG>>
+>(def: BPEntitiesTemplateDef<Comps, CG, Ev, Up>) {
     return <
         const AC extends readonly BPEntityComponent[] = [],
         const AG extends BPEntityGroupCompsList = {}
-    >(over: BPEntitiesTemplateOverride<Comps, CG, Ev, AC, AG> = {}): FinalEntityBuilderTemplate => {
+    >(over: BPEntitiesTemplateOverride<Comps, CG, Ev, AC, AG, Up> = {}): FinalEntityBuilderTemplate => {
         return new FinalEntityBuilderTemplate(def as unknown as LoseDefinition, over as unknown as LoseOver);
     };
 }

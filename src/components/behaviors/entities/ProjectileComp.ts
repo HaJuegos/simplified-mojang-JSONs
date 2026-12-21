@@ -8,7 +8,6 @@ interface ProjectileData extends BPComponent {
     anchor?: "origin" | "eye_height" | "middle";
     angleOffset?: number;
     catchFire?: boolean;
-    spreadFire?: false;
     critParticleOnHurt?: boolean;
     destroyOnHurt?: boolean;
     gravity?: number;
@@ -37,13 +36,17 @@ interface ProjectileData extends BPComponent {
     stopOnHurt?: boolean;
     uncertaintyBase?: number;
     uncertaintyMultiplier?: number;
+    hitWater?: boolean;
 }
 
 interface OnHitTypes {
     arrowEffect?: {
         applyEffectToBlockingTargets: boolean;
     },
-    catchFire?: {};
+    catchFire?: {
+        fireAffectedByGriefing?: boolean;
+        onFireTime?: number;
+    };
     definitionEvent?: DefinitionEventOnHitTypes;
     douseFire?: {};
     freezeOnHit?: FreezeOnHitTypes;
@@ -56,7 +59,9 @@ interface OnHitTypes {
     removeOnHit?: {};
     spawnAoeCloud?: SpawnCloudTypes;
     spawnChance?: SpawnChanceTypes;
-    stickInGround?: {};
+    stickInGround?: {
+        shakeTime?: number;
+    };
     teleportOwner?: {};
     thrownPotionEffect?: {};
     windBurstOnHit?: {};
@@ -89,6 +94,7 @@ interface HurtOwnerTypes {
 }
 
 interface ImpactDamageTypes {
+    scaleDamageWithDifficulty?: boolean;
     applyKnockbackToBlockingTargets?: boolean;
     catchFire?: boolean;
     ceilPreCriticalDamage?: boolean;

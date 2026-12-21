@@ -17,6 +17,7 @@ interface BehaviorTimerFlagThreeData extends BPComponent {
     };
     onEnd?: string | EntityFilterTrigger | EntityFilterTrigger[];
     onStart?: string | EntityFilterTrigger | EntityFilterTrigger[];
+    triggerOnEndWhenInterrupted?: boolean;
 }
 
 export class SetBehaviorTimerFlagThree extends BehaviorEntityComponentBuilder<BehaviorTimerFlagThreeData, "minecraft:behavior.timer_flag_3"> {

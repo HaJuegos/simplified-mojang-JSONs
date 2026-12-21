@@ -96,7 +96,23 @@ export class FinalRPEntityTemplateBuilder extends ResourceEntityBuilder {
         }
 
         if (Array.isArray(base) && Array.isArray(rm)) {
-            return base.filter(item => !rm.includes(item)) as T;
+            const names = new Set<unknown>();
+
+            for (const r of rm) {
+                if (this.isObj(r)) {
+                    Object.keys(r).forEach(k => names.add(k));
+                } else {
+                    names.add(r);
+                }
+            }
+
+            return base.filter(item => {
+                if (names.has(item)) {
+                    return false;
+                }
+
+                return !(this.isObj(item) && Object.keys(item).some(k => names.has(k)));
+            }) as T;
         }
 
         if (!this.isObj(base) || !this.isObj(rm)) {

@@ -3,7 +3,7 @@ import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/block
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface DestructibleByMiningParams extends BPComponent {
-    secondsToDestroy?: number;
+    baseTimeToDestroy: number;
     itemSpecificSpeeds?: ItemsDataSpeedParams[];
 }
 

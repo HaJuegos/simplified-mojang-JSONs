@@ -1,6 +1,6 @@
 import type * as vanilla from '@minecraft/vanilla-data';
 
-import { BPAnimationScriptEntities, BPEntityEvents, BPEntityOptionalParams, BPPropertiesEntities, FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
+import { BPAnimationScriptEntities, BPEntityEvents, BPEntityOptionalParams, BPEntityVersion, BPPropertiesEntities, FormatVersionEntities, SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { MoLangValue } from '../../../types/MoLang';
 import { BPEntityFile } from '../../../types/behaviors/entities/EntitiesComps';
 import { BehaviorEntityComponentBuilder } from './EntityCompsBuilder';
@@ -72,6 +72,14 @@ export class BehaviorEntityBuilder {
     private isExperimental?: boolean;
 
     /**
+     * (Opcional) Parametro que establece si esta entidad debe limpiar sus IA Goals cuando un componente cambia.
+     * @type {?boolean}
+     * @author HaJuegos - 20-12-2026
+     * @private
+     */
+    private clearBehaviorsOnComponentChanges?: boolean;
+
+    /**
      * (Opcional) Grupo de entidades a la cual pertenecera esta entidad en cuestion.
      * @type {?SpawnCategoryEntities}
      * @author HaJuegos - 16-09-2026
@@ -96,6 +104,14 @@ export class BehaviorEntityBuilder {
     private properties?: Record<string, BPPropertiesEntities>;
 
     /**
+     * (Opcional) Lista de actualizaciones por evento que tiene la entidad en cuestion a crear o modificar.
+     * @type {?Record<string, BPEntityEvents>}
+     * @author HaJuegos - 20-12-2026
+     * @private
+     */
+    private upgrades?: Record<string, BPEntityEvents>;
+
+    /**
      * (Opcional) Componentes estaticos de la entidad a crear en cuestion.
      * @type {?BehaviorEntityComponentBuilder<any>[]}
      * @author HaJuegos - 23-09-2026
@@ -118,6 +134,14 @@ export class BehaviorEntityBuilder {
      * @private
      */
     private events?: Record<string, BPEntityEvents>;
+
+    /**
+     * (Opcional) Lista de versionamientos de la entidad a crear o modificar en cuestion.
+     * @type {?BPEntityVersion}
+     * @author HaJuegos - 20-12-2026
+     * @private
+     */
+    private entityVersion?: BPEntityVersion;
 
     /**
      * Eventos y parametros iniciales de la clase cuando es llamada o inicializada.
@@ -216,6 +240,19 @@ export class BehaviorEntityBuilder {
     }
 
     /**
+     * Metodo principal que registra la lista de actualizaciones que va a tener la entidad a modificar o crear en cuestion.
+     * @param {Record<string, BPEntityEvents>} upgrades Lista en concreto a añadir.
+     * @returns {this} Devuelve la misma entidad debido a que es un metodo de propiedades.
+     * @author HaJuegos - 20-12-2026
+     * @protected
+     */
+    protected setUpgradesEvents(upgrades: Record<string, BPEntityEvents>): this {
+        this.upgrades = upgrades;
+
+        return this;
+    }
+
+    /**
      * Metodo principal y final que transforma toda la logica final compilada en un JSON de solo lectura, ya sea en Object o en texto.
      * @param {?boolean} [stringify] (Opcional) Parametro opcional que cambia si el formato del JSON final sera en forma de objecto de solo lectura o en texto.
      * @returns {string | object} Devuelve el objecto de solo lectura o el json en formato de texto.
@@ -246,7 +283,8 @@ export class BehaviorEntityBuilder {
             spawn_category: this.spawnCategory,
             is_summonable: this.isSummonable,
             is_spawnable: this.isSpawneable,
-            is_experimental: this.isExperimental
+            is_experimental: this.isExperimental,
+            ...(this.clearBehaviorsOnComponentChanges != undefined && { clear_behaviors_on_component_changes: this.clearBehaviorsOnComponentChanges }),
         };
 
         if (Object.keys(planeAnimations).length > 0) {
@@ -283,6 +321,17 @@ export class BehaviorEntityBuilder {
             description.properties = formattedProperties;
         }
 
+        if (this.entityVersion) {
+            description.entity_version = {
+                ...(this.entityVersion.upgrades && {
+                    upgrades: this.entityVersion.upgrades.map((upgrade) => ({
+                        upgrade_to: upgrade.upgradeTo,
+                        name: upgrade.name
+                    }))
+                })
+            };
+        }
+
         const componentsObj = this.components ? this.convertComps(this.components) : undefined;
         const componentGroupsObj = this.componentGroups ? Object.fromEntries(Object.entries(this.componentGroups).map(([id, comps]) => [id, this.convertComps(comps)])) : undefined;
 
@@ -291,9 +340,23 @@ export class BehaviorEntityBuilder {
             ...(this.useBetaFeatures != undefined && { use_beta_features: this.useBetaFeatures }),
             'minecraft:entity': {
                 description,
-                ...(componentGroupsObj && Object.keys(componentGroupsObj).length > 0 && { component_groups: componentGroupsObj }),
-                ...(componentsObj && Object.keys(componentsObj).length > 0 && { components: componentsObj }),
-                ...(this.events && Object.keys(this.events).length > 0 && { events: Object.fromEntries(Object.entries(this.events).map(([name, event]) => [name, SnakeCase.deepSnakeCase(event)])) })
+                ...(this.upgrades && Object.keys(this.upgrades).length > 0 && {
+                    upgrades: Object.fromEntries(
+                        Object.entries(this.upgrades).map(([name, event]) => [
+                            name,
+                            SnakeCase.deepSnakeCase(event)
+                        ])
+                    )
+                }),
+                ...(componentGroupsObj && Object.keys(componentGroupsObj).length > 0 && {
+                    component_groups: componentGroupsObj
+                }),
+                ...(componentsObj && Object.keys(componentsObj).length > 0 && {
+                    components: componentsObj
+                }),
+                ...(this.events && Object.keys(this.events).length > 0 && {
+                    events: Object.fromEntries(Object.entries(this.events).map(([name, event]) => [name, SnakeCase.deepSnakeCase(event)]))
+                })
             }
         });
 

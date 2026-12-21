@@ -6,27 +6,29 @@ type CullingLayersVanillaTypes = "minecraft:culling_layer.leaves" | "minecraft:c
 
 type CullingShapesVanillaTypes = "minecraft:empty" | "minecraft:unit_cube" | (string & {});
 
+type GeometryVanillaTypes = "minecraft:geometry.cross" | "minecraft:geometry.full_block" | "minecraft:geometry.full_block_v1" | "minecraft:geometry.icicle_base" | "minecraft:geometry.shelf_mushroom_large" | "minecraft:geometry.shelf_mushroom_small" | "minecraft:geometry.straw_bed_foot" | "minecraft:geometry.straw_bed_head" | "minecraft:geometry.disc_press" | (string & {});
+
+type TintsVanillaTypes = "birch_foliage" | "default_foliage" | "dry_foliage" | "evergreen_foliage" | "grass" | "water" | "none" | (string & {});
+
+type RenderMehodsList = "alpha_test" | "alpha_test_single_sided" | "blend" | "blend_to_opaque" | "alpha_test_to_opaque" | "alpha_test_single_sided_to_opaque" | "double_sided" | "opaque";
+
 interface GeometryParams {
-    identifier: string;
-    boneVisibility?: Record<string, string | MoLangValue | boolean | number>,
+    identifier: GeometryVanillaTypes;
+    boneVisibility?: Record<string, string | MoLangValue | boolean | number>;
     culling?: string;
     cullingLayer?: CullingLayersVanillaTypes;
     cullingShape?: CullingShapesVanillaTypes;
     nWayVisualRotation?: {
-        x: string;
-        y: string;
-        z: string;
+        x?: string;
+        y?: string;
+        z?: string;
     };
-    uvLock?: boolean;
+    uvLock?: boolean | string[];
 }
 
-type TintsVanillaTypes = "birch_foliage" | "default_foliage" | "dry_foliage" | "evergreen_foliage" | "grass" | "water" | (string & {});
-
-type RenderMehodsList = "alpha_test" | "alpha_test_single_sided" | "blend" | "double_sided" | "opaque";
-
-interface MaterialParams {
+interface MaterialObject {
     alphaMaskedTint?: boolean;
-    ambientOcclusion?: number;
+    ambientOcclusion?: boolean | number;
     faceDimming?: boolean;
     isotropic?: boolean;
     renderMethod?: RenderMehodsList;
@@ -34,8 +36,10 @@ interface MaterialParams {
     tintMethod?: TintsVanillaTypes;
 }
 
+type MaterialParams = string | MaterialObject;
+
 interface EmbeddedVisualData extends BPComponent {
-    geometry: string | GeometryParams;
+    geometry: GeometryVanillaTypes | GeometryParams;
     materialInstances: Record<string, MaterialParams>;
 }
 

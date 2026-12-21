@@ -77,7 +77,7 @@ export class ResourceAttachableBuilder {
     protected convertToJSON(stringify: true): string;
     protected convertToJSON(stringify?: false): Record<string, unknown>;
     protected convertToJSON(stringify?: boolean): string | Record<string, unknown> {
-        const { scripts, spawnEgg, ...rest } = this.attachableData ?? {};
+        const { scripts, spawnEgg, animationControllers, ...rest } = this.attachableData ?? {};
 
         const preAttach = {
             format_version: this.attachableVersion,
@@ -85,8 +85,15 @@ export class ResourceAttachableBuilder {
                 description: {
                     identifier: this.idAttach,
                     ...SnakeCase.shallowSnakeCase(rest),
-                    ...(scripts && { scripts: SnakeCase.shallowSnakeCase(scripts) }),
-                    ...(spawnEgg && { spawn_egg: SnakeCase.shallowSnakeCase(spawnEgg) }),
+                    ...(animationControllers && animationControllers.length > 0 && {
+                        animation_controllers: animationControllers
+                    }),
+                    ...(scripts && {
+                        scripts: SnakeCase.shallowSnakeCase(scripts)
+                    }),
+                    ...(spawnEgg && {
+                        spawn_egg: SnakeCase.shallowSnakeCase(spawnEgg)
+                    }),
                 }
             }
         };

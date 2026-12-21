@@ -38,6 +38,7 @@ interface ParticleOnStartTypes {
     particleOffsetTowardsInteractor?: boolean;
     particleType?: string;
     particleYOffset?: number;
+    copperEvent?: "none" | "wax_on" | "wax_off" | "scrape";
 }
 
 interface RepairItemsTypes {

@@ -235,7 +235,9 @@ export class FinalRPRenderControllerTemplateBuilder extends ResourceRenderContro
         }
 
         if (Array.isArray(base) && Array.isArray(rm)) {
-            return base.filter(item => !rm.includes(item)) as T;
+            const toRemove = new Set<any>(rm.map(item => JSON.stringify(item)));
+
+            return base.filter(item => !toRemove.has(JSON.stringify(item))) as T;
         }
 
         if (!this.isObj(base) || !this.isObj(rm)) {

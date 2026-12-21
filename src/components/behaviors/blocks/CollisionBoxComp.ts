@@ -3,20 +3,22 @@ import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 type Vector3 = [number, number, number];
 
-type CollisionBoxData = boolean | {
-    origin: Vector3;
-    size: Vector3;
-};
+interface CollisionBoxData {
+    min?: Vector3;
+    max?: Vector3;
+}
 
-export class SetCollisionBox extends BehaviorBlockComponentBuilder<CollisionBoxData, "minecraft:collision_box"> {
+type CollisionBoxTypes = | boolean | CollisionBoxData[] | "minecraft:empty" | "minecraft:unit_cube" | (string & {});
+
+export class SetCollisionBox extends BehaviorBlockComponentBuilder<CollisionBoxTypes, "minecraft:collision_box"> {
     /**
      * 
-     * @param {CollisionBoxData} params Parametros del componente.
+     * @param {CollisionBoxTypes} params Parametros del componente.
      * @author HaJuegos - 19-10-2026
      * @constructor
      * @public
      */
-    public constructor (params: CollisionBoxData) {
+    public constructor (params: CollisionBoxTypes) {
         super("minecraft:collision_box", params);
     }
 }

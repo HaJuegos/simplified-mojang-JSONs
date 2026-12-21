@@ -23,6 +23,18 @@ enum FormatVersionListAnims {
 }
 
 /**
+ * Tipado generalizado para el valor de una entrada de timeline.
+ * @author HaJuegos - 21-12-2026
+ */
+type TimelineValue = string | string[];
+
+/**
+ * Tipado generalizado para el valor de un mapa de tiempos por scripts de MoLang.
+ * @author HaJuegos - 21-12-2026
+ */
+type TimelineParams = Record<string, TimelineValue>;
+
+/**
  * Parametros principales para la definicion de animaciones en un resource pack.
  * @interface RPAnimationDefinition
  * @author HaJuegos - 28-10-2026
@@ -69,6 +81,7 @@ type RPAnimationSections = {
     bones: BoneAnimationParams[string];
     particleEffects: ParticleEffectsParams[string];
     soundEffects: SoundEffectsParams[string];
+    timeline?: TimelineParams;
 };
 
 /**
@@ -107,6 +120,12 @@ type RPAnimationDataAdd<TBase extends Record<string, { idAnimation: string; }>> 
          * @type {?SoundEffectsParams}
          */
         soundEffects?: SoundEffectsParams;
+
+        /**
+         * (Opcional) Entradas de timeline nuevas a agregar a la animacion. 
+         * @type {?TimelineParams}
+         */
+        timeline?: TimelineParams;
     };
 } & {
     idAnimation?: never;

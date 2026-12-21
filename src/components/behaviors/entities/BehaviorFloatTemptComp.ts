@@ -14,8 +14,7 @@ interface BehaviorFloatTemptData extends BPComponent {
     stopDistance?: number;
     temptSound?: string;
     withinRadius?: number;
-    onStart?: string | EntityFilterTrigger | EntityFilterTrigger[];
-    onEnd?: string | EntityFilterTrigger | EntityFilterTrigger[];
+    onTemptStart?: string | EntityFilterTrigger | EntityFilterTrigger[];
     onTemptEnd?: string | EntityFilterTrigger | EntityFilterTrigger[];
 }
 

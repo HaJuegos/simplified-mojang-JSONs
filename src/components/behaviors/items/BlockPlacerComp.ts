@@ -1,10 +1,10 @@
-import { MinecraftBlockTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftBlockTypes } from "@minecraft/vanilla-data";
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { MoLangValue } from "../../../types/MoLang";
 
 interface BlockPlacerData extends BPComponent {
-    block: string | MinecraftItemTypes;
+    block: string | MinecraftBlockTypes;
     alignedPlacement?: boolean;
     replaceBlockItem?: boolean;
     useOn?: (string | MinecraftBlockTypes | BlockDataTypes)[];

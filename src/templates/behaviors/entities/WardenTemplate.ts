@@ -48,8 +48,8 @@ export const WardenTemplate = createBPEntity({
             defaultProjectileAnnoyingness: 10,
             maxAnger: 150,
             onIncreaseSounds: [
-                { condition: "query.anger_level(this) >= 40", soundID: "listening_angry" },
-                { condition: "query.anger_level(this) >= 0", soundID: "listening" }
+                { condition: "query.anger_level(this) >= 40", sound: "listening_angry" },
+                { condition: "query.anger_level(this) >= 0", sound: "listening" }
             ],
             nuisanceFilter: EntityFilters.allOf(
                 EntityFilters.isFamily("warden", "other", "not"),

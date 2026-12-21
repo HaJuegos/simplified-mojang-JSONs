@@ -1,7 +1,7 @@
 import * as vanilla from '@minecraft/vanilla-data';
 
 import { MoLangValue } from '../../MoLang';
-import { EntityFilter, EntityFilterTrigger, EntitySlotsArmor } from '../../EntityFilters';
+import { EntityFilter, EntityFilterSubject, EntityFilterTrigger, EntitySlotsArmor } from '../../EntityFilters';
 
 export {
     FormatVersionEntities,
@@ -14,7 +14,33 @@ export {
     BPIntPropertyEntity,
     BPPropertiesEntities,
     BPEntityEvents,
+    BPEntityVersion,
 };
+
+/**
+ * Lista de parametros opcionales para el versionamiento de una entidad.
+ * @interface BPEntityVersion
+ * @author HaJuegos - 20-12-2026
+ */
+interface BPEntityVersion {
+    /**
+     * (Opcional) Lista de upgrades a aplicar.
+     * @type {?{ upgradeTo: number; name: string; }[]}
+     */
+    upgrades?: {
+        /**
+         * Version a la cual se actualiza la entidad, debe ser mayor a 0.
+         * @type {number}
+         */
+        upgradeTo: number;
+
+        /**
+         * Nombre del upgrade. Debe conincidir con una entrada en la seccion de upgrades.
+         * @type {string}
+         */
+        name: string;
+    }[];
+}
 
 /**
  * Lista de parametros opcionales para la entidad en cuestion.
@@ -70,6 +96,18 @@ interface BPEntityOptionalParams {
      * @private
      */
     spawnCategory?: SpawnCategoryEntities;
+
+    /**
+     * (Opcional) Si se establece, limpia todos los IA Goals cuando cambia de componente.
+     * @type {?boolean}
+     */
+    clearBehaviorsOnComponentChanges?: boolean;
+
+    /**
+     * (Opcional) Lista de versionamientos de la entidad en cuestion.
+     * @type {?BPEntityVersion}
+     */
+    entityVersion?: BPEntityVersion;
 }
 
 /**
@@ -165,9 +203,9 @@ interface BPFloatPropertyEntity extends BPBaseProperty {
 
     /**
      * Valor por defecto de la propiedad.
-     * @type {number}
+     * @type {number | MoLangValue}
      */
-    default: number;
+    default: number | MoLangValue;
 
     /**
      * Rango de valores de la propiedad.
@@ -191,9 +229,9 @@ interface BPIntPropertyEntity extends BPBaseProperty {
 
     /**
      * Valor por defecto de la propiedad.
-     * @type {number}
+     * @type {number | MoLangValue}
      */
-    default: number;
+    default: number | MoLangValue;
 
     /**
      * Rango de valores de la propiedad.
@@ -363,6 +401,15 @@ interface BPEntityEventsBase<G extends string = string> {
          * @type {boolean}
          */
         unleashSelf: boolean;
+    };
+
+    /**
+     * (Opcional) Parametro que indica si debe generar una estructura o no cuando el evento inicie.
+     * @type {?{ feature?: string; target?: EntityFilterSubject; }}
+     */
+    placeFeature?: {
+        feature?: string;
+        target?: EntityFilterSubject;
     };
 }
 

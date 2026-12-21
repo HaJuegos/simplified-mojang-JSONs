@@ -2,7 +2,12 @@ import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/block
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface BlockEntityData extends BPComponent {
+    container?: {
+        showUiOnInteraction?: boolean;
+        slotCount: number;
+    };
     dynamicProperties?: boolean;
+    entityStorage?: boolean;
 }
 
 export class SetBlockEntity extends BehaviorBlockComponentBuilder<BlockEntityData, "minecraft:block_entity"> {

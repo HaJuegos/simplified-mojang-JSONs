@@ -13,7 +13,9 @@ interface ItemRepairData {
 }
 
 interface ItemsListData {
-    tags: string | MoLangValue;
+    item?: string | MinecraftItemTypes;
+    tags?: string | MoLangValue;
+    itemTag?: string;
 }
 
 export class SetRepairable extends BehaviorItemsComponentsBuilder<RepairableData, "minecraft:repairable"> {

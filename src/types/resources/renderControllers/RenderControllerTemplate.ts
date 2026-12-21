@@ -208,7 +208,7 @@ type TextureTypeValidator = `Texture.${string}`;
  * Tipado que valida la estructura de definicion de un lista de valores en un render.
  * @author HaJuegos - 31-10-2026
  */
-type ArrayTypeValidator = `Array.${string}`;
+type ArrayTypeValidator = `Array.${string}` | `array.${string}`;
 
 /**
  * Parametros base para la creacion de un nuevo render controller.

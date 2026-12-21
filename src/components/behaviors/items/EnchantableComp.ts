@@ -1,7 +1,7 @@
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-type EnchanmentsListTypes = "armor_feet" | "armor_torso" | "armor_head" | "armor_legs" | "axe" | "bow" | "carrot_stick" | "cosmetic_head" | "crossbow" | "elytra" | "fishing_rod" | "flintsteel" | "g_armor" | "g_digging" | "g_tool" | "hoe" | "melee_spear" | "none" | "pickaxe" | "shears" | "shield" | "shovel" | "trident" | "sword";
+type EnchanmentsListTypes = "all" | "armor_feet" | "armor_head" | "armor_legs" | "armor_torso" | "axe" | "bow" | "carrot_stick" | "cosmetic_head" | "crossbow" | "elytra" | "fishing_rod" | "flintsteel" | "g_armor" | "g_digging" | "g_tool" | "hoe" | "melee_spear" | "none" | "pickaxe" | "shears" | "shield" | "shovel" | "spear" | "sword";
 
 interface EnchantableData extends BPComponent {
     slot: "all" | EnchanmentsListTypes;
@@ -17,9 +17,6 @@ export class SetEnchantable extends BehaviorItemsComponentsBuilder<EnchantableDa
      * @public
      */
     public constructor (params: EnchantableData) {
-        super("minecraft:enchantable", {
-            ...params,
-            slot: params.slot == "trident" ? "spear" : params.slot
-        } as EnchantableData);
+        super("minecraft:enchantable", params);
     }
 }

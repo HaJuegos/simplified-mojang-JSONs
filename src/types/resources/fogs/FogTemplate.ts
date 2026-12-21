@@ -343,13 +343,13 @@ interface BaseDensityParams {
      * (Opcional) El nivel maximo de opacidad que puede alcanzar la niebla baja. Solo se permite entre 0 a 1.
      * @type {?number}
      */
-    maxDensity?: number;
+    maxDensity: number | Record<string, number>;
 
     /**
      * (Opcional) La altura en bloques a la que la niebla terrestre alcazara su densidad maxima.
      * @type {?number}
      */
-    maxDensityHeight?: number;
+    maxDensityHeight?: number | Record<string, number>;
 
     /**
      * (Opcional) Si se establece, la densidad sera uniforme en todas las alturas.
@@ -361,7 +361,7 @@ interface BaseDensityParams {
      * (Opcional) La altura en bloques a la que la niebla del suelo sera completamente transparente y comenzara a aparecer. Este solo acepta valores menores que 1 y mayores que maxDensityHeight.
      * @type {?number}
      */
-    zeroDensityHeight?: number;
+    zeroDensityHeight?: number | Record<string, number>;
 }
 
 /**

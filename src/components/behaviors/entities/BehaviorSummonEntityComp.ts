@@ -22,8 +22,8 @@ interface SummonEntityChoicesTypes {
 }
 
 interface SequenceSummonEntityTypes {
-    baseDelay?: number;
     delay?: number;
+    baseDelay?: number;
     delayPerSummon?: number;
     entityLifespan?: number;
     entityType: string | MinecraftEntityTypes;

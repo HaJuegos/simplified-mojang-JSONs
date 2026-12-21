@@ -22,6 +22,7 @@ interface BehaviorCircleAroundAnchorData extends BPComponent {
     radiusAdjustmentChance?: number;
     heightAdjustmentChance?: number;
     angleChange?: number;
+    heightChangeChance?: number;
 }
 
 export class SetBehaviorCircleAroundAnchor extends BehaviorEntityComponentBuilder<BehaviorCircleAroundAnchorData, "minecraft:behavior.circle_around_anchor"> {

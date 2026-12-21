@@ -7,6 +7,8 @@ interface BehaviorRandomFlyData extends BPComponent {
     canLandOnTrees?: boolean;
     xzDist?: number;
     yDist?: number;
+    avoidDamageBlocks?: boolean;
+    yOffset?: number;
 }
 
 export class SetBehaviorRandomFly extends BehaviorEntityComponentBuilder<BehaviorRandomFlyData, "minecraft:behavior.random_fly"> {

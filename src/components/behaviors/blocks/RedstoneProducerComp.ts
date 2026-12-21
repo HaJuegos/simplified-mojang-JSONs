@@ -1,7 +1,7 @@
 import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/blocks/BlockCompBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-type FacesSidesTypes = "down" | "up" | "north" | "south" | "west" | "east" | "all";
+type FacesSidesTypes = "down" | "up" | "north" | "south" | "west" | "east" | "all" | "side";
 
 interface RedstoneProducerData extends BPComponent {
     power: number;

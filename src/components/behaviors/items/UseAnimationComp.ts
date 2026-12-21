@@ -1,7 +1,7 @@
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-type AnimationsVanillaTypes = "eat" | "drink" | "bow" | "block" | "camera" | "crossbow" | "none" | "brush" | "spear" | "spyglass";
+type AnimationsVanillaTypes = "bow" | "brush" | "camera" | "crossbow" | "drink" | "eat" | "none" | "spear" | "spyglass";
 
 type UseAnimationData = AnimationsVanillaTypes | {
     value: AnimationsVanillaTypes;

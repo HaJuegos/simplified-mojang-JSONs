@@ -79,22 +79,14 @@ export class ResourceEntityBuilder {
         const { scripts, spawnEgg, ...rest } = this.entityData ?? {};
 
         const scriptKeyOver: Record<string, string> = {
-            scaleX: "scaleX",
-            scaleY: "scaleY",
-            scaleZ: "scaleZ"
+            scaleX: "scalex",
+            scaleY: "scaley",
+            scaleZ: "scalez"
         };
 
         const mapScripts = (obj: object) => {
             return Object.fromEntries(
-                Object.entries(obj).map(([k, v]) => [
-                    scriptKeyOver[k] ?? SnakeCase.toSnakeCase(k),
-                    k === "variables" && v != null && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(
-                        Object.entries(v).map(([variableName, visibility]) => [
-                            SnakeCase.toSnakeCase(variableName),
-                            visibility
-                        ])
-                    ) : v
-                ])
+                Object.entries(obj).map(([k, v]) => [scriptKeyOver[k] ?? SnakeCase.toSnakeCase(k), v])
             );
         };
 

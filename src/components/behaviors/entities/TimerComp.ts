@@ -10,6 +10,10 @@ interface TimerData extends BPComponent {
     };
     timeDownEvent?: EntityFilterTrigger;
     randomTimeChoices?: RandomTimeRypes[];
+    randomInterval?: {
+        type: "boolean",
+        default: boolean;
+    };
 }
 
 interface RandomTimeRypes {

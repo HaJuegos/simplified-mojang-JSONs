@@ -13,15 +13,18 @@ interface KineticWeaponData extends BPComponent {
     };
     hitboxMargin: number;
     damageMultiplier: number;
-    damageConditions: {
+    damageConditions?: {
+        minSpeed: number;
         maxDuration: number;
         minRelativeSpeed: number;
     };
-    knockbackConditions: {
+    knockbackConditions?: {
+        minRelativeSpeed: number;
         maxDuration: number;
         minSpeed: number;
     };
-    dismountConditions: {
+    dismountConditions?: {
+        minRelativeSpeed: number;
         maxDuration: number;
         minSpeed: number;
     };

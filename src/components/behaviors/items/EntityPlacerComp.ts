@@ -1,10 +1,10 @@
-import { MinecraftBlockTypes } from "@minecraft/vanilla-data";
+import { MinecraftBlockTypes, MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { MoLangValue } from "../../../types/MoLang";
 
 interface EntityPlacerData extends BPComponent {
-    entity: string | MinecraftBlockTypes;
+    entity: string | MinecraftEntityTypes;
     dispenseOn?: (string | MinecraftBlockTypes | BlockDataTypes)[];
     useOn?: (string | MinecraftBlockTypes | BlockDataTypes)[];
 }

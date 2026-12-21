@@ -83,11 +83,18 @@ interface RPAttachableDefinition<
 }
 
 /**
+ * Tipado auxiliar general recursivo que muestra los objects de un array en un string para eliminarlo correctamente. 
+ * @template E Dato generico a considerar.
+ * @author HaJuegos - 29-10-2026
+ */
+type RemoveArrayItem<E> = E extends string | number ? E : E extends object ? keyof E : never;
+
+/**
  * Tipado auxiliar general recursivo que define como se puede eliminar un valor de la plantilla base en post-edicion.
  * @template V Tipo de valor de la plantilla base a considerar. 
  * @author HaJuegos - 29-10-2026
  */
-type RemoveValue<V> = V extends readonly (infer E)[] ? true | E[] : V extends object ? true | { [K in keyof V]?: RemoveValue<NonNullable<V[K]>> } : true;
+type RemoveValue<V> = V extends readonly (infer E)[] ? true | RemoveArrayItem<E>[] : V extends object ? true | { [K in keyof V]?: RemoveValue<NonNullable<V[K]>> } : true;
 
 /**
  * Tipado auxiliar general para definir qeu datos de la plantilla base se pueden eliminar en el parametro remove de post-edicion.
@@ -228,6 +235,12 @@ interface AttachableBaseParams<
      * @type {?Record<TAnimations, string>}
      */
     animations?: Record<TAnimations, string>;
+
+    /**
+     * (Opcional) Lista de controlladoresd e animaciones que tiene el Attachable.
+     * @type {?Record<string, string>[]}
+     */
+    animationControllers?: Record<string, string>[];
 
     /**
      * (Opcional) Si se establece, otros Attachables pueden afectar este mismo.

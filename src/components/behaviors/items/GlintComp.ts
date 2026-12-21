@@ -1,7 +1,7 @@
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
-type GlintData = true | {
+type GlintData = boolean | {
     value: boolean;
 };
 

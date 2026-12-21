@@ -127,13 +127,64 @@ interface MaterialBaseParams extends MaterialPropertiesParams {
  * Lista de macros o divertivas de definicion permitidas para los shaders de materiales.
  * @author HaJuegos - 31-10-2026
  */
-type MaterialDefine = "ALPHA_TEST" | "AS_ENTITY_RENDERER" | "ATLAS_TEXTURE" | "BLEND" | "Blending" | "COLOR_BASED" | "COLOR_SECOND_TEXTURE" | "DISABLE_TINTING" | "ENABLE_FOG" | "ENABLE_LIGHT" | "GLINT" | "ITEM_IN_HAND" | "LINE_STRIP" | "LOW_PRECISION" | "MASKED_MULTITEXTURE" | "MULTIPLICATIVE_TINT" | "MULTIPLICATIVE_TINT_COLOR" | "MULTI_COLOR_TINT" | "NO_TEXTURE" | "SEASONS" | "TEXEL_AA" | "TINTED" | "TINTED_ALPHA_TEST" | "USE_COLOR_BLEND" | "USE_COLOR_MASK" | "USE_EMISSIVE" | "USE_MASK" | "USE_MULTITEXTURE" | "USE_ONLY_EMISSIVE" | "USE_OVERLAY" | "USE_SKINNING" | "USE_UV_ANIM";
+type MaterialDefine = "ALLOW_FADE" | "ALPHA_TEST" | "ALWAYS_LIT" | "ARRAY_TEXTURE_0" | "AS_ENTITY_RENDERER" | "ATLAS_TEXTURE" | "BLEND" | "BLUR_STEPS 1" | "BLUR_STEPS 2" | "BLUR_STEPS 3" | "BLUR_STEPS 4" | "BLUR_STEPS 5" | "BLUR_STEPS 6" | "BLUR_STEPS 7" | "BLUR_STEPS 8" | "BLUR_STEPS 9" | "BLUR_STEPS 10" | "BLUR_STEPS 11" | "BLUR_STEPS 12" | "Blending" | "COLOR_BASED" | "COLOR_FROMTEX" | "COLOR_MULTIPLIER" | "COLOR_SECOND_TEXTURE" | "COMFORT_MODE" | "DISABLE_TINTING" | "DisableCulling" | "EFFECTS_OFFSET" | "ENABLE_CURRENT_ALPHA_MULTIPLY" | "ENABLE_FOG" | "ENABLE_LIGHT" | "ENABLE_VERTEX_TINT_MASK" | "END_PORTAL" | "FANCY" | "FLIP_OCCLUSION" | "FOG" | "FORCE_DEPTH_ZERO" | "GLINT" | "GRADIENT_2PT" | "GRADIENT_3PTSYMM" | "GRADIENT_FROMTEX" | "GRADIENT_LINEAR" | "GRADIENT_RADIAL" | "HAS_MASK" | "IGNORE_CURRENTCOLOR" | "INVENTORY" | "ITEM_IN_HAND" | "LINE_STRIP" | "LOW_PRECISION" | "MASKED_MULTITEXTURE" | "MSDF" | "MULTIPLICATIVE_TINT" | "MULTIPLICATIVE_TINT_COLOR" | "MULTI_COLOR_TINT" | "NO_OCCLUSION" | "NO_TEXTURE" | "NO_VARIETY" | "SEASONS" | "SEASONS_FAR" | "SMOOTH" | "SNOW" | "STEREO_LEFT_EYE_ONLY" | "TEXEL_AA" | "TINTED" | "TINTED_ALPHA_TEST" | "UI_ENTITY" | "USE_COLOR_BLEND" | "USE_COLOR_MASK" | "USE_EMISSIVE" | "USE_LIGHTING" | "USE_MASK" | "USE_MULTITEXTURE" | "USE_ONLY_EMISSIVE" | "USE_OVERLAY" | "USE_SKINNING" | "USE_STEREO_TEXTURE_ARRAY" | "USE_UV_ANIM" | "WINDOWSMR_MAGICALPHA";
 
 /**
  * Lista de estados de renderizado configurables para los materiales.
  * @author HaJuegos - 31-10-2026
  */
-type MaterialState = "Blending" | "DisableAlphaWrite" | "DisableColorWrite" | "DisableCulling" | "DisableDepthWrite" | "EnableAlphaToCoverage";
+type MaterialState = "Blending" | "DisableAlphaWrite" | "DisableColorWrite" | "DisableCulling" | "DisableDepthTest" | "DisableDepthWrite" | "EnableAlphaToCoverage" | "EnableStencilTest" | "InvertCulling" | "StencilWrite";
+
+/**
+ * Tipado generalizado para las operaciones disponibles par alas pruebas de stencil de una cara del material.
+ * - keep siendo conversar el valor actual.
+ * - replace siendo reemplazo del valor del bugger con el valor de referencia.
+ * @author HaJuegos - 21-12-2026
+ */
+type MaterialFailOperation = "Keep" | "Replace";
+
+/**
+ * Tipado generalizado para las variantes de materiales por key permitidas.
+ * @author HaJuegos - 16-12-2026
+ */
+type MaterialVariantKey = "fading" | "fog" | "fog.underwater" | "lit" | "skinning" | "skinning_color" | "skinning_alphatest" | "underlava" | "underwater";
+
+/**
+ * Parametros para la especificacion de material por cara.
+ * @interface MaterialFaceSpecification
+ * @author HaJuegos - 16-12-2026
+ */
+interface MaterialFaceSpecification {
+    /**
+     * (Opcional) Operacion aplicada al buffer stencil cuando la prueba stencil pasa pero la profundidad no.
+     * @type {?MaterialFailOperation}
+     */
+    stencilDepthFailOp?: MaterialFailOperation;
+
+    /**
+     * (Opcional) Operacion aplicada al bugger de stencil cuando la prueba stencil falla.
+     * @type {?MaterialFailOperation}
+     */
+    stencilFailOp?: MaterialFailOperation;
+
+    /**
+     * (Opcional) Funcion de comparacion usada para la prueba stencil.
+     * @type {?("Always" | "Equal" | "NotEqual")}
+     */
+    stencilFunc?: "Always" | "Equal" | "NotEqual";
+
+    /**
+     * (Opcional) Indica el valor de stencil se reemplaza cuando la prueba pasa.
+     * @type {?"Replace"}
+     */
+    stencilPass?: "Replace";
+
+    /**
+     * (Opcional) Operacion aplicada cuando el buffer stencil pasa la prueba stencil y la de profundidad.
+     * @type {?MaterialFailOperation}
+     */
+    stencilPassOp?: MaterialFailOperation;
+}
 
 /**
  * Parametros y propiedades avanzados de renderizado, shaders, estados y definiciones para un material.
@@ -159,6 +210,29 @@ interface MaterialPropertiesParams {
      */
     vrGeometryShader?: string;
 
+    /**
+     * (Opcional) Facot de mezcla del canal alfa de destinno para operaciones de transparencia.
+     * @type {?("DestColor" | "OneMinusSrcAlpha")}
+     */
+    alphaDst?: "DestColor" | "OneMinusSrcAlpha";
+
+    /**
+     * (Opcional) Especificacion de stencil aplicada a la cara trasera del material.
+     * @type {?MaterialFaceSpecification}
+     */
+    backFace?: MaterialFaceSpecification;
+
+    /**
+     * (Opcional) Especificacion de stencil aplicada a la cara delantera del material.
+     * @type {?MaterialFaceSpecification}
+     */
+    frontFace?: MaterialFaceSpecification;
+
+    /**
+     * (Opcional) Numero de texturas que indica al material si esta animada.
+     * @type {?number}
+     */
+    isAnimatedTexture?: number;
 
     /**
      * (Opcional) Lista de artributos o flujos de vertices requeridos por el pipeline grafico.
@@ -170,21 +244,25 @@ interface MaterialPropertiesParams {
      * (Opcional) Coleccion de variantes de renderizado basadas en condiciones o estaods especificos.
      * @type {?readonly Record<string, MaterialVariant>[]}
      */
-    variants?: readonly Record<string, MaterialVariant>[];
+    variants?: readonly Partial<Record<MaterialVariantKey, MaterialVariant>>[];
 
+    /**
+     * (Opcional) Variantes de rednerizado adicionales que se añaden a las ya definidas.
+     * @type {?readonly Partial<Record<MaterialVariantKey, MaterialVariant>>[]}
+     */
+    "+variants"?: readonly Partial<Record<MaterialVariantKey, MaterialVariant>>[];
 
     /**
      * (Opcional) Configuracion del soporte para MSAA.
      * @type {?"Both"}
      */
-    msaaSupport?: "Both";
+    msaaSupport?: "Both" | "MSAA" | "NonMSAA";
 
     /**
      * (Opcional) Modo primitivo de rasterizacion. Por ej, renderizado en lineas.
      * @type {?"Line"}
      */
     primitiveMode?: "Line";
-
 
     /**
      * (Opcional) Funcion de prueba de profundidad utilizada en el buffer Z.
@@ -196,14 +274,13 @@ interface MaterialPropertiesParams {
      * (Opcional) Factor de mezcla de origen para operaciones de transparencia.
      * @type {?("One" | "SourceAlpha")}
      */
-    blendSrc?: "One" | "SourceAlpha";
+    blendSrc?: "DestColor" | "One" | "OneMinusDestColor" | "SourceAlpha" | "SourceColor";
 
     /**
      * (Opcional) Factor de mezcla de destino apra operaciones de transparencia.
      * @type {?("One" | "OneMinusSrcAlpha")}
      */
-    blendDst?: "One" | "OneMinusSrcAlpha";
-
+    blendDst?: "SourceAlpha" | "OneMinusSrcAlpha" | "OneMinusSrcColor" | "SourceColor" | "Zero" | "One";
 
     /**
      * (Opcional) Desplazamiento de profundidad para evitar el parpadeo de z-fighting.
@@ -229,6 +306,11 @@ interface MaterialPropertiesParams {
      */
     slopeScaledDepthBiasOGL?: number;
 
+    /**
+     * (Opcional) Lista base d emacros o directivas de preprocesado para los shaders.
+     * @type {?readonly MaterialDefine[]}
+     */
+    defines?: readonly MaterialDefine[];
 
     /**
      * (Opcional) Macros o directivas de preprocesado a habilitar en los shaders.
@@ -241,6 +323,12 @@ interface MaterialPropertiesParams {
      * @type {?readonly MaterialDefine[]}
      */
     "-defines"?: readonly MaterialDefine[];
+
+    /**
+     * (Opcional) Lista base de estados graficos de hardware para el material.
+     * @type {?readonly MaterialState[]}
+     */
+    states?: readonly MaterialState[];
 
     /**
      * (Opcional) Estados graficos de hardware a habilitar.
@@ -259,6 +347,30 @@ interface MaterialPropertiesParams {
      * @type {?readonly MaterialSamplerState[]}
      */
     "+samplerStates"?: readonly MaterialSamplerState[];
+
+    /**
+     * (Opcional) Valor de referencia usado para la prueba stencil.
+     * @type {?number}
+     */
+    stencilRef?: number;
+
+    /**
+     * (Opcional) Mascara de lectura aplicada al buffer stencil.
+     * @type {?number}
+     */
+    stencilRefOverride?: number;
+
+    /**
+     * (Opcional) Mascara de lectura aplciada al buffer stencil.
+     * @type {?number}
+     */
+    stencilReadMask?: number;
+
+    /**
+     * (Opcional) Mascara de estrictura aplicada al buffer stencil.
+     * @type {?number}
+     */
+    stencilWriteMask?: number;
 }
 
 /**
@@ -312,14 +424,26 @@ interface MaterialVariant {
     "+defines"?: readonly MaterialDefine[];
 
     /**
+     * Artributos de verticves obligatorios o sobreescritos para esta variante en particular.
+     * @type {readonly MaterialVertexField[]}
+     */
+    vertexFields?: readonly MaterialVertexField[];
+
+    /**
+     * (Opcional) Estados graficos de hardware base para esta variante.
+     * @type {?readonly MaterialState[]}
+     */
+    states?: readonly MaterialState[];
+
+    /**
      * (Opcional) Estados de renderizado adicionales a activar para esta variante.
      * @type {?readonly MaterialState[]}
      */
     "+states"?: readonly MaterialState[];
 
     /**
-     * Artributos de verticves obligatorios o sobreescritos para esta variante en particular.
-     * @type {readonly MaterialVertexField[]}
+     * (Opcional) Estados de renderizado a deshabilitar para esta variante.
+     * @type {?readonly MaterialState[]}
      */
-    vertexFields: readonly MaterialVertexField[];
+    "-states"?: readonly MaterialState[];
 }

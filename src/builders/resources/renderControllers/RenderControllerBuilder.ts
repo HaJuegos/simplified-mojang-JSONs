@@ -65,7 +65,7 @@ export class ResourceRenderControllerBuilder {
         for (const render of this.renderData ?? []) {
             const { idRender, ...params } = render;
 
-            renderControllersMap[`controller.render.${idRender}`] = SnakeCase.deepSnakeCase(params) as Record<string, unknown>;
+            renderControllersMap[`controller.render.${idRender}`] = SnakeCase.shallowSnakeCase(params);
         }
 
         const preRender = {

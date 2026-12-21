@@ -1,19 +1,19 @@
-import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
+import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 interface ShooterData extends BPComponent {
-    ammunition: AmmunitionData[];
-    maxDrawDuration: number;
-    scalePowerByDrawDuration: boolean;
-    chargeOnDraw: boolean;
+    ammunition?: AmmunitionData[];
+    maxDrawDuration?: number;
+    scalePowerByDrawDuration?: boolean;
+    chargeOnDraw?: boolean;
 }
 
 interface AmmunitionData {
-    item: string | MinecraftEntityTypes;
-    useOffhand: boolean;
-    searchInventory: boolean;
-    useInCreative: boolean;
+    item?: string | MinecraftItemTypes;
+    useOffhand?: boolean;
+    searchInventory?: boolean;
+    useInCreative?: boolean;
 }
 
 export class SetShooter extends BehaviorItemsComponentsBuilder<ShooterData, "minecraft:shooter"> {

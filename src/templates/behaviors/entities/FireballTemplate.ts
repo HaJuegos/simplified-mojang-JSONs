@@ -42,7 +42,6 @@ export const FireballTemplate = createBPEntity({
             anchor: "middle",
             gravity: 0,
             catchFire: false,
-            spreadFire: false,
             inertia: 1,
             liquidInertia: 1,
             onHit: {

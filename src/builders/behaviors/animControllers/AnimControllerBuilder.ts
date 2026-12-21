@@ -62,6 +62,38 @@ export class BehaviorAnimControllerBuilder {
     protected convertToJSON(stringify?: boolean): string | Record<string, unknown> {
         const animationControllersBody: Record<string, unknown> = {};
 
+        const mapState = (state: Record<string, any>) => {
+            const { particleEffects, variables, ...rest } = state;
+
+            const mapped: Record<string, unknown> = SnakeCase.shallowSnakeCase(rest);
+
+            if (particleEffects) {
+                mapped.particle_effects = particleEffects.map((p: Record<string, any>) =>
+                    SnakeCase.shallowSnakeCase(
+                        Object.fromEntries(
+                            Object.entries(p).filter(([, value]) => value !== undefined)
+                        )
+                    )
+                );
+            }
+
+            if (variables) {
+                mapped.variables = Object.fromEntries(
+                    Object.entries(variables).map(([name, variable]: [string, any]) => [
+                        name,
+                        {
+                            input: variable.input,
+                            ...(variable.remapCurve !== undefined && {
+                                remap_curve: variable.remapCurve
+                            })
+                        }
+                    ])
+                );
+            }
+
+            return mapped;
+        };
+
         for (const controller of this.listOfControllersData) {
             if (!controller.idController) {
                 throw new Error("[CATLOG] Error: Cada controlador de animacion requiere de un ID para ser reconocido por MC. Asigna uno.");
@@ -75,7 +107,7 @@ export class BehaviorAnimControllerBuilder {
 
             if (controller.states) {
                 controllerBody.states = Object.fromEntries(
-                    Object.entries(controller.states).map(([state, data]) => [state, SnakeCase.shallowSnakeCase(data)])
+                    Object.entries(controller.states).map(([state, data]) => [state, mapState(data)])
                 );
             }
 

@@ -76,7 +76,7 @@ interface IncreaseEntitySounds {
      * ID del sonido ambiental en concreto.
      * @type {string}
      */
-    soundID: string;
+    sound: string;
 
     /**
      * Condicion {@link MoLang} en concreto para ejecutar el sonido.

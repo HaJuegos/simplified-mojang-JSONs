@@ -132,6 +132,17 @@ type NoDupes<C extends readonly BPEntityComponent[], Seen extends string = never
  */
 type GroupsDupes<CG extends BPEntityGroupCompsList> = { [K in keyof CG]: NoDupes<CG[K]> };
 
+
+/**
+ * TIpado general de helper para obtener en la post edicion todas los versionamientos a editar de la entidad en cuestion.
+ * @template Up Datos a obtener genericos.
+ * @template {string} G Valores a obtener genericos.
+ * @author HaJuegos - 31-09-2026 
+ */
+type UpgradesPatch<Up, G extends string = string> = {
+    [K in keyof Up]?: BPEntityEvents<G> | null
+};
+
 /**
  * Intefaz adiccional para la representacion amplia de la definicion de una entidad usada internamente. No conversa los tipos literales, solo es la validacion de la API antes de convertirla.
  * @interface LoseDefinition
@@ -143,6 +154,7 @@ interface LoseDefinition {
     description?: BPEntityOptionalParams;
     animations?: Record<string, BPAnimationScriptEntities>;
     properties?: Record<string, BPPropertiesEntities>;
+    upgrades?: LooseEvents;
     componentsGroups: Record<string, readonly BPEntityComponent[]>;
     components: readonly BPEntityComponent[];
     events: LooseEvents;
@@ -162,6 +174,7 @@ interface LoseOver {
     description?: Partial<BPEntityOptionalParams>;
     animations?: Record<string, BPAnimationScriptEntities>;
     properties?: Record<string, BPPropertiesEntities>;
+    upgrades?: Record<string, unknown>;
     componentsGroups?: Record<string, Record<string, unknown> | null | undefined>;
     components?: Record<string, unknown>;
     events?: Record<string, unknown>;
@@ -169,11 +182,13 @@ interface LoseOver {
         components?: readonly string[];
         componentsGroups?: Record<string, readonly string[] | Record<string, never>>;
         events?: Record<string, unknown>;
+        upgrades?: Record<string, unknown>;
     };
     add?: {
         componentsGroups?: Record<string, readonly BPEntityComponent[]>;
         components?: readonly BPEntityComponent[];
         events?: LooseEvents;
+        upgrades?: LooseEvents;
     };
 }
 
@@ -185,7 +200,12 @@ interface LoseOver {
  * @template {BPEntityEventsMap} Ev Requiere una plantilla base de un mapeo de eventos de la entidad.
  * @author HaJuegos - 30-09-2026
  */
-interface BPEntitiesTemplateDef<C extends readonly BPEntityComponent[], GC extends BPEntityGroupCompsList, Ev extends BPEntityEventsMap<GroupNames<GC>>> {
+interface BPEntitiesTemplateDef<
+    C extends readonly BPEntityComponent[],
+    GC extends BPEntityGroupCompsList,
+    Ev extends BPEntityEventsMap<GroupNames<GC>>,
+    Up extends BPEntityEventsMap<GroupNames<GC>>,
+> {
     /**
      * ID de la entidad en cuestion. Debe ser siempre un identificador y despues el nombre. Por ej: 'ha:test'.
      * @type {(string | MinecraftEntityTypes)}
@@ -233,6 +253,12 @@ interface BPEntitiesTemplateDef<C extends readonly BPEntityComponent[], GC exten
      * @type {Ev}
      */
     events: Ev;
+
+    /**
+     * (Opcional) Mapeo general de los upgrades de la entidad en cuestion. Por defecto, no tendra ninguno.
+     * @type {?Up}
+     */
+    upgrades?: Up;
 }
 
 /**
@@ -247,7 +273,8 @@ type BPEntitiesTemplateOverride<
     GC extends BPEntityGroupCompsList,
     Ev extends BPEntityEventsMap<GroupNames<GC>>,
     AC extends readonly BPEntityComponent[] = [],
-    AG extends BPEntityGroupCompsList = {}
+    AG extends BPEntityGroupCompsList = {},
+    Up extends BPEntityEventsMap<GroupNames<GC>> = {},
 > = {
     /**
      * (Opcional) Si esta en true, se limpia la plantilla base donde los grupos de componentes, componentes fijos y eventos ya no existen. Dejando solo los datos base.
@@ -293,6 +320,12 @@ type BPEntitiesTemplateOverride<
              * @type {?EventsPatch<Ev>}
              */
             events?: EventsPatch<Ev, NoInfer<GroupNames<GC> | GroupNames<AG>>>;
+
+            /**
+             * (Opcional) Mapeo de los upgrades definidos en la entidad a sobrecribir los valores definidos de la plantilla base.
+             * @type {?(UpgradesPatch<Up, NoInfer<GroupNames<GC> | GroupNames<AG>>>)}
+             */
+            upgrades?: UpgradesPatch<Up, NoInfer<GroupNames<GC> | GroupNames<AG>>>;
         } |
         {
             clearAllData?: true;
@@ -332,6 +365,12 @@ type BPEntitiesTemplateOverride<
              * @type {?never}
              */
             events?: never;
+
+            /**
+             * (Opcional) Mapeo de los upgrades definidos en la entidad a sobrecribir los valores definidos de la plantilla base.
+             * @type {?(UpgradesPatch<Up, NoInfer<GroupNames<GC> | GroupNames<AG>>>)}
+             */
+            upgrades?: never;
         }
     ) & {
         /**
@@ -356,6 +395,12 @@ type BPEntitiesTemplateOverride<
              * @type {?{ [K in keyof Ev]?: EventMask<Ev[K], GroupNames<GC>> }}
              */
             events?: { [K in keyof Ev]?: EventMask<Ev[K], GroupNames<GC>> };
+
+            /**
+             * (Opcional) Mapeo de los upgrades definidos en la entidad a sobrecribir los valores definidos de la plantilla base.
+             * @type { [K in keyof Up]?: EventMask<Up[K], GroupNames<GC>> }
+             */
+            upgrades?: { [K in keyof Up]?: EventMask<Up[K], GroupNames<GC>> };
         };
 
         /**
@@ -380,5 +425,11 @@ type BPEntitiesTemplateOverride<
              * @type {?{ [K in keyof Ev]?: BPEntityEvents<NoInfer<GroupNames<GC> | GroupNames<AG>>> } & BPEntityEventsMap<NoInfer<GroupNames<GC> | GroupNames<AG>>>}
              */
             events?: { [K in keyof Ev]?: BPEntityEvents<NoInfer<GroupNames<GC> | GroupNames<AG>>> } & BPEntityEventsMap<NoInfer<GroupNames<GC> | GroupNames<AG>>>;
+
+            /**
+             * (Opcional) Mapeo de los upgrades definidos en la entidad a sobrecribir los valores definidos de la plantilla base.
+             * @type { [K in keyof Up]?: BPEntityEvents<NoInfer<GroupNames<GC> | GroupNames<AG>>> } & BPEntityEventsMap<NoInfer<GroupNames<GC> | GroupNames<AG>>>
+             */
+            upgrades?: { [K in keyof Up]?: BPEntityEvents<NoInfer<GroupNames<GC> | GroupNames<AG>>> } & BPEntityEventsMap<NoInfer<GroupNames<GC> | GroupNames<AG>>>;
         };
     };

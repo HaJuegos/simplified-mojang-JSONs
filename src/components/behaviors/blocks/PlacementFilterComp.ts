@@ -13,7 +13,7 @@ type BlockDataTypes = {
     tags: string | MoLangValue;
 };
 
-type FacesVanillaTypes = "down" | "up" | "north" | "south" | "west" | "east";
+type FacesVanillaTypes = "down" | "up" | "north" | "south" | "west" | "east" | "all" | "side";
 
 interface ConditionsListParams {
     allowedFaces?: FacesVanillaTypes[];
