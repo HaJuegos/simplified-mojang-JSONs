@@ -1,6 +1,6 @@
 import { RawText } from "@minecraft/server";
 
-export {
+export type {
     BPHeaderBaseParamsTypes,
     BPHeaderParamsTypes,
     BPMetadataParamsTypes,

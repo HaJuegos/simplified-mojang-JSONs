@@ -1,7 +1,7 @@
 import { FinalSpawnRuleTemplateBuilder } from "../../../builders/behaviors/spawnRules/SpawnRuleTemplateBuilder";
 import { BPSpawnRuleComponent } from "./SpawnRuleCompTemplate";
 
-export {
+export type {
     PopulationControlsVanilla,
     BPSpawnRuleDefinition,
     BPSpawnRuleOverride,

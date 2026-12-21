@@ -3,7 +3,7 @@ import { FunctionsEntries } from "../lootTables/LootTablesTemplate";
 import { FinalTradingBuilderTemplate } from "../../../builders/behaviors/trading/TradingTemplateBuilder";
 import { EntityFilter } from "../../EntityFilters";
 
-export {
+export type {
     TiersParams,
 
     BPTradingDefinition,

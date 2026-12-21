@@ -135,7 +135,6 @@ export function createRPAnimation<
     const TAnims extends readonly AnimationParams[]
 >(def: { formatVersion?: RPAnimationDefinition['formatVersion']; animations: TAnims & RPNoExtraAnimations<TAnims>; }) {
     return (over: RPAnimationOverride<RPAnimationsMap<TAnims>> = {}) => {
-        return new FinalRPAnimationTemplateBuilder(def, over).finalBuild();
+        return new FinalRPAnimationTemplateBuilder({ animations: def.animations, ...(def.formatVersion !== undefined && { formatVersion: def.formatVersion }) }, over).finalBuild();
     };
-
 }

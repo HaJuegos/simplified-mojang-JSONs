@@ -27,7 +27,7 @@ export abstract class BehaviorBiomeComponentBulder<
      * @type {?Component}
      * @protected
      */
-    protected data?: Component;
+    protected data: Component | undefined;
 
     /**
      * Parametros iniciales y eventos cuando la clase es llamada o inicializada. Para la creacion de un componente a base de biomes.

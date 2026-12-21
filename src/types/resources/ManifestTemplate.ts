@@ -1,6 +1,6 @@
 import { BPFinalDefinitionManifest, BPHeaderParamsTypes, BPModuleBaseParamsTypes, BPModuleUUIDParamsTypes } from "../behaviors/ManifestTemplate";
 
-export {
+export type {
     RPManifestDefinition
 };
 

@@ -2,7 +2,7 @@ import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPAnimationScriptEntities, BPEntityEvents, BPEntityOptionalParams, BPPropertiesEntities, FormatVersionEntities } from "./EntitiesEnums";
 
-export {
+export type {
     BPEntitiesTemplateDef,
     BPEntitiesTemplateOverride,
     BPEntityComponent,
@@ -12,7 +12,6 @@ export {
     LooseEvents,
     LoseDefinition,
     LoseOver,
-    BPEntityDefaultEventsNames,
     GroupNames,
 };
 
@@ -34,7 +33,7 @@ type BPEntityComponentsMap = Record<string, BPEntityComponent>;
  */
 type BPEntityGroupCompsList = Record<string, readonly BPEntityComponent[]>;
 
-const BPEntityDefaultEventsNames = ["minecraft:entity_spawned", "minecraft:entity_transformed", "minecraft:entity_born", "minecraft:on_prime"] as const;
+export const BPEntityDefaultEventsNames = ["minecraft:entity_spawned", "minecraft:entity_transformed", "minecraft:entity_born", "minecraft:on_prime"] as const;
 
 /**
  * Tipado general para los eventos por defecto de las entidades.

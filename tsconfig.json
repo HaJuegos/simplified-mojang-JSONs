@@ -26,6 +26,9 @@
         "declarationMap": true,
         "sourceMap": true,
         "noEmitOnError": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "isolatedModules": true,
         "types": [ "node" ]
     },
     "include": [ "src/**/*" ],

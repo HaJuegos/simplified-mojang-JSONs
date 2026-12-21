@@ -178,13 +178,13 @@ export class SetProjectile extends BehaviorEntityComponentBuilder<ProjectileData
      */
     public override build(): BuiltComponent {
         const built = super.build();
-        const projectile = built[this.idComp];
-        const onHit = projectile.on_hit as Record<string, unknown> | undefined;
+        const projectile = built[this.idComp] as Record<string, unknown> | undefined;
+        const onHit = projectile?.on_hit as Record<string, unknown> | undefined;
         const grantXp = onHit?.grant_xp as Record<string, unknown> | undefined;
 
         if (grantXp) {
             for (const key of ["maxXP", "minXP"] as const) {
-                const snakeKey = key == "maxXP" ? "max_xp" : "min_xp";
+                const snakeKey = key === "maxXP" ? "max_xp" : "min_xp";
 
                 if (snakeKey in grantXp) {
                     grantXp[key] = grantXp[snakeKey];

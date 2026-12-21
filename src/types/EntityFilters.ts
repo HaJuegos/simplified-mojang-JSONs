@@ -1,12 +1,11 @@
 import { MinecraftBlockTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { MoLangValue } from "./MoLang";
 
-export {
+export type {
     EntityFilterSubject,
     EntityFilterOperator,
     EntityFilterDomain,
     EntityFilterValue,
-    EntityFilterTest,
     BaseEntityFilter,
     EntityFilterGroup,
     EntityFilter,
@@ -111,7 +110,7 @@ type VanillaEntityFamilies = "actor" | "adult_piglin" | "allay" | "animal" | "aq
  * @enum {string}
  * @author HaJuegos - 20-09-2026
  */
-enum EntityFilterTest {
+export enum EntityFilterTest {
     actorHasItemWithEnchantmentInSlot = "actor_has_item_with_enchantment_in_slot",
     actorHealth = "actor_health",
     allSlotsEmpty = "all_slots_empty",

@@ -1,8 +1,7 @@
-export {
+export type {
     RPFogDefinition,
     RPFogOverride,
 
-    FormatVersionListFog,
     DistanceFogParams,
     VolumetricFogParams,
     DensityVolumetricParams,
@@ -13,7 +12,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 31-10-2026
  */
-enum FormatVersionListFog {
+export enum FormatVersionListFog {
     MostRecent = "1.21.90",
     V1_16_100 = "1.16.100"
 }

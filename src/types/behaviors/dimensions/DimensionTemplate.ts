@@ -1,7 +1,7 @@
 import { FinalDimensionTemplateBuilder } from "../../../builders/behaviors/dimensions/DimensionTemplateBuilder";
 import { BPDimensionComponent } from "./DimensionCompTemplate";
 
-export {
+export type {
     BPDimensionDefinition,
     BPDimensionOverride,
     BPDimensionTemplateInstance,

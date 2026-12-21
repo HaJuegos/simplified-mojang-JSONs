@@ -1,7 +1,7 @@
 import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { FinalItemCatalogTemplateBuilder } from "../../../builders/behaviors/itemCatalog/ItemCatalogTemplateBuilder";
 
-export {
+export type {
     CategoryParams,
 
     BPItemCatalogDefinition,

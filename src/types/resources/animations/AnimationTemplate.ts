@@ -1,8 +1,7 @@
 import { MoLangValue } from "../../MoLang";
 import { ParticleEffectParams, SoundEffectParams } from "../animControllers/AnimControllerTemplate";
 
-export {
-    FormatVersionListAnims,
+export type {
     RPAnimationDefinition,
     RPAnimationOverride,
     RPNoExtraAnimations,
@@ -17,7 +16,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 28-10-2026
  */
-enum FormatVersionListAnims {
+export enum FormatVersionListAnims {
     MostRecent = "1.10.0",
     v1_8_0 = "1.8.0"
 }

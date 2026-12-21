@@ -1,4 +1,4 @@
-export {
+export type {
     JSONVal,
     CustomCompData,
     CustomCompID,

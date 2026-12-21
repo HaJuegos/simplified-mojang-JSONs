@@ -111,13 +111,14 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
                 const path = `${where} componentsGroups."${id}"`;
                 const baseGroup = this.byID(list, path);
 
-                compsGroups[id] = groupOverride ? this.patchMap(baseGroup, groupOverride, path) : baseGroup;
+                compsGroups[id] = groupOverride == null ? baseGroup : this.patchMap(baseGroup, groupOverride, path);
             }
 
             for (const [id, ids] of Object.entries(over.remove?.componentsGroups ?? {})) {
                 const path = `${where} remove.componentsGroups."${id}"`;
+                const group = compsGroups[id];
 
-                if (!(id in compsGroups)) {
+                if (!group) {
                     throw new Error(`${path}: el grupo no existe en la plantilla base.`);
                 }
 
@@ -127,14 +128,14 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
                 }
 
                 for (const compId of ids as string[]) {
-                    if (!(compId in compsGroups[id])) {
+                    if (!(compId in group)) {
                         throw new Error(`${path}: el componente "${compId}" no existe en el grupo.`);
                     }
 
-                    delete compsGroups[id][compId];
+                    delete group[compId];
                 }
 
-                if (Object.keys(compsGroups[id]).length == 0) {
+                if (Object.keys(group).length == 0) {
                     delete compsGroups[id];
                 }
             }
@@ -317,7 +318,9 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
      */
     private addMerge(target: BPEntityComponentsMap, list: readonly BPEntityComponent[] | undefined, where: string): void {
         for (const [id, comp] of Object.entries(this.byID(list, where))) {
-            target[id] = id in target ? this.mergeComp(target[id], comp) : comp;
+            const current = target[id];
+
+            target[id] = current === undefined ? comp : this.mergeComp(current, comp);
         }
     }
 
@@ -499,7 +502,11 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         for (const id of ids) {
             if (!checked.has(id)) continue;
 
-            const prior = this.getCompPriority(comps[id]);
+            const comp = comps[id];
+
+            if (!comp) continue;
+
+            const prior = this.getCompPriority(comp);
 
             if (typeof prior === "number") {
                 used.add(prior);
@@ -510,7 +517,11 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
         for (const id of ids) {
             if (pinned.has(id)) continue;
 
-            const prior = this.getCompPriority(comps[id]);
+            const comp = comps[id];
+
+            if (!comp) continue;
+
+            const prior = this.getCompPriority(comp);
 
             if (typeof prior !== "number") continue;
 
@@ -520,7 +531,7 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
 
             if (next !== prior) {
                 this.setCompPriority(comps, id, next);
-            };
+            }
 
             used.add(next);
         }
@@ -551,6 +562,8 @@ export class FinalEntityBuilderTemplate extends BehaviorEntityBuilder {
      */
     private setCompPriority(comps: BPEntityComponentsMap, id: string, priority: number): void {
         const original = comps[id];
+
+        if (!original) return;
 
         comps[id] = {
             idComp: id,

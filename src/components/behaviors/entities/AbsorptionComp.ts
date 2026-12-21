@@ -46,7 +46,7 @@ export class SetAbsorption extends BehaviorEntityComponentBuilder<AbsorptionComp
         super("minecraft:absorption", {
             value: params.value ?? 1,
             max: params.max ?? 1,
-            min: params.min
+            ...(params.min !== undefined && { min: params.min })
         });
     }
 }

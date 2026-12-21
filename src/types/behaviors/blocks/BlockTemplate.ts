@@ -5,7 +5,7 @@ import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/block
 import { BPBlockComponent } from "./BlockCompTemplate";
 import { FinalBlockBulderTemplate } from "../../../builders/behaviors/blocks/BlockTemplateBuilder";
 
-export {
+export type {
     StatesListTypes,
     MenuCategoryParams,
     TraitsListTypes,

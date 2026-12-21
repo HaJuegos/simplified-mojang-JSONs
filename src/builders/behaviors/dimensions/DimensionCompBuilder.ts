@@ -27,7 +27,7 @@ export abstract class BehaviorDimensionComponentBuilder<
      * @type {?Component}
      * @protected
      */
-    protected data?: Component;
+    protected data: Component | undefined;
 
     /**
      * Parametros iniciales y eventos de la clase cuando es llamada o inicializada. Para crear el componente en cuestion.

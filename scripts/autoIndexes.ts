@@ -97,7 +97,7 @@ class GenerateAutoIndexs {
         const content = readFileSync(filePath, "utf-8");
         const regex = kind == "class" ? /export\s+(?:abstract\s+)?class\s+(\w+)/g : /export\s+const\s+(\w+)/g;
 
-        return [...content.matchAll(regex)].map(m => m[1]);
+        return [...content.matchAll(regex)].map(m => m[1]).filter((name): name is string => name !== undefined);
     }
 
     /**
@@ -113,7 +113,7 @@ class GenerateAutoIndexs {
         const marker = "extends BehaviorEntityComponentBuilder<";
         const start = src.indexOf(marker);
 
-        if (!idMatch || start == -1) {
+        if (!idMatch?.[1] || start == -1) {
             return false;
         }
 
@@ -123,7 +123,7 @@ class GenerateAutoIndexs {
         let comma = -1;
 
         for (; end < src.length && depth > 0; end++) {
-            const c = src[end];
+            const c = src[end]!;
 
             if ("<([{".includes(c)) {
                 depth++;
@@ -154,7 +154,7 @@ class GenerateAutoIndexs {
      * @private
      */
     private toPascalCase(name: string): string {
-        return name.split(/[^0-9A-Za-z]+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join("");
+        return name.split(/[^0-9A-Za-z]+/).filter(Boolean).map(p => p.length > 0 ? p[0]!.toUpperCase() + p.slice(1) : "").join("");
     }
 
     /**

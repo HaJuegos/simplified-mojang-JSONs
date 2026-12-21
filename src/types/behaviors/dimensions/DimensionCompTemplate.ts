@@ -1,6 +1,6 @@
 import { BehaviorDimensionComponentBuilder } from "../../../builders/behaviors/dimensions/DimensionCompBuilder";
 
-export {
+export type {
     BPDimensionFile,
     BPDimensionComponent,
 };

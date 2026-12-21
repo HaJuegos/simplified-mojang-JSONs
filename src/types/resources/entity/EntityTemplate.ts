@@ -2,11 +2,10 @@ import { MoLang } from "../../../utils/MoLang";
 import { MoLangValue } from "../../MoLang";
 import { GeometryVanillaKeys, GeometryVanillaValues, MaterialVanillaKeys, MaterialVanillaValues, ScriptsParamsAnim, SpawnEggColorIndexParams } from "../attachables/AttachableTemplate";
 
-export {
+export type {
     RPEntityClientDefinition,
     RPEntityClientOverride,
 
-    FormatVersionListEntities,
     EntityClientParams,
     RPNoExtraEntity,
 };
@@ -16,7 +15,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 30-10-2026
  */
-enum FormatVersionListEntities {
+export enum FormatVersionListEntities {
     MostRecent = "1.26.0",
     MostStable = "1.10.0",
     V1_17_10 = "1.17.10",

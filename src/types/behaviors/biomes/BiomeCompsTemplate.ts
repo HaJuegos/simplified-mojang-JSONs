@@ -1,6 +1,6 @@
 import { BehaviorBiomeComponentBulder } from "../../../builders/behaviors/biomes/BiomeCompBuilder";
 
-export {
+export type {
     BPBiomeFile,
     BPBiomeComponent,
 };

@@ -27,7 +27,7 @@ export abstract class BehaviorSpawnRuleComponentBuilder<
      * @type {?Component}
      * @protected
      */
-    protected data?: Component;
+    protected data: Component | undefined;
 
     /**
      * Parametros iniciales y eventos de la clase cuando es llamada o inicializada. Para la creacion de un nuevo componente de un spawn rule.

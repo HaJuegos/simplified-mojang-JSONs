@@ -2,8 +2,7 @@ import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { BPItemComponent, BPItemCompOverride } from "./ItemsCompTemplate";
 import { FinalItemsBuilderTemplate } from "../../../builders/behaviors/items/ItemsTemplateBuilder";
 
-export {
-    ItemsFormatVersionList,
+export type {
     MenuDescTypes,
     BPItemDefinition,
     BPItemDefinitionOver,
@@ -17,7 +16,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 13-10-2026
  */
-enum ItemsFormatVersionList {
+export enum ItemsFormatVersionList {
     MostRecent = "1.26.50",
     V1_26_30 = "1.26.30",
     V1_21_100 = "1.21.100",

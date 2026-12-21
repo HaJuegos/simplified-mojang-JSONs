@@ -3,9 +3,7 @@ import * as vanilla from '@minecraft/vanilla-data';
 import { MoLangValue } from '../../MoLang';
 import { EntityFilter, EntityFilterSubject, EntityFilterTrigger, EntitySlotsArmor } from '../../EntityFilters';
 
-export {
-    FormatVersionEntities,
-    SpawnCategoryEntities,
+export type {
     BPEntityOptionalParams,
     BPAnimationScriptEntities,
     BPBoolPropertyEntity,
@@ -526,7 +524,7 @@ type BPEntityEvents<G extends string = string> = BaseEvents<G> | SequenceEvents<
  * @enum {string}
  * @author HaJuegos - 16-09-2026
  */
-enum FormatVersionEntities {
+export enum FormatVersionEntities {
     MostRecent = '1.26.70',
     MostOlder = '1.21.90',
     V1_21_90 = '1.21.90',
@@ -544,7 +542,7 @@ enum FormatVersionEntities {
  * @enum {string}
  * @author HaJuegos - 16-09-2026
  */
-enum SpawnCategoryEntities {
+export enum SpawnCategoryEntities {
     Ambient = 'ambient',
     Axolotls = 'axolotls',
     Creature = 'creature',

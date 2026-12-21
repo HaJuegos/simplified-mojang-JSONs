@@ -1,8 +1,7 @@
 import { EntityFilter } from "../../EntityFilters";
 import { MoLangValue } from "../../MoLang";
 
-export {
-    VanillaFormatVersionList,
+export type {
     ConditionsRulesParams,
     DistributionRulesParams,
 
@@ -15,7 +14,7 @@ export {
  * @author HaJuegos - 24-10-2026
  * @enum {string}
  */
-enum VanillaFormatVersionList {
+export enum VanillaFormatVersionList {
     MostRecent = "1.26.50",
     v1_21_60 = "1.21.60",
     v1_26_10 = "1.21.10",

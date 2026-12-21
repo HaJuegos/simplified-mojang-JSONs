@@ -1,6 +1,6 @@
 import { RawMessage } from "@minecraft/server";
 
-export {
+export type {
     SceneDialogueTypes,
     BPDialogueDefinition,
 };

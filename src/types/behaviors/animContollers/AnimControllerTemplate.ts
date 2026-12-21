@@ -1,7 +1,6 @@
 import { MoLangValue } from '../../MoLang';
 
-export {
-    FormatVersionAnimControllerList,
+export type {
     BPAnimControllerFinalDefinition,
     AnimControllerParamsBase,
     AnimControllerStatesTypes,
@@ -11,7 +10,7 @@ export {
  * Lista de versiones permitidas del controlador de animacion. 
  * @enum {string}
  */
-enum FormatVersionAnimControllerList {
+export enum FormatVersionAnimControllerList {
     MostRecent = "1.10.0",
     V1_8_0 = "1.8.0"
 }

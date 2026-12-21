@@ -27,7 +27,7 @@ export abstract class BehaviorItemsComponentsBuilder<
      * @type {?Component}
      * @protected
      */
-    protected data?: Component;
+    protected data: Component | undefined;
 
     /**
      * Eventos y parametros iniciales de la clase cuando es llamada o inicializada.

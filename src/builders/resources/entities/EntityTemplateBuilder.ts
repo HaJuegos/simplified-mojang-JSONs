@@ -186,6 +186,6 @@ export function createRPEntityClient<
     const TParams extends EntityClientParams<Params>
 >(def: { formatVersion?: RPEntityClientDefinition['formatVersion']; idEntity: string; params: TParams & RPNoExtraEntity<TParams> & { animations?: Record<Params, string>; }; }) {
     return (over: RPEntityClientOverride<TParams> = {}) => {
-        return new FinalRPEntityTemplateBuilder(def, over as RPEntityClientOverride);
+        return new FinalRPEntityTemplateBuilder({ idEntity: def.idEntity, params: def.params, ...(def.formatVersion !== undefined && { formatVersion: def.formatVersion }) }, over as RPEntityClientOverride);
     };
 }

@@ -1,7 +1,7 @@
 import { FinalBiomeBuilderTemplate } from "../../../builders/behaviors/biomes/BiomeTemplateBuilder";
 import { BPBiomeComponent } from "./BiomeCompsTemplate";
 
-export {
+export type {
     BPBiomeDefinition,
     BPBiomeOverride,
     BPBiomeTemplateInstance,

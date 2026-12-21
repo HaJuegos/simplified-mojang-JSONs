@@ -25,7 +25,7 @@ export abstract class BehaviorEntityComponentBuilder<Component extends BPCompone
      * @author HaJuegos- 21-09-2026
      * @protected
      */
-    protected data?: Component;
+    protected data: Component | undefined;
 
     /**
      * Eventos y parametros iniciales de la clase cuando es llamada o inicializada.

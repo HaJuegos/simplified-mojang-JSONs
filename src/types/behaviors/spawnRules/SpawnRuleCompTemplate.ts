@@ -1,6 +1,6 @@
 import { BehaviorSpawnRuleComponentBuilder } from "../../../builders/behaviors/spawnRules/SpawnRuleCompBuilder";
 
-export {
+export type {
     BPSpawnRuleFile,
     BPSpawnRuleComponent,
 };

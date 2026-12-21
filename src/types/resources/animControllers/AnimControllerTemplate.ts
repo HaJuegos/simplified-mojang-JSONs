@@ -1,7 +1,7 @@
 import { AnimControllerParamsBase, AnimControllerStatesTypes, BPAnimControllerFinalDefinition } from "../../behaviors/animContollers/AnimControllerTemplate";
 import { MoLangValue } from "../../MoLang";
 
-export {
+export type {
     RPAnimControllerDefinition,
     RPAnimControllerOverride,
     RPNoExtraStates,

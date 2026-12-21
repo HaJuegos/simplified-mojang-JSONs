@@ -1,12 +1,10 @@
 import { MinecraftBlockTypes } from "@minecraft/vanilla-data";
 import { MoLangValue } from "../../MoLang";
 
-export {
+export type {
     BPFeatureDefinition,
     BPFeatureOverride,
 
-    VanillaFormatVersionsFeature,
-    FeatureListTypes,
     FeatureMapList,
 };
 
@@ -15,7 +13,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 22-10-2026
  */
-enum VanillaFormatVersionsFeature {
+export enum VanillaFormatVersionsFeature {
     MostRecent = "1.26.50",
     v1_26_10 = "1.26.10",
     v1_21_60 = "1.21.60",
@@ -30,7 +28,7 @@ enum VanillaFormatVersionsFeature {
  * @enum {string}
  * @author HaJuegos - 22-10-2026
  */
-enum FeatureListTypes {
+export enum FeatureListTypes {
     AggregateFeature = "minecraft:aggregate_feature",
     CaveCarverFeature = "minecraft:cave_carver_feature",
     ConditionalList = "minecraft:conditional_list",

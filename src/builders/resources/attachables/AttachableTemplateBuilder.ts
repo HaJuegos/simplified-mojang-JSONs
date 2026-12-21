@@ -152,10 +152,8 @@ export class FinalRPAttachableTemplateBuilder extends ResourceAttachableBuilder 
 export function createRPAttachable<
     const Params extends string,
     const TAttach extends AttachableBaseParams<Params>
->(def: {
-    formatVersion?: RPAttachableDefinition['formatVersion']; idAttach: string; attachable: TAttach & RPNoExtraAttachable<TAttach> & { animations?: Record<Params, string>; };
-}) {
+>(def: { formatVersion?: RPAttachableDefinition['formatVersion']; idAttach: string; attachable: TAttach & RPNoExtraAttachable<TAttach> & { animations?: Record<Params, string>; }; }) {
     return (over: RPAttachableOverride<TAttach> = {}) => {
-        return new FinalRPAttachableTemplateBuilder(def, over as RPAttachableOverride);
+        return new FinalRPAttachableTemplateBuilder({ idAttach: def.idAttach, attachable: def.attachable, ...(def.formatVersion !== undefined && { formatVersion: def.formatVersion }) }, over as RPAttachableOverride);
     };
 }

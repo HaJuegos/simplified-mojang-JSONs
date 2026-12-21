@@ -27,7 +27,7 @@ export abstract class BehaviorBlockComponentBuilder<
      * @type {?Comp}
      * @private
      */
-    private data?: Comp;
+    protected data: Comp | undefined;
 
     /**
      * Parametros iniciales de la clase cuando es llamada o inicializada. Para la creacion de un nuevo componente los datos iniciales.

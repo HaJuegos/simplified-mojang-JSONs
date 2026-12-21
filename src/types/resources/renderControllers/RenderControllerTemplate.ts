@@ -1,10 +1,9 @@
 import { MoLangValue } from "../../MoLang";
 
-export {
+export type {
     RPRenderControllerDefinition,
     RPRenderControllerOverride,
 
-    FormatVersionRenderList,
     RenderControllerBaseParams,
 };
 
@@ -13,7 +12,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 31-10-2026
  */
-enum FormatVersionRenderList {
+export enum FormatVersionRenderList {
     MostRecent = "1.10.0",
     V1_8_0 = "1.8.0",
 }

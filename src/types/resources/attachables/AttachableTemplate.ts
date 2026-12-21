@@ -1,8 +1,7 @@
 import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { MoLangValue } from "../../MoLang";
 
-export {
-    FormatVersionAttachList,
+export type {
     RPAttachableDefinition,
     RPAttachableOverride,
     AttachableBaseParams,
@@ -24,7 +23,7 @@ export {
  * @author HaJuegos - 29-10-2026
  * @enum {string}
  */
-enum FormatVersionAttachList {
+export enum FormatVersionAttachList {
     MostRecent = "1.10.0",
     V1_8_0 = "1.8.0"
 }

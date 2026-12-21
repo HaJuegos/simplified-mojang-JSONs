@@ -1,6 +1,6 @@
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
 
-export {
+export type {
     BPItemFile,
     BPItemComponent,
     BPItemCompOverride,

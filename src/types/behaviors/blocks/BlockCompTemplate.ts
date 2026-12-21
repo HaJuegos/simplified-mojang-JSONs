@@ -1,6 +1,6 @@
 import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/blocks/BlockCompBuilder";
 
-export {
+export type {
     BPBlockFile,
     BPBlockComponent,
 };

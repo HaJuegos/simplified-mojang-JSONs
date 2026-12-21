@@ -94,12 +94,16 @@ export class ExportJsonConsoleManager {
      */
     private static parseArgs(argv: string[]): CmdArgsParams {
         const has = (flag: string) => argv.includes(flag);
+        const input = this.readArg(argv, "--input");
+        const output = this.readArg(argv, "--output");
+        const projectRoot = this.readArg(argv, "--project-root");
+        const tsconfig = this.readArg(argv, "--tsconfig");
 
         return {
-            input: this.readArg(argv, "--input"),
-            output: this.readArg(argv, "--output"),
-            projectRoot: this.readArg(argv, "--project-root"),
-            tsconfig: this.readArg(argv, "--tsconfig"),
+            ...(input !== undefined && { input }),
+            ...(output !== undefined && { output }),
+            ...(projectRoot !== undefined && { projectRoot }),
+            ...(tsconfig !== undefined && { tsconfig }),
             typecheck: has("--typecheck"),
             noTypecheck: has("--no-typecheck"),
             help: has("--help") || has("-h")
@@ -155,10 +159,10 @@ export class ExportJsonConsoleManager {
 
             const result = await ExportToJsonManager.exportTemplatesToJson({
                 projectRoot,
-                inputDir: args.input,
-                outDir: args.output,
-                tsConfigPath: args.tsconfig,
-                typeCheck: args.noTypecheck ? false : (args.typecheck ? true : undefined)
+                ...(args.input !== undefined && { inputDir: args.input }),
+                ...(args.output !== undefined && { outDir: args.output }),
+                ...(args.tsconfig !== undefined && { tsConfigPath: args.tsconfig }),
+                ...(args.noTypecheck ? { typeCheck: false } : args.typecheck ? { typeCheck: true } : {})
             });
 
             console.log(`[smj-export-json] scanned=${result.checked} exported=${result.exported} failed=${result.fails} warnings=${result.warns.length}`);

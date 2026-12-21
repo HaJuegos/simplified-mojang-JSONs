@@ -1,7 +1,6 @@
 import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 
-export {
-    TypeRecipesVanillaEnums,
+export type {
     RecipeBrewingTypes,
     RecipeFurnaceTypes,
     RecipeShaped,
@@ -20,7 +19,7 @@ export {
  * @enum {string}
  * @author HaJuegos - 11-10-2026
  */
-enum TypeRecipesVanillaEnums {
+export enum TypeRecipesVanillaEnums {
     RecipeBrewingContainer = "minecraft:recipe_brewing_container",
     RecipeBrewingMix = "minecraft:recipe_brewing_mix",
     RecipeFurnace = "minecraft:recipe_furnace",

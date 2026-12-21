@@ -103,8 +103,8 @@ export class SetAngerLevel extends BehaviorEntityComponentBuilder<AngerLevelData
             defaultAnnoyingness: params.defaultAnnoyingness ?? 0,
             defaultProjectileAnnoyingness: params.defaultProjectileAnnoyingness ?? 0,
             maxAnger: params.maxAnger ?? 100,
-            nuisanceFilter: params.nuisanceFilter,
-            onIncreaseSounds: isEvnsArray ? undefined : params.onIncreaseSounds,
+            ...(params.nuisanceFilter !== undefined && { nuisanceFilter: params.nuisanceFilter }),
+            ...(isEvnsArray && { onIncreaseSounds: params.onIncreaseSounds }),
             removeTargetsBelowAngryThreshold: params.removeTargetsBelowAngryThreshold ?? true,
         });
     }
