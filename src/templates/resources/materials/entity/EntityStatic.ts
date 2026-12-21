@@ -29,7 +29,7 @@ export const EntityStatic = createRPEntityMaterial({
                     }
                 },
                 {
-                    skinningColor: {
+                    skinning_color: {
                         "+defines": ["USE_SKINNING", "USE_OVERLAY"],
                         "+states": ["Blending"],
                         vertexFields: [
@@ -42,7 +42,7 @@ export const EntityStatic = createRPEntityMaterial({
                     }
                 },
                 {
-                    skinningAlphatest: {
+                    skinning_alphatest: {
                         "+defines": ["USE_SKINNING", "ALPHA_TEST"],
                         "+states": ["DisableCulling"],
                         vertexFields: [

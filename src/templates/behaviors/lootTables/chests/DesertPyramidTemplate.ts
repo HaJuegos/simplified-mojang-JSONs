@@ -1,4 +1,3 @@
-import { FinalEntityBuilderTemplate } from "../../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { createBPLootTable } from "../../../../builders/behaviors/lootTables/LootTablesTemplateBuilder";
 
 /**
@@ -269,3 +268,4 @@ export const DesertPyramidTemplate = createBPLootTable({
         }
     ]
 });
+

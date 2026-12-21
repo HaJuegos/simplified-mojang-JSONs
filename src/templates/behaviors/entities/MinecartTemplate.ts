@@ -2,7 +2,6 @@ import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { createBPEntity } from "../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
-import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Minecart para la sobreescritura del mismo. Sus datos base ya estan definidos.

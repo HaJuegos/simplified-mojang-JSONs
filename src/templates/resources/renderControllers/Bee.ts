@@ -12,7 +12,7 @@ export const Bee = createRPRenderController({
             idRender: "bee",
             arrays: {
                 textures: {
-                    "array.skins": ["texture.default", "texture.nectar", "texture.angry", "texture.angry_nectar"]
+                    "array.skins": ["Texture.default", "Texture.nectar", "Texture.angry", "Texture.angry_nectar"]
                 }
             },
             geometry: "Geometry.default",
@@ -23,3 +23,5 @@ export const Bee = createRPRenderController({
         }
     ]
 });
+
+

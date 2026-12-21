@@ -1,5 +1,4 @@
 import { createRPRenderController } from "../../../builders/resources/renderControllers/RenderControllerTemplateBuilder";
-import { FormatVersionRenderList } from "../../../types/resources/renderControllers/RenderControllerTemplate";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
@@ -33,3 +32,6 @@ export const PlayerFirstPerson = createRPRenderController({
         }
     ]
 });
+
+
+

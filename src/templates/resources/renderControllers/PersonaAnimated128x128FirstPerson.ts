@@ -40,3 +40,5 @@ export const PersonaAnimated128x128FirstPerson = createRPRenderController({
         }
     ]
 });
+
+

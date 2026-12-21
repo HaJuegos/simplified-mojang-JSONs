@@ -17,3 +17,5 @@ export const ZombieV2 = createRPRenderController({
         }
     ]
 });
+
+

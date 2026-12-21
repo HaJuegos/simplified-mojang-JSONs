@@ -1,4 +1,4 @@
-import { BPFinalDefinitionManifest, BPHeaderParamsTypes } from "../../types/behaviors/ManifestTemplate";
+import { BPFinalDefinitionManifest } from "../../types/behaviors/ManifestTemplate";
 import { BehaviorManifestBuilder } from "./ManifestBuilder";
 
 /**

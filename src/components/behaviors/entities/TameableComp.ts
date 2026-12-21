@@ -1,7 +1,7 @@
 import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityFilter, EntityFilterTrigger, TargetItemsTypes } from "../../../types/EntityFilters";
+import { EntityFilterTrigger, TargetItemsTypes } from "../../../types/EntityFilters";
 
 interface TameableData extends BPComponent {
     probability?: number;

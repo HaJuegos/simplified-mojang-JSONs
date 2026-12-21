@@ -17,3 +17,5 @@ export const ZombieVillagerV2Base = createRPRenderController({
         }
     ]
 });
+
+

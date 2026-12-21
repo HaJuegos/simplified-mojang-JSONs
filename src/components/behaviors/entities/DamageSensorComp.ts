@@ -1,6 +1,6 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityDamageType, EntityFilter, EntityFilterTrigger } from "../../../types/EntityFilters";
+import { EntityDamageType, EntityFilterTrigger } from "../../../types/EntityFilters";
 
 interface DamageSensorData extends BPComponent {
     triggers: TriggerDamageTypes | TriggerDamageTypes[];

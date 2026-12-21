@@ -1,8 +1,6 @@
-import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { EntityFilter, EntityFilterTrigger, TargetItemsTypes } from "../../../types/EntityFilters";
-import { MoLangValue } from "../../../types/MoLang";
 
 interface BehaviorMoveToBlockData extends BPComponent {
     priority: number;

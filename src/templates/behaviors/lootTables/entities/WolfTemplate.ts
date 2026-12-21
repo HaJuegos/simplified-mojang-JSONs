@@ -1,4 +1,3 @@
-import { FinalEntityBuilderTemplate } from "../../../../builders/behaviors/entities/EntityTemplateBuilder";
 import { createBPLootTable } from "../../../../builders/behaviors/lootTables/LootTablesTemplateBuilder";
 
 /**
@@ -9,3 +8,4 @@ import { createBPLootTable } from "../../../../builders/behaviors/lootTables/Loo
 export const WolfTemplate = createBPLootTable({
     pools: []
 });
+

@@ -3,7 +3,6 @@ import { createBPEntity } from "../../../builders/behaviors/entities/EntityTempl
 import { SpawnCategoryEntities } from "../../../types/behaviors/entities/EntitiesEnums";
 import { BPEntityComponents } from "../../../components/behaviors/entities";
 import { EntityFilters } from "../../../utils/EntityFilters";
-import { MoLang } from "../../../utils/MoLang";
 
 /**
  * Plantilla vanilla del Tadpole para la sobreescritura del mismo. Sus datos base ya estan definidos.

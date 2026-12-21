@@ -23,3 +23,5 @@ export const WardenSpots1 = createRPRenderController({
         }
     ]
 });
+
+

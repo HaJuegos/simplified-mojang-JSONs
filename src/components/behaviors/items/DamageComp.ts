@@ -1,5 +1,4 @@
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
-import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 type DamageData = number | {
     value?: number;

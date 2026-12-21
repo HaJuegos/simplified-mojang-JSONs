@@ -45,3 +45,7 @@ export const SalmonAnimation = createRPAnimation({
         }
     ]
 });
+
+
+
+

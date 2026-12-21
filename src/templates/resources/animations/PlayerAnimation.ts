@@ -1,5 +1,4 @@
 import { createRPAnimation } from "../../../builders/resources/animations/AnimationTemplateBuilder";
-import { FormatVersionListAnims } from "../../../types/resources/animations/AnimationTemplate";
 
 /**
  * Plantilla vanilla de animaciones para la sobreescritura de las mismas. Sus datos base ya están definidos.
@@ -1118,3 +1117,6 @@ export const PlayerAnimation = createRPAnimation({
         }
     ]
 });
+
+
+

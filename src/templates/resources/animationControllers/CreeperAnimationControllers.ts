@@ -1,5 +1,4 @@
 import { createRPAnimController } from "../../../builders/resources/animControllers/AnimControllerTemplateBuilder";
-import { FormatVersionAnimControllerList } from "../../../types/behaviors/animContollers/AnimControllerTemplate";
 
 /**
  * Plantilla vanilla de controladores de animación para la sobreescritura de los mismos. Sus datos base ya están definidos.
@@ -36,3 +35,6 @@ export const CreeperAnimationControllers = createRPAnimController({
         }
     ]
 });
+
+
+

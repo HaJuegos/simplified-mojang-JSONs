@@ -238,3 +238,7 @@ export const DressingRoomReactOfferBottom2 = createRPAnimation({
         }
     ]
 });
+
+
+
+

@@ -1,5 +1,4 @@
 import { MaterialBaseParams, RPEntityMaterialDefinition, RPEntityMaterialOverride } from "../../../../types/resources/materials/entity/MaterialEntityTemplates";
-import { FinalRPEntityTemplateBuilder } from "../../entities/EntityTemplateBuilder";
 import { ResourceMaterialEntityBuilder } from "./MaterialEntityBuilder";
 
 /**

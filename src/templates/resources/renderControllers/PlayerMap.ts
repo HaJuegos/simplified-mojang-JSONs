@@ -1,5 +1,4 @@
 import { createRPRenderController } from "../../../builders/resources/renderControllers/RenderControllerTemplateBuilder";
-import { FormatVersionRenderList } from "../../../types/resources/renderControllers/RenderControllerTemplate";
 
 /**
  * Plantilla vanilla del render controller para la sobreescritura del mismo. Sus datos base ya están definidos.
@@ -23,3 +22,6 @@ export const PlayerMap = createRPRenderController({
         }
     ]
 });
+
+
+

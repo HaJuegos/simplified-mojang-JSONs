@@ -1,8 +1,7 @@
-import { MinecraftBlockTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftBlockTypes } from "@minecraft/vanilla-data";
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 import { EntityFiltersTarget, TargetItemsTypes } from "../../../types/EntityFilters";
-import { MoLangValue } from "../../../types/MoLang";
 
 type TargetSelectionMethod = 'random' | 'nearest';
 

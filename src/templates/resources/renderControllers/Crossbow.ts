@@ -12,22 +12,22 @@ export const Crossbow = createRPRenderController({
             arrays: {
                 textures: {
                     "array.crossbowTextureFrames": [
-                        "texture.default",
-                        "texture.crossbow_pulling_0",
-                        "texture.crossbow_pulling_1",
-                        "texture.crossbow_pulling_2",
-                        "texture.crossbow_arrow",
-                        "texture.crossbow_rocket"
+                        "Texture.default",
+                        "Texture.crossbow_pulling_0",
+                        "Texture.crossbow_pulling_1",
+                        "Texture.crossbow_pulling_2",
+                        "Texture.crossbow_arrow",
+                        "Texture.crossbow_rocket"
                     ]
                 },
                 geometries: {
                     "array.crossbowGeoFrames": [
-                        "geometry.default",
-                        "geometry.crossbow_pulling_0",
-                        "geometry.crossbow_pulling_1",
-                        "geometry.crossbow_pulling_2",
-                        "geometry.crossbow_arrow",
-                        "geometry.crossbow_rocket"
+                        "Geometry.default",
+                        "Geometry.crossbow_pulling_0",
+                        "Geometry.crossbow_pulling_1",
+                        "Geometry.crossbow_pulling_2",
+                        "Geometry.crossbow_arrow",
+                        "Geometry.crossbow_rocket"
                     ]
                 }
             },
@@ -35,7 +35,9 @@ export const Crossbow = createRPRenderController({
             materials: [
                 { "*": "variable.is_enchanted ? material.enchanted : material.default" }
             ],
-            textures: [`array.crossbow_texture_frames[${MoLang.getAnimationFrame()}]`, "texture.enchanted"]
+            textures: [`array.crossbow_texture_frames[${MoLang.getAnimationFrame()}]`, "Texture.enchanted"]
         }
     ]
 });
+
+

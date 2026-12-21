@@ -11,8 +11,8 @@ export const BeeV2 = createRPRenderController({
             idRender: "bee.v2",
             arrays: {
                 textures: {
-                    "array.skins": ["texture.default", "texture.nectar", "texture.angry", "texture.angry_nectar"],
-                    "array.babySkins": ["texture.baby_default", "texture.baby_nectar", "texture.baby_angry", "texture.baby_angry_nectar"]
+                    "array.skins": ["Texture.default", "Texture.nectar", "Texture.angry", "Texture.angry_nectar"],
+                    "array.babySkins": ["Texture.baby_default", "Texture.baby_nectar", "Texture.baby_angry", "Texture.baby_angry_nectar"]
                 }
             },
             geometry: `${MoLang.isBaby()} ? Geometry.baby : Geometry.default`,
@@ -25,3 +25,5 @@ export const BeeV2 = createRPRenderController({
         }
     ]
 });
+
+

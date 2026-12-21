@@ -25,3 +25,5 @@ export const SkeletonHorseV3 = createRPRenderController({
         }
     ]
 });
+
+

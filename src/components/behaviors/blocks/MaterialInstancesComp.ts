@@ -1,5 +1,4 @@
 import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/blocks/BlockCompBuilder";
-import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 type TintsVanillaTypes = "birch_foliage" | "default_foliage" | "dry_foliage" | "evergreen_foliage" | "grass" | "water" | "none" | (string & {});
 

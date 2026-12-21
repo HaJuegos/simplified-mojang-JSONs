@@ -32,7 +32,7 @@ export class FinalDimensionTemplateBuilder extends BehaviorDimensionBuilder {
             }
 
             if (over.components) {
-                for (const [id, value] of Object.entries(over.components as Record<string, unknown>)) {
+                for (const [_, value] of Object.entries(over.components as Record<string, unknown>)) {
                     if (value == undefined) {
                         continue;
                     }

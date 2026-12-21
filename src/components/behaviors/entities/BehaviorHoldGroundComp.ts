@@ -1,6 +1,6 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityFilter, EntityFiltersTarget } from "../../../types/EntityFilters";
+import { EntityFiltersTarget } from "../../../types/EntityFilters";
 
 interface BehaviorHoldGroundData extends BPComponent {
     priority: number;

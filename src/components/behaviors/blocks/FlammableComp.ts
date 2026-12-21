@@ -1,5 +1,4 @@
 import { BehaviorBlockComponentBuilder } from "../../../builders/behaviors/blocks/BlockCompBuilder";
-import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 type FlammableData = boolean | {
     catchChanceModifier: number;

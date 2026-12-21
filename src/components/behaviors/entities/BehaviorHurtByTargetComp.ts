@@ -1,6 +1,6 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityAttackableTargetFilters, EntityFiltersTarget } from "../../../types/EntityFilters";
+import { EntityAttackableTargetFilters } from "../../../types/EntityFilters";
 
 interface BehaviorHurtByTargetData extends BPComponent {
     priority: number;

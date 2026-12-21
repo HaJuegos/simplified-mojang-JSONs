@@ -1,5 +1,3 @@
-import { RGB } from "@minecraft/server";
-
 export {
     RPFogDefinition,
     RPFogOverride,

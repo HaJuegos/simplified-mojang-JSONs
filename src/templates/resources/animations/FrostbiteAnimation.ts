@@ -1,5 +1,4 @@
 import { createRPAnimation } from "../../../builders/resources/animations/AnimationTemplateBuilder";
-import { FormatVersionListAnims } from "../../../types/resources/animations/AnimationTemplate";
 import { MoLang } from "../../../utils/MoLang";
 
 /**
@@ -50,3 +49,6 @@ export const FrostbiteAnimation = createRPAnimation({
         }
     ]
 });
+
+
+

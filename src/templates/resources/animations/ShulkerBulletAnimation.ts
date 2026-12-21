@@ -24,3 +24,7 @@ export const ShulkerBulletAnimation = createRPAnimation({
         }
     ]
 });
+
+
+
+

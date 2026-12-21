@@ -1,8 +1,7 @@
-import { MinecraftBlockTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { MinecraftBlockTypes } from "@minecraft/vanilla-data";
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { MoLangValue } from "../../../types/MoLang";
-import { EntityFilter, EntityFilterTrigger, TargetItemsTypes } from "../../../types/EntityFilters";
+import { EntityFilterTrigger, TargetItemsTypes } from "../../../types/EntityFilters";
 
 interface BehaviorLayEggData extends BPComponent {
     priority: number;

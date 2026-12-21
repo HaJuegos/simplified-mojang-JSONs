@@ -1,6 +1,5 @@
 import { RawMessage } from "@minecraft/server";
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
-import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 type InteractButtonData = string | boolean | RawMessage;
 

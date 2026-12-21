@@ -1,6 +1,6 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityFilter, EntityFilterTrigger } from "../../../types/EntityFilters";
+import { EntityFilterTrigger } from "../../../types/EntityFilters";
 
 interface BehaviorRamAttackData extends BPComponent {
     priority: number;

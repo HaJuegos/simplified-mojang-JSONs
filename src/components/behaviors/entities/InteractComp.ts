@@ -1,6 +1,6 @@
 import { BehaviorEntityComponentBuilder } from "../../../builders/behaviors/entities/EntityCompsBuilder";
 import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
-import { EntityFilter, EntityFilterTrigger, EntitySlotsArmor } from "../../../types/EntityFilters";
+import { EntityFilterTrigger, EntitySlotsArmor } from "../../../types/EntityFilters";
 
 interface InteractData extends BPComponent {
     interactions: InteractionsTypes[];

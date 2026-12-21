@@ -26,3 +26,5 @@ export const StriderV2 = createRPRenderController({
         }
     ]
 });
+
+

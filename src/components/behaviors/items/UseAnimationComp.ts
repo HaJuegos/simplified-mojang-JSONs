@@ -1,5 +1,4 @@
 import { BehaviorItemsComponentsBuilder } from "../../../builders/behaviors/items/ItemsCompsBuilder";
-import { BPComponent } from "../../../types/behaviors/entities/EntitiesComps";
 
 type AnimationsVanillaTypes = "bow" | "brush" | "camera" | "crossbow" | "drink" | "eat" | "none" | "spear" | "spyglass";
 
