@@ -33,7 +33,7 @@ export const ArmorStandEntity = createRPEntityClient({
             "controller.holding_heavy_core": "controller.animation.armor_stand.holding_heavy_core"
         },
         scripts: {
-            initialize: [
+            preAnimation: [
                 `${MoLang.variable("armor_stand.pose_index")} = 0;`,
                 `${MoLang.variable("armor_stand.hurt_time")} = 0;`
             ],

@@ -30,12 +30,11 @@ export const GuardianEntityV1 = createRPEntityClient({
             move_eye: "animation.guardian.move_eye.v1.0"
         },
         scripts: {
-            initialize: [
+            preAnimation: [
                 `${MoLang.variable("spike_animation_speed")} = 0.0;`,
                 `${MoLang.variable("tail_animation_speed")} = 0.0;`,
-                `${MoLang.variable("tail_swim")} = 0.0;`
-            ],
-            preAnimation: [
+                `${MoLang.variable("tail_swim")} = 0.0;`,
+
                 `variable.spike_shake = Math.sin(${MoLang.lifeTime()} * 2000)/50;`,
                 `variable.spike_animation_speed = ${MoLang.lifeTime()} < 0.1 ? 0.0 : (!${MoLang.isInWater()} ? (Math.round(Math.sin(${MoLang.lifeTime()} * 2000)) == 0.0 ? (Math.random(0.0, 1.0)) : (variable.spike_animation_speed)) : (${MoLang.isMoving()} ? (variable.spike_animation_speed - variable.spike_animation_speed * 0.06) : (variable.spike_animation_speed + (1.0 - variable.spike_animation_speed) * 0.06)));`,
                 `${MoLang.variable("spike_extension")} = (1.0 - ${MoLang.variable("spike_animation_speed")}) * 0.55;`,

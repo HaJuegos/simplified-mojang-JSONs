@@ -26,7 +26,7 @@ export const FoxV2 = createRPRenderController({
                 { "*": "Material.default" }
             ],
             textures: [
-                `${MoLang.isBaby()} ? ${MoLang.isSleeping()} ? Array.baby_sleep[${MoLang.variant()}] : Array.baby_skins[${MoLang.variant()}] : Array.skins[${MoLang.variant()}]`
+                `${MoLang.isBaby()} ? ${MoLang.isSleeping()} ? Array.babySleep[${MoLang.variant()}] : Array.babySkins[${MoLang.variant()}] : Array.skins[${MoLang.variant()}]`
             ]
         }
     ]

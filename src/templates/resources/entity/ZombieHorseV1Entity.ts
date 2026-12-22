@@ -27,14 +27,13 @@ export const ZombieHorseV1Entity = createRPEntityClient({
             look_at_player: "animation.horse.look_at_player"
         },
         scripts: {
-            initialize: [
+            preAnimation: [
                 `${MoLang.variable("eat_anim")} = 0.0;`,
                 `${MoLang.variable("mouth_anim")} = 0.0;`,
                 `${MoLang.variable("leg_back_origin")} = ${MoLang.boneOrigin("leg1a")};`,
                 `${MoLang.variable("leg_front_origin")} = ${MoLang.boneOrigin("leg3a")};`,
-                `${MoLang.variable("head_rotation")} = ${MoLang.boneRotation("head")};`
-            ],
-            preAnimation: [
+                `${MoLang.variable("head_rotation")} = ${MoLang.boneRotation("head")};`,
+
                 `${MoLang.variable("eat_anim")} = ${MoLang.max(0.0, MoLang.min(`${MoLang.variable("eat_anim")} + (${MoLang.isGrazing()} ? ((1.0 - ${MoLang.variable("eat_anim")}) * 0.4 + 0.05) : -${MoLang.variable("eat_anim")} * 0.4 - 0.05) * ${MoLang.deltaTime()} * 20.0`, 1.0))};`,
                 `${MoLang.variable("mouth_anim")} = ${MoLang.max(0.0, MoLang.min(`${MoLang.variable("mouth_anim")} + (${MoLang.variable("open_mouth")} ? ((1.0 - ${MoLang.variable("mouth_anim")}) * 0.7 + 0.05) : -${MoLang.variable("mouth_anim")} * 0.7 - 0.05) * ${MoLang.deltaTime()} * 20.0`, 1.0))};`,
                 `${MoLang.variable("walk_tail_angle")} = ${MoLang.max(0.0, MoLang.min(`${MoLang.modifiedMoveSpeed()} * 50.0`, 90.0))} * (1.0 - ${MoLang.variable("stand_anim")});`,

@@ -24,8 +24,9 @@ export const FrostbiteEntity = createRPEntityClient({
                 "variable.tpMeleeSpearUseAttachableRotationZ": "public",
                 "variable.useDedicatedBabyArmor": "public"
             },
-            initialize: ["v.tp_melee_spear_base_arm_rotation_x = -30.0;"],
             preAnimation: [
+                "v.tp_melee_spear_base_arm_rotation_x = -30.0;",
+
                 "v.use_dedicated_baby_armor = true;",
                 "v.tcos0 = Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / v.gliding_speed_value * 57.3;",
                 "v.riding_y_offset_baby_scaling = query.is_baby ? -0.5 : 0.0;",

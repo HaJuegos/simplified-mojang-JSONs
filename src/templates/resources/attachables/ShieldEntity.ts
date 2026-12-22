@@ -29,7 +29,7 @@ export const ShieldEntity = createRPAttachable({
             wield_third_person: "animation.shield.wield_third_person"
         },
         scripts: {
-            initialize: [
+            preAnimation: [
                 `${MoLang.variable("main_hand_first_person_pos_x")} = 5.3;`,
                 `${MoLang.variable("main_hand_first_person_pos_y")} = 26.0;`,
                 `${MoLang.variable("main_hand_first_person_pos_z")} = 0.4;`,
@@ -42,9 +42,7 @@ export const ShieldEntity = createRPAttachable({
                 `${MoLang.variable("off_hand_first_person_with_bow_pos_z")} = -25.0;`,
                 `${MoLang.variable("off_hand_first_person_rot_x")} = 1.0;`,
                 `${MoLang.variable("off_hand_first_person_rot_y")} = 176.0;`,
-                `${MoLang.variable("off_hand_first_person_rot_z")} = -2.5;`
-            ],
-            preAnimation: [
+                `${MoLang.variable("off_hand_first_person_rot_z")} = -2.5;`,
                 `${MoLang.variable("is_blocking_main_hand")} = ${MoLang.blocking()} && !${MoLang.isItemNameAny("slot.weapon.offhand", "minecraft:shield")} && ${MoLang.isItemNameAny("slot.weapon.mainhand", "minecraft:shield")};`,
                 `${MoLang.variable("is_blocking_off_hand")} = ${MoLang.blocking()} && ${MoLang.isItemNameAny("slot.weapon.offhand", "minecraft:shield")};`,
                 `${MoLang.variable("is_using_bow")} = (${MoLang.getEquippedItemName()} == 'bow') && (${MoLang.mainHandItemUseDuration()} > 0.0f);`

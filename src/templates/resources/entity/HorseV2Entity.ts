@@ -41,8 +41,10 @@ export const HorseV2Entity = createRPEntityClient({
             tail: "animation.horse.v2.tail"
         },
         scripts: {
-            initialize: [`${MoLang.variable("eat_anim")} = 0.0;`, `${MoLang.variable("mouth_anim")} = 0.0;`],
             preAnimation: [
+                `${MoLang.variable("eat_anim")} = 0.0;`,
+                `${MoLang.variable("mouth_anim")} = 0.0;`,
+
                 `${MoLang.variable("armor_texture_slot")} = ${MoLang.armorTextureSlot(4)};`,
                 `${MoLang.variable("eat_anim")} = ${MoLang.max(0.0, MoLang.min(`${MoLang.variable("eat_anim")} + (${MoLang.isGrazing()} ? ((1.0 - ${MoLang.variable("eat_anim")}) * 0.4 + 0.05) : -${MoLang.variable("eat_anim")} * 0.4 - 0.05) * ${MoLang.deltaTime()} * 20.0`, 1.0))};`,
                 `${MoLang.variable("mouth_anim")} = ${MoLang.max(0.0, MoLang.min(`${MoLang.variable("mouth_anim")} + (${MoLang.variable("open_mouth")} ? ((1.0 - ${MoLang.variable("mouth_anim")}) * 0.7 + 0.05) : -${MoLang.variable("mouth_anim")} * 0.7 - 0.05) * ${MoLang.deltaTime()} * 20.0`, 1.0))};`,

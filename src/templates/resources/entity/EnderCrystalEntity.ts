@@ -15,7 +15,7 @@ export const EnderCrystalEntity = createRPEntityClient({
         geometry: { default: "geometry.ender_crystal" },
         animations: { move: "animation.ender_crystal.move" },
         scripts: {
-            initialize: ["variable.time_offset = Math.random(0, 100000);"],
+            preAnimation: ["variable.time_offset = Math.random(0, 100000);"],
             animate: ["move"],
             shouldUpdateEffectsOffscreen: "1.0"
         },

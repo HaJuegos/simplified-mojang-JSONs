@@ -32,6 +32,10 @@ export const GuardianEntity = createRPEntityClient({
         },
         scripts: {
             preAnimation: [
+                `${MoLang.variable("spike_animation_speed")} = 0.0;`,
+                `${MoLang.variable("tail_animation_speed")} = 0.0;`,
+                `${MoLang.variable("tail_swim")} = 0.0;`,
+
                 `variable.spike_shake = Math.sin(${MoLang.lifeTime()} * 2000)/50;`,
                 `variable.spike_animation_speed = ${MoLang.lifeTime()} < 0.1 ? 0.0 : (!${MoLang.isInWater()} ? (Math.round(Math.sin(${MoLang.lifeTime()} * 2000)) == 0.0 ? (Math.random(0.0, 1.0)) : (variable.spike_animation_speed)) : (${MoLang.isMoving()} ? (variable.spike_animation_speed - variable.spike_animation_speed * 0.06) : (variable.spike_animation_speed + (1.0 - variable.spike_animation_speed) * 0.06)));`,
                 `${MoLang.variable("spike_extension")} = (1.0 - ${MoLang.variable("spike_animation_speed")}) * 0.55;`,
@@ -39,12 +43,7 @@ export const GuardianEntity = createRPEntityClient({
                 `${MoLang.variable("tail_swim")} = ${MoLang.lifeTime()} < 0.1 ? 0.0 : (${MoLang.variable("tail_swim")} + ${MoLang.variable("tail_animation_speed")});`,
                 "variable.tail_base_angle = Math.sin(variable.tail_swim*20.0);"
             ],
-            animate: ["setup", "spikes", "swim", "look_at_target", "move_eye"],
-            initialize: [
-                `${MoLang.variable("spike_animation_speed")} = 0.0;`,
-                `${MoLang.variable("tail_animation_speed")} = 0.0;`,
-                `${MoLang.variable("tail_swim")} = 0.0;`
-            ]
+            animate: ["setup", "spikes", "swim", "look_at_target", "move_eye"]
         },
         renderControllers: ["controller.render.guardian"],
         spawnEgg: { texture: "spawn_egg_guardian" }

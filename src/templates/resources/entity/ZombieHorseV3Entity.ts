@@ -36,8 +36,9 @@ export const ZombieHorseV3Entity = createRPEntityClient({
             look_at_player: "animation.horse.v3.look_at_player"
         },
         scripts: {
-            initialize: [`${MoLang.variable("eat_anim")} = 0.0;`],
             preAnimation: [
+                `${MoLang.variable("eat_anim")} = 0.0;`,
+
                 `${MoLang.variable("armor_texture_slot")} = ${MoLang.armorTextureSlot(4)};`,
                 `${MoLang.variable("eat_anim")} = ${MoLang.max(0.0, MoLang.min(`${MoLang.variable("eat_anim")} + (${MoLang.isGrazing()} ? ((1.0 - ${MoLang.variable("eat_anim")}) * 0.4 + 0.05) : -${MoLang.variable("eat_anim")} * 0.4 - 0.05) * ${MoLang.deltaTime()} * 20.0`, 1.0))};`,
                 `${MoLang.variable("head_x_rot")} = ${MoLang.targetXRotation()} + (${MoLang.modifiedMoveSpeed()} > 0.2 ? (${MoLang.cos(`${MoLang.modifiedDistanceMoved()} * 11.46`)} * 11.46 * ${MoLang.modifiedMoveSpeed()} + ${MoLang.modifiedMoveSpeed()} * 11.46) : 0.0);`,

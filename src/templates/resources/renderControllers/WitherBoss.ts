@@ -18,7 +18,7 @@ export const WitherBoss = createRPRenderController({
             materials: [
                 { "*": "Material.default" }
             ],
-            textures: ["Array.wither_state[variable.display_normal_skin]"],
+            textures: ["Array.witherState[variable.display_normal_skin]"],
             overlayColor: {
                 r: "variable.is_invulnerable ? 1.0 : this",
                 g: "variable.is_invulnerable ? 1.0 : this",

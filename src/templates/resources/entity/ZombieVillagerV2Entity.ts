@@ -53,6 +53,8 @@ export const ZombieVillagerV2Entity = createRPEntityClient({
         },
         scripts: {
             preAnimation: [
+                `${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`,
+
                 "variable.use_dedicated_baby_armor = true;",
                 `${MoLang.variable("num_professions")} = 15;`,
                 `${MoLang.variable("profession_index")} = ((${MoLang.variant()} < ${MoLang.variable("num_professions")}) ? ${MoLang.variant()} : 0);`,
@@ -96,7 +98,6 @@ export const ZombieVillagerV2Entity = createRPEntityClient({
                 "variable.tpMeleeSpearUseAttachableRotationZ": "public",
                 "variable.useDedicatedBabyArmor": "public"
             },
-            initialize: [`${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`],
             animate: [
                 "humanoid_base_pose_controller",
                 "look_at_target_controller",

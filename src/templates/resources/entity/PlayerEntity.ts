@@ -36,14 +36,13 @@ export const PlayerEntity = createRPEntityClient({
                 "variable.chargeAmount": "public",
                 "variable.offhandMeleeSpearEquipped": "public"
             },
-            initialize: [
+            preAnimation: [
                 `${MoLang.variable("is_holding_right")} = 0.0;`,
                 `${MoLang.variable("is_blinking")} = 0.0;`,
                 `${MoLang.variable("last_blink_time")} = 0.0;`,
                 `${MoLang.variable("hand_bob")} = 0.0;`,
-                `${MoLang.variable("melee_spear_java_to_bedrock_scale")} = 40.0;`
-            ],
-            preAnimation: [
+                `${MoLang.variable("melee_spear_java_to_bedrock_scale")} = 40.0;`,
+
                 `${MoLang.variable("helmet_layer_visible")} = !${MoLang.hasHeadGear()};`,
                 `${MoLang.variable("leg_layer_visible")} = 1.0;`,
                 `${MoLang.variable("boot_layer_visible")} = 1.0;`,

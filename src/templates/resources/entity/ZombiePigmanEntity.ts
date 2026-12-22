@@ -23,6 +23,8 @@ export const ZombiePigmanEntity = createRPEntityClient({
         spawnEgg: { texture: "spawn_egg_zombified_piglin" },
         scripts: {
             preAnimation: [
+                `${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`,
+
                 "v.use_dedicated_baby_armor = true;",
                 `v.tcos0 = (Math.cos(${MoLang.modifiedDistanceMoved()} * 38.17) * ${MoLang.modifiedMoveSpeed()} / v.gliding_speed_value) * 57.3;`,
                 `${MoLang.variable("riding_y_offset_baby_scaling")} = ${MoLang.isBaby()} ? -0.5 : 0.0;`,
@@ -64,7 +66,6 @@ export const ZombiePigmanEntity = createRPEntityClient({
                 "variable.tpMeleeSpearUseAttachableRotationZ": "public",
                 "variable.useDedicatedBabyArmor": "public"
             },
-            initialize: [`${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`],
             animate: [
                 "humanoid_base_pose_controller",
                 "look_at_target_controller",

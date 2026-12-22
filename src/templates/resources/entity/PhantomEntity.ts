@@ -16,13 +16,12 @@ export const PhantomEntity = createRPEntityClient({
         geometry: { default: "geometry.phantom" },
         scripts: {
             preAnimation: [
-                `variable.wingRotZ = 16.0 * Math.sin((variable.RuntimeID * 3 + ${MoLang.lifeTime()} * 20.0) * 7.448454);`,
-                `variable.tailRotX = -5.0 * Math.sin((variable.RuntimeID * 3 + ${MoLang.lifeTime()} * 20.0) * 14.896908) - 5.0;`
-            ],
-            initialize: [
                 `${MoLang.variable("runtimeid")} = 0;`,
                 `${MoLang.variable("tailrotx")} = -5.0;`,
-                `${MoLang.variable("wingrotz")} = 0.0;`
+                `${MoLang.variable("wingrotz")} = 0.0;`,
+
+                `variable.wingRotZ = 16.0 * Math.sin((variable.RuntimeID * 3 + ${MoLang.lifeTime()} * 20.0) * 7.448454);`,
+                `variable.tailRotX = -5.0 * Math.sin((variable.RuntimeID * 3 + ${MoLang.lifeTime()} * 20.0) * 14.896908) - 5.0;`
             ],
             animate: ["phantom_base_pose_controller", "move", "controller_phantom_base_pose", "controller_move"],
             shouldUpdateEffectsOffscreen: "1.0"

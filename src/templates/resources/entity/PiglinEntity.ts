@@ -22,6 +22,8 @@ export const PiglinEntity = createRPEntityClient({
         spawnEgg: { texture: "spawn_egg_piglin" },
         scripts: {
             preAnimation: [
+                `${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`,
+
                 "v.use_dedicated_baby_armor = true;",
                 `v.tcos0 = (Math.cos(${MoLang.modifiedDistanceMoved()} * 38.17) * ${MoLang.modifiedMoveSpeed()} / v.gliding_speed_value) * 57.3;`,
                 "v.attack = Math.sin((1.0 - (1.0 - v.attack_time) * (1.0 - v.attack_time)) * 180.0) * 57.3;",
@@ -80,7 +82,6 @@ export const PiglinEntity = createRPEntityClient({
                 "variable.tpMeleeSpearUseAttachableRotationZ": "public",
                 "variable.useDedicatedBabyArmor": "public"
             },
-            initialize: [`${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`],
             shouldUpdateEffectsOffscreen: "1.0",
             scale: `${MoLang.isBaby()} ? 2.0 : 1.0`
         },

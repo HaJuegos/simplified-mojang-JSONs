@@ -22,6 +22,8 @@ export const HuskEntity = createRPEntityClient({
         },
         scripts: {
             preAnimation: [
+                `${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`,
+
                 "v.use_dedicated_baby_armor = true;",
                 `v.tcos0 = (Math.cos(${MoLang.modifiedDistanceMoved()} * 38.17) * ${MoLang.modifiedMoveSpeed()} / v.gliding_speed_value) * 57.3;`,
                 `${MoLang.variable("riding_y_offset_baby_scaling")} = ${MoLang.isBaby()} ? -0.5 : 0.0;`,
@@ -63,7 +65,6 @@ export const HuskEntity = createRPEntityClient({
                 "variable.tpMeleeSpearUseAttachableRotationZ": "public",
                 "variable.useDedicatedBabyArmor": "public"
             },
-            initialize: [`${MoLang.variable("tp_melee_spear_base_arm_rotation_x")} = -30.0;`],
             animate: [
                 "look_at_target_controller",
                 "move_controller",
