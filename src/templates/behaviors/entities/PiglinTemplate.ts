@@ -97,7 +97,10 @@ export const PiglinTemplate = createBPEntity({
                     EntityFilters.hasComponent("minecraft:attack_cooldown", "self", "not")
                 ),
                 angrySoundId: "angry",
-                soundInterval: { rangeMin: 2, rangeMax: 5 }
+                soundInterval: {
+                    rangeMin: 2,
+                    rangeMax: 5
+                }
             })
         ],
         attack_cooldown: [

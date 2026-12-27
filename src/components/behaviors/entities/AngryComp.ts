@@ -104,10 +104,10 @@ export class SetAngry extends BehaviorEntityComponentBuilder<Record<string, unkn
         if (params.soundInterval) {
             if (Array.isArray(params.soundInterval)) {
                 parsedSoundInterval = params.soundInterval;
-            } else if ("range_min" in params.soundInterval && "range_max" in params.soundInterval) {
+            } else {
                 parsedSoundInterval = {
-                    range_min: params.soundInterval.range_min,
-                    range_max: params.soundInterval.range_max
+                    range_min: params.soundInterval.rangeMin,
+                    range_max: params.soundInterval.rangeMax
                 };
             }
         }

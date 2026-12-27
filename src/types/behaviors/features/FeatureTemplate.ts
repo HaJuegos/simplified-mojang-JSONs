@@ -509,16 +509,16 @@ interface StructureTemplateFeatureParams {
 
 interface ConstraintsParams {
     grounded?: {};
-    leveled: {};
-    unburied: {};
+    leveled?: {};
+    unburied?: {};
     maxSteepness?: number;
-    blockIntersection: BlockIntersParams;
+    blockIntersection?: BlockIntersParams;
 }
 
 interface BlockIntersParams {
     blockAllowlist: (string | MinecraftBlockTypes | BlockDataTypes)[];
     blockWhitelist?: (string | MinecraftBlockTypes | BlockDataTypes)[];
-    onlyCheckIntersectionForMotionBlockingBlocks: boolean;
+    onlyCheckIntersectionForMotionBlockingBlocks?: boolean;
 }
 
 

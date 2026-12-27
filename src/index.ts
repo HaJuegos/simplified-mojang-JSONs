@@ -90,6 +90,7 @@ export type { RPRenderControllerDefinition, RPRenderControllerOverride } from ".
 export { FormatVersionAnimControllerList } from "./types/behaviors/animContollers/AnimControllerTemplate";
 export { SpawnCategoryEntities, FormatVersionEntities } from "./types/behaviors/entities/EntitiesEnums";
 export { TypeRecipesVanillaEnums } from "./types/behaviors/recipes/RecipeTemplate";
+export { FeatureListTypes } from "./types/behaviors/features/FeatureTemplate";
 
 export { FormatVersionListAnims } from "./types/resources/animations/AnimationTemplate";
 export { FormatVersionAttachList } from "./types/resources/attachables/AttachableTemplate";
