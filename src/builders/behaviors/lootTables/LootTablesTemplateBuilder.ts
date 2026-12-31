@@ -19,7 +19,7 @@ export class FinalLootTableBuilderTemplate extends BehaviorLooTablesBuilder {
     /**
      * Argumentos principales para la creacion de un Loot Table de una plantilla en concreto.
      * @param {BPLootTableTemplateDef} def Los valores a definir fijos en el loot table.
-     * @param {BPLootTableTemplateOver} over Los valores a modificar post-edicion en el loot table.
+     * @param {BPLootTableFinalOverDefinition} over Los valores a modificar post-edicion en el loot table.
      * @author HaJuegos - 11-10-2026 
      * @constructor
      * @public
@@ -37,7 +37,7 @@ export class FinalLootTableBuilderTemplate extends BehaviorLooTablesBuilder {
                     const index = Number(indexStr);
 
                     if (!isNaN(index) && pools[index] && patch != null) {
-                        pools[index] = { ...pools[index], ...patch } as PoolsParamsTypes;
+                        pools[index] = this.mergePatch(pools[index], patch) as PoolsParamsTypes;
                     }
                 }
             }
@@ -179,6 +179,36 @@ export class FinalLootTableBuilderTemplate extends BehaviorLooTablesBuilder {
     }
 
     /**
+     * Metodo auxiliar principal que permite combinar recursivamente los datos de un plantilla con las modificaciones proporcionadas.
+     * @param {unknown} base Base original a considerar.
+     * @param {unknown} patch Modificaciones a considerar.
+     * @returns {unknown} Devuelve el resultado de las combinaciones validadas.
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private mergePatch(base: unknown, patch: unknown): unknown {
+        if (patch === undefined) return base;
+
+        if (Array.isArray(base) && Array.isArray(patch)) {
+            return base.map((value, index) =>
+                this.mergePatch(value, patch[index])
+            );
+        }
+
+        if (base && patch && typeof base === "object" && typeof patch === "object") {
+            const result = { ...base } as Record<string, unknown>;
+
+            for (const [key, value] of Object.entries(patch)) {
+                result[key] = this.mergePatch(result[key], value);
+            }
+
+            return result;
+        }
+
+        return patch;
+    }
+
+    /**
      * Metodo principal final que convierte toda la plantilla definitiva en JSON en texto estructurado.
      * @returns {string} Devuelve el JSON final en su estructura final.
      * @author HaJuegos - 08-10-2026 
@@ -190,19 +220,20 @@ export class FinalLootTableBuilderTemplate extends BehaviorLooTablesBuilder {
 }
 
 /**
- * Funcion principal de fabrica para la creacion de un Loot Table a patir de una definicion fija.
- * @param {BPLootTableTemplateDef<Pools>} def Definicion base de los parametros para la plantilla fija. 
- * @returns {<const AddPools extends readonly PoolsParamsTypes[] = []>(over?: BPLootTableTemplateOver<Pools, AddPools>) => FinalLootTableBuilderTemplate} Devuelve el objecto mismo para las modificaciones finales en caso de requerirse, a base de la plantilla fija creada.
- * @template {readonly PoolsParamsTypes[]} Pools Pools a validar para la plantilla a editar.
- * @author HaJuegos - 08-10-2026
+ * Funcion de fabrica para la craecion de una plantilla loot table nueva en concreto.
+ * @template {readonly PoolsParamsTypes[]} Pools Pools base de la plantilla a crear.
+ * @param {BPLootTableTemplateDef<Pools>} def Definicion original de la plantilla.
+ * @returns {<const AddPools extends readonly PoolsParamsTypes[] = [], const Patch extends readonly unknown[] = []>(over?: BPLootTableTemplateOver<...>) => FinalLootTableBuilderTemplate} Devuelve una funcion final para permitir modificar, añadir o eliminar datos de la plantilla base final y obtener su instancia final.
+ * @author HaJuegos - 30-12-2026
  * @export
  */
 export function createBPLootTable<
     const Pools extends readonly PoolsParamsTypes[]
 >(def: BPLootTableTemplateDef<Pools>) {
     return <
-        const AddPools extends readonly PoolsParamsTypes[] = []
-    >(over: BPLootTableTemplateOver<Pools, AddPools> = {}): FinalLootTableBuilderTemplate => {
+        const AddPools extends readonly PoolsParamsTypes[] = [],
+        const Patch extends readonly unknown[] = []
+    >(over: BPLootTableTemplateOver<Pools, AddPools, Patch> = {}): FinalLootTableBuilderTemplate => {
         return new FinalLootTableBuilderTemplate(def as unknown as BPLootTableTemplateDef<any>, over as unknown as BPLootTableFinalOverDefinition);
     };
 }

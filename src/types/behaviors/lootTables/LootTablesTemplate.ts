@@ -114,29 +114,14 @@ type Match<T, S> = S extends unknown ? (T extends S ? S : never) : never;
  * @template S Esquema o forma de referencia estricta.
  * @author HaJuegos - 13-10-2026
  */
-type DeepStrict<T, S> =
-    T extends readonly unknown[]
-    ? { [K in keyof T]: DeepStrict<T[K], S extends readonly (infer SU)[] ? SU : never> }
-    : T extends object
-    ? [Match<T, S>] extends [never]
-    ? T
-    : { [K in keyof T]: K extends KeysOfUnion<Match<T, S>>
-        ? DeepStrict<T[K], PropOf<Match<T, S>, K>>
-        : never }
-    : T extends number ? (HasRatioBrand<S> extends true ? ValidRatio<T> : T)
-    : T;
+type DeepStrict<T, S> = T extends readonly unknown[] ? { [K in keyof T]: DeepStrict<T[K], S extends readonly (infer SU)[] ? SU : never> } : T extends object ? [Match<T, S>] extends [never] ? T : { [K in keyof T]: K extends KeysOfUnion<Match<T, S>> ? DeepStrict<T[K], PropOf<Match<T, S>, K>> : never } : T extends number ? (HasRatioBrand<S> extends true ? ValidRatio<T> : T) : T;
 
 /**
  * Tipado auxiliar para describir qué eliminar de un nodo del loot table. `true` elimina el nodo completo. En arrays, cada elemento de la máscara selecciona los elementos que coinciden: si no contiene ningún `true` se elimina el elemento completo, si lo contiene solo se eliminan esos campos.
  * @template T Nodo base a evaluar.
  * @author HaJuegos - 27-10-2026
  */
-type LootMask<T> =
-    T extends readonly (infer U)[]
-    ? readonly LootMask<U>[]
-    : T extends object
-    ? true | { [K in keyof T]?: LootMask<Exclude<T[K], undefined>> }
-    : T | true;
+type LootMask<T> = T extends readonly (infer U)[] ? readonly LootMask<U>[] : T extends object ? true | { [K in keyof T]?: LootMask<Exclude<T[K], undefined>> } : T | true;
 
 /**
  * Tipado final para la creacion de una plantilla base de un loot table fijo.
@@ -161,7 +146,7 @@ type BPLootTableFinalOverDefinition = {
     };
 } | {
     clearAllData?: false | undefined;
-    pools?: PoolsParamsTypes[] | Record<number, Partial<PoolsParamsTypes>> | null;
+    pools?: readonly (DeepLootPatch<PoolsParamsTypes> | null | undefined)[];
     remove?: {
         pools?: Record<number, unknown>;
     };
@@ -171,43 +156,44 @@ type BPLootTableFinalOverDefinition = {
 };
 
 /**
- * Tipado auxiliar para validar tipos literales a sus primitivos base permitiendo su modificacion pero sin salirse de la base inicial.
- * @template T 
- * @author HaJuegos - 12-10-2026
+ * Tipado generico que permite la busqueda de parametros editables cuando se requiere modificar una loot table.
+ * @template T Pool en cuestion.
+ * @author HaJuegos - 30-12-2026
  */
-type Widen<T> = T extends string ? string
-    : T extends number ? number
-    : T extends boolean ? boolean
-    : T extends Array<infer U> ? Array<Widen<U>>
-    : T extends object ? { [K in keyof T]: Widen<T[K]> }
-    : T;
-
+type DeepLootPatch<T> = T extends string ? string : T extends number ? number : T extends boolean ? boolean : T extends readonly unknown[] ? {
+    readonly [I in keyof T]?: DeepLootPatch<T[I]>
+} : T extends object ? {
+    -readonly [K in keyof T]?: K extends "type" | "function" | "condition" ? T[K] : DeepLootPatch<T[K]>
+} : T;
 
 /**
- * Tipado auxiliar para parchear la lista de entries de un pool para conversar la misma cantidad y estructura de la plantilla base.
- * @template E Lista de entries de la plantilla base.
- * @author HaJuegos - 13-10-2026
+ * Tipado generico que permite validar recurisvamente las propiedades e indices de una edicion con la plantilla original.
+ * @template T Datos proporcionados para la modificacion.
+ * @template S Estructura original de la plantilla.
+ * @author HaJuegos - 30-12-2026
  */
-type PatchEntry<E> = E extends readonly unknown[] ? { -readonly [I in keyof E]: Widen<E[I]> } : never;
+type DeepStrictPatch<T, S> = T extends object ? {
+    [K in keyof T]: K extends keyof NonNullable<S> ? DeepStrictPatch<T[K], NonNullable<S>[K]> : never
+} : T;
 
 /**
  * Tipado general para parchear un pool existente.
  * @template T Pool en cuestion.
  * @author HaJuegos - 11-10-2026
  */
-type PatchPool<T> = {
-    -readonly [K in keyof T]?: K extends "entries" ? PatchEntry<T[K]> : Widen<T[K]> | null;
-};
+type PatchPool<T> = DeepLootPatch<T>;
 
 /**
  * Tipado final para la modificacion de una plantilla base de un loot table ya creado.
  * @template {readonly PoolsParamsTypes[]} Pools Pools de la plantilla base.
  * @template {readonly PoolsParamsTypes[]} AddPools Pools adiccionales a añadir a la base.
+ * @template {readonly unknown[]} Patch Modificaciones parciales inferidas de la plantilla original.
  * @author HaJuegos - 11-10-2026
  */
 type BPLootTableTemplateOver<
     Pools extends readonly PoolsParamsTypes[],
-    AddPools extends readonly PoolsParamsTypes[] = readonly PoolsParamsTypes[]
+    AddPools extends readonly PoolsParamsTypes[] = readonly PoolsParamsTypes[],
+    Patch extends readonly unknown[] = readonly unknown[]
 > = {
     /**
      * (Opcional) Si está activo, limpia todos los pools de la plantilla base.
@@ -220,9 +206,9 @@ type BPLootTableTemplateOver<
 
             /**
              * (Opcional) Pools a modificar o reemplazar completamente.
-             * @type {?({ [K in keyof Pools]?: PatchPool<Pools[K]> | null })}
+             * @type {Patch & { [K in keyof Pools]?: PatchPool<Pools[K]> | null } & DeepStrictPatch<Patch, Pools>;}
              */
-            pools?: { [K in keyof Pools]?: PatchPool<Pools[K]> | null };
+            pools?: Patch & { [K in keyof Pools]?: PatchPool<Pools[K]> | null } & DeepStrictPatch<Patch, Pools>;
 
             /**
              * (Opcional) Pools a eliminar completamente de la plantilla base.
